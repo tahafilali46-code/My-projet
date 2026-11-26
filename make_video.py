@@ -73,6 +73,9 @@ def main() -> int:
     mode = "OFFLINE test" if args.offline else ("AI video clips" if s.use_video_model else "Ken Burns (free motion)")
     print(f"Making '{vid}': {len(scenes)} scenes, {len(text.split())} words, mode: {mode}")
 
+    from pipeline.images import load_characters
+    load_characters(script.get("characters", "characters.json"))  # fail early if the file is wrong
+
     # 1. Voiceover
     step(1, STEPS, "Voiceover")
     if args.offline:
@@ -102,7 +105,8 @@ def main() -> int:
         images = placeholder_images(scenes, out_dir / "images")
         info(f"{len(images)} placeholder images")
     else:
-        images = make_images(scenes, out_dir / "images", s, costs)
+        images = make_images(scenes, out_dir / "images", s, costs,
+                             script.get("characters", "characters.json"))
 
     # 4. Motion
     slot = total_seconds / len(scenes)

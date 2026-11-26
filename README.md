@@ -67,8 +67,9 @@ When you like it, set `USE_VIDEO_MODEL=true` to get AI video clips. Images and v
 
 Tips:
 - About **175–200 words** gives 62–75 seconds. If the voiceover comes out too short or too long, the program stops **before** it pays for any images.
-- Write **Lina** in a scene to put the owner in that picture.
-- The character and room descriptions in `characters.json` are added to every image prompt, so Mochi looks the same in every scene.
+- The character and set descriptions are added to every image prompt, so the pet looks the same in every scene.
+- By default they come from `characters.json` (Mochi the cat + Lina). To use another cast, add `"characters": "characters_dog.json"` to the script (Biscuit the dog + Coach Sam, in a backyard). See `scripts/02_stop_pulling.json`.
+- A characters file has `PET`, `OWNER`, `SET` and `OWNER_NAME`. Write the owner's name (e.g. **Lina** or **Coach Sam**) in a scene to put the owner in that picture.
 
 ## What it does
 
@@ -93,7 +94,8 @@ To redo something, delete its file.
 
 ```
 make_video.py          run this
-characters.json        Mochi, Lina and the living room style blocks
+characters.json        Mochi the cat, Lina, living room
+characters_dog.json    Biscuit the dog, Coach Sam, backyard
 scripts/*.json         one file per video
 pipeline/              the steps (voiceover, transcribe, images, motion, edit, offline)
 assets/fonts/          Montserrat ExtraBold (SIL Open Font License)

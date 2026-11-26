@@ -1,0 +1,15 @@
+{
+  "id": "02_stop_pulling",
+  "characters": "characters_dog.json",
+  "voiceover": "If your dog pulls on the leash, stop walking. Right now. Most people keep going, and that teaches the dog one thing: pulling works. This is Biscuit, and Biscuit used to drag Coach Sam down the street every single morning. So here's the trick. The second the leash gets tight, freeze. Don't pull back, don't yell, just stand there like a tree. Wait until Biscuit looks back at you or the leash goes loose. Then say yes, and start walking again. That's it. A loose leash means we move. A tight leash means we stop. Dogs are smart. After a few days, they figure out that pulling makes the walk slower, not faster. Want to make it even faster? Keep a few tiny treats in your pocket, and reward your dog every time they walk right next to you. Coach Sam did this for one week, and look at Biscuit now. Calm, happy, and walking right by his side. Try it on your next walk and tell me in the comments how it went. Follow for more easy dog training tips.",
+  "scenes": [
+    "Biscuit pulling hard on a tight leash on a sidewalk next to the backyard fence, Coach Sam leaning back surprised",
+    "Close-up of Biscuit straining forward on the leash, tongue out, very excited",
+    "Coach Sam standing completely still like a statue holding the leash, calm face, Biscuit pulling in front",
+    "Biscuit stopping and turning his head to look back at the camera, leash now loose",
+    "Coach Sam smiling and giving a thumbs up while Biscuit sits nicely on the grass",
+    "Close-up of a hand holding a tiny dog treat in front of Biscuit's happy face",
+    "Biscuit walking calmly right next to Coach Sam on a loose leash along the white fence",
+    "Biscuit sitting proudly on the lawn looking at the camera, tail wagging, happy face"
+  ]
+}

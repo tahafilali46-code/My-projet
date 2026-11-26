@@ -12,17 +12,24 @@ from .util import CostTracker, cached, info, mark_cached
 NEGATIVE = "no text, no captions, no watermark, no logo, no signature"
 
 
-def load_characters(path: Path = ROOT / "characters.json") -> dict:
+def load_characters(name: str = "characters.json") -> dict:
+    """Style blocks: the pet (PET, or CAT in older files), OWNER, SET, and
+    OWNER_NAME = the word in a scene that brings the owner into the picture."""
+    path = ROOT / name
+    if not path.exists():
+        raise PipelineError(f"Characters file not found: {name}")
     data = json.loads(path.read_text())
-    for k in ("CAT", "OWNER", "SET"):
-        if k not in data:
-            raise PipelineError(f"characters.json is missing the '{k}' block")
+    data.setdefault("PET", data.get("CAT"))
+    data.setdefault("OWNER_NAME", "Lina")
+    for k in ("PET", "OWNER", "SET"):
+        if not data.get(k):
+            raise PipelineError(f"{name} is missing the '{k}' block")
     return data
 
 
 def build_prompt(scene: str, chars: dict) -> str:
-    parts = [chars["CAT"]]
-    if "lina" in scene.lower():
+    parts = [chars["PET"]]
+    if chars["OWNER_NAME"].lower() in scene.lower():
         parts.append(chars["OWNER"])
     parts.append(chars["SET"])
     parts.append(f"Scene: {scene}")
@@ -47,9 +54,10 @@ def save_replicate_output(output, out: Path) -> None:
     out.write_bytes(r.content)
 
 
-def make_images(scenes: list[str], folder: Path, s: Settings, costs: CostTracker) -> list[Path]:
+def make_images(scenes: list[str], folder: Path, s: Settings, costs: CostTracker,
+                characters: str = "characters.json") -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
-    chars = load_characters()
+    chars = load_characters(characters)
     paths = []
     for i, scene in enumerate(scenes, 1):
         prompt = build_prompt(scene, chars)
