@@ -136,3 +136,12 @@ export const LAYOUT = {
   moveFrames: 22, // walking between positions (always a short move on screen)
   introFrames: 10, // fade + pop at the very start
 };
+
+/** Nori's own glow (always on): soft aura behind, glowing outline, twinkling sparkles. */
+export const NORI_GLOW = {
+  aura: 0.4, // opacity of the soft teal halo behind him
+  auraPulseSeconds: 2.4,
+  rim: 1.0, // strength of the glowing outline (0 = off)
+  sparkles: 12, // little twinkling stars around him
+  sparkleSeconds: 1.6, // one twinkle cycle
+};
