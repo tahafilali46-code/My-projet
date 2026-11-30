@@ -36,6 +36,7 @@ export const BehindOverlays: React.FC<P> = ({tl, files}) => {
 
   return (
     <>
+      <Hook tl={tl} />
       {/* 3: two people talking about you */}
       {UI.depressed.ghostsX.map((x, i) => (
         <Ghost key={`d${i}`} x={x} inF={at('depressed', UI.depressed.ghostsIn + i * 0.15)} outF={end('depressed')} mirror={i === 1} files={files} seed={i} />
@@ -82,7 +83,6 @@ export const BehindOverlays: React.FC<P> = ({tl, files}) => {
 export const FrontOverlays: React.FC<P> = ({tl}) => {
   return (
     <>
-      <Hook tl={tl} />
       <Secret tl={tl} />
       <Depressed tl={tl} />
       <Tired tl={tl} />
@@ -103,57 +103,143 @@ export const FrontOverlays: React.FC<P> = ({tl}) => {
 
 type T = {tl: Timeline};
 
+const PIVOT_DROP = 60; // fan pivot sits this far below the cards
+
 const Hook: React.FC<T> = ({tl}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const {at, end} = useScene(tl);
   const u = UI.hook;
-  const focus = at('hook', u.focusAt);
   const outF = end('hook');
-  const life = useLife(0, outF);
+  const life = useLife(at('hook', u.appearAt), outF, 8);
   if (frame >= outF) return null;
-  const blackIdx = u.colors.length - 1;
-  const bx = u.circlesX[blackIdx];
-  const rise = spring({frame: frame - focus, fps, config: {damping: 12, stiffness: 140}});
+
+  const t = frame / fps;
+  const n = u.swatches.length;
+  const pickIdx = n - 1; // BLACK
+  const openF = at('hook', u.openStart);
+  const openDur = Math.round((u.openEnd - u.openStart) * FPS);
+  const open = spring({frame: frame - openF, fps, durationInFrames: openDur, config: {damping: 13, stiffness: 120}});
+  const pickF = at('hook', u.pickAt);
+  const pick = spring({frame: frame - pickF, fps, config: {damping: 14, stiffness: 140}});
+  const badgeF = at('hook', u.badgeAt);
+  const badge = frame < badgeF ? 0 : spring({frame: frame - badgeF, fps, config: {damping: 8, stiffness: 220}});
+  const enter = interpolate(frame, [at('hook', u.appearAt), at('hook', u.appearAt) + 8], [40, 0], clamp);
+  const dim = interpolate(frame, [pickF, pickF + 10], [1, u.dimTo], clamp);
+
+  const target = (i: number) => -u.spread + (2 * u.spread * i) / (n - 1);
+
+  // orbit: tilted ellipse that slowly turns, with a bright dot travelling on it
+  const o = u.orbit;
+  const turn = (t / o.secondsPerTurn) * Math.PI * 2;
+  const tilt = -10 + 6 * Math.sin(turn * 0.5);
+  const dotX = u.pivotX + o.rx * Math.cos(turn);
+  const dotY = o.cy + o.ry * Math.sin(turn);
+  const orbitOpacity = interpolate(frame, [openF, openF + 15], [0, 1], clamp) * life;
+  const orbitSvg = (front: boolean) => (
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: orbitOpacity}}>
+      <g transform={`rotate(${tilt} ${u.pivotX} ${o.cy})`}>
+        {!front && (
+          <ellipse cx={u.pivotX} cy={o.cy} rx={o.rx} ry={o.ry} fill="none" stroke={C.teal} strokeOpacity={0.45} strokeWidth={2}
+            strokeDasharray="6 10" strokeDashoffset={-t * 30} />
+        )}
+        {front === Math.sin(turn) > 0 && (
+          <circle cx={dotX} cy={dotY} r={6} fill={C.teal} style={{filter: `drop-shadow(0 0 8px ${C.teal})`}} />
+        )}
+      </g>
+    </svg>
+  );
+
+  const card = (i: number) => {
+    const sw = u.swatches[i];
+    const isPick = i === pickIdx;
+    let rot = target(i) * open;
+    let lift = 0;
+    let scale = 1;
+    if (isPick) {
+      rot = interpolate(pick, [0, 1], [rot, 0]);
+      lift = u.pickRise * pick;
+      scale = interpolate(pick, [0, 1], [1, u.pickScale]);
+    }
+    return (
+      <div
+        key={sw.name}
+        style={{
+          position: 'absolute',
+          left: u.pivotX - u.cardW / 2,
+          top: u.pivotY - u.cardH,
+          width: u.cardW,
+          height: u.cardH,
+          transformOrigin: `50% calc(100% + ${PIVOT_DROP}px)`,
+          transform: `translateY(${enter - lift}px) rotate(${rot}deg) scale(${scale})`,
+          opacity: (isPick ? 1 : dim) * life,
+          zIndex: isPick && pick > 0.05 ? 20 : i,
+        }}
+      >
+        <div
+          style={{
+            width: '100%',
+            height: '100%',
+            borderRadius: 16,
+            background: `linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%), ${sw.color}`,
+            border: `3px solid ${sw.name === 'BLACK' ? C.cardBorder : 'rgba(255,255,255,0.25)'}`,
+            boxShadow: '0 12px 30px rgba(0,0,0,0.55)',
+            overflow: 'hidden',
+            boxSizing: 'border-box',
+          }}
+        >
+          <div style={{height: 34, background: '#F4F5FA', display: 'flex', alignItems: 'center', justifyContent: isPick ? 'center' : 'flex-start', paddingLeft: isPick ? 0 : 9, fontFamily: FONT, fontWeight: 800, fontSize: 13, letterSpacing: 1, color: '#1A1D33'}}>
+            {sw.name}
+          </div>
+        </div>
+        {isPick && badge > 0 && (
+          <div
+            style={{
+              position: 'absolute',
+              right: -20,
+              top: -20,
+              width: 46,
+              height: 46,
+              borderRadius: 23,
+              background: C.teal,
+              border: '3px solid #08091A',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: `scale(${badge})`,
+              boxShadow: `0 0 16px rgba(61,214,196,0.7)`,
+            }}
+          >
+            <Heart size={22} fill="#FFFFFF" />
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // pulsing glow behind the picked card
+  const glowOp = pick * (0.45 + 0.2 * Math.sin(t * Math.PI * 1.4)) * life;
+  const pickedCenterY = u.pivotY - u.pickRise - (u.cardH * u.pickScale) / 2;
+
   return (
     <>
-      {u.colors.map((color, i) => {
-        const inF = at('hook', u.firstIn + i * u.stagger);
-        if (frame < inF) return null;
-        const pop = spring({frame: frame - inF, fps, config: {damping: 9, stiffness: 220}});
-        const isBlack = i === blackIdx;
-        const dim = isBlack ? 1 : interpolate(frame, [focus, focus + 8], [1, 0.3], clamp);
-        const y = u.circlesY - (isBlack ? u.rise * rise : 0);
-        return (
-          <Positioned key={i} x={u.circlesX[i]} y={y} style={{opacity: dim * life}}>
-            <div style={{position: 'relative', width: 104, height: 104, transform: `scale(${pop})`}}>
-              {isBlack && frame >= focus && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: -16 - 6 * Math.sin(((frame - focus) / fps) * Math.PI * 3),
-                    borderRadius: '50%',
-                    border: `5px solid ${C.teal}`,
-                    boxShadow: `0 0 30px ${C.teal}`,
-                    opacity: rise,
-                  }}
-                />
-              )}
-              <div
-                style={{
-                  width: 104,
-                  height: 104,
-                  borderRadius: '50%',
-                  background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.35), rgba(255,255,255,0) 45%), ${color}`,
-                  border: `3px solid ${isBlack ? C.cardBorder : 'rgba(255,255,255,0.15)'}`,
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-                }}
-              />
-            </div>
-          </Positioned>
-        );
-      })}
-      <Pill text={u.pill} x={bx} y={u.circlesY - u.rise - 120} inF={focus + 6} outF={outF} />
+      {orbitSvg(false)}
+      <div
+        style={{
+          position: 'absolute',
+          left: u.pivotX - 260,
+          top: pickedCenterY - 260,
+          width: 520,
+          height: 520,
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(61,214,196,0.55) 0%, rgba(61,214,196,0.15) 40%, rgba(61,214,196,0) 68%)',
+          opacity: glowOp,
+          transform: `scale(${1 + 0.06 * Math.sin(t * Math.PI * 1.4)})`,
+        }}
+      />
+      <div style={{position: 'absolute', inset: 0}}>{u.swatches.map((_, i) => card(i))}</div>
+      {orbitSvg(true)}
+      <Pill text={u.pill} x={u.pivotX} y={pickedCenterY - (u.cardH * u.pickScale) / 2 - 62} inF={at('hook', u.pillAt)} outF={outF} />
     </>
   );
 };
@@ -189,7 +275,7 @@ const Depressed: React.FC<T> = ({tl}) => {
   const s = spring({frame: frame - inF, fps, config: {damping: 11, stiffness: 180}});
   const cx = (u.ghostsX[0] + u.ghostsX[1]) / 2;
   return (
-    <Positioned x={cx} y={380} style={{opacity: op, transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * s})`}}>
+    <Positioned x={cx} y={320} style={{opacity: op, transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * s})`}}>
       <div style={{position: 'relative', padding: '22px 44px', borderRadius: 22, background: C.card, border: `3px solid ${C.cardBorder}`, boxShadow: '0 16px 40px rgba(0,0,0,0.5)'}}>
         <div style={{fontFamily: FONT, fontStyle: 'italic', fontWeight: 600, fontSize: 50, color: C.white}}>{u.bubble}</div>
         <div style={{position: 'absolute', left: '50%', bottom: -20, width: 34, height: 34, background: '#101326', borderRight: `3px solid ${C.cardBorder}`, borderBottom: `3px solid ${C.cardBorder}`, transform: 'translateX(-50%) rotate(45deg)'}} />
@@ -277,7 +363,7 @@ const Friends: React.FC<T> = ({tl}) => {
         const fade = interpolate(frame, [outF - 8, outF], [1, 0], clamp);
         const bob = 8 * Math.sin(((frame - inF) / fps) * Math.PI * 1.6 + i);
         return (
-          <Positioned key={i} x={x} y={560 + bob - 20 * s} style={{opacity: s * fade, transform: `translate(-50%, -50%) scale(${s})`}}>
+          <Positioned key={i} x={x} y={490 + bob - 20 * s} style={{opacity: s * fade, transform: `translate(-50%, -50%) scale(${s})`}}>
             <Heart size={54} fill={C.teal} />
           </Positioned>
         );
@@ -303,10 +389,10 @@ const NotClose: React.FC<T> = ({tl}) => {
   const pulse = interpolate(frame, [at('notclose', u.pulseAt), at('notclose', u.pulseAt) + 10, at('notclose', u.pulseAt) + 24], [0, 1, 0], clamp);
   return (
     <>
-      <Positioned x={960 + dx} y={290} style={{opacity: op, transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${1 + 0.06 * pulse})`}}>
-        <Padlock size={160} glow={0.4 + pulse} />
+      <Positioned x={960 + dx} y={175} style={{opacity: op, transform: `translate(-50%, -50%) rotate(${rot}deg) scale(${1 + 0.06 * pulse})`}}>
+        <Padlock size={130} glow={0.4 + pulse} />
       </Positioned>
-      <Pill text={u.pill} x={960} y={120} inF={at('notclose', u.pillIn)} outF={outF} />
+      <Pill text={u.pill} x={u.pillX} y={u.pillY} inF={at('notclose', u.pillIn)} outF={outF} />
     </>
   );
 };
@@ -375,7 +461,7 @@ const Silent: React.FC<T> = ({tl}) => {
   return (
     <>
       {frame >= inF && frame < outF && (
-        <Positioned x={950} y={400 + drift} style={{opacity: op}}>
+        <Positioned x={1010} y={320 + drift} style={{opacity: op}}>
           <div style={{position: 'relative', padding: '18px 30px', borderRadius: 30, background: C.card, border: `3px solid ${C.cardBorder}`, display: 'flex', gap: 12}}>
             {[0, 1, 2].map((i) => (
               <div key={i} style={{width: 16, height: 16, borderRadius: 8, background: C.white, opacity: 0.35 + 0.65 * Math.max(0, Math.sin(((frame - inF) / fps) * Math.PI * 2.5 - i * 0.9))}} />
@@ -405,10 +491,10 @@ const Reveal: React.FC<T> = ({tl}) => {
   return (
     <>
       {frame >= openF && (
-        <Positioned x={960} y={300} style={{width: 600, height: 600, borderRadius: '50%', background: `radial-gradient(circle, rgba(61,214,196,0.8) 0%, rgba(61,214,196,0.25) 35%, rgba(61,214,196,0) 65%)`, opacity: 1 - burst * 0.6, transform: `translate(-50%, -50%) scale(${0.3 + burst * 1.2})`}} />
+        <Positioned x={960} y={175} style={{width: 600, height: 600, borderRadius: '50%', background: `radial-gradient(circle, rgba(61,214,196,0.8) 0%, rgba(61,214,196,0.25) 35%, rgba(61,214,196,0) 65%)`, opacity: 1 - burst * 0.6, transform: `translate(-50%, -50%) scale(${0.3 + burst * 1.2})`}} />
       )}
-      <Positioned x={960} y={300} style={{opacity: op, transform: `translate(-50%, -50%) scale(${breathe})`}}>
-        <Padlock size={160} open={open} glow={0.4 + open} />
+      <Positioned x={960} y={175} style={{opacity: op, transform: `translate(-50%, -50%) scale(${breathe})`}}>
+        <Padlock size={130} open={open} glow={0.4 + open} />
       </Positioned>
     </>
   );
@@ -417,7 +503,7 @@ const Reveal: React.FC<T> = ({tl}) => {
 const Lonely: React.FC<T> = ({tl}) => {
   const {at, end} = useScene(tl);
   const u = UI.lonely;
-  return <Pill text={u.pill} x={960} y={350} inF={at('lonely', u.pillIn)} outF={end('lonely')} color={C.grey} />;
+  return <Pill text={u.pill} x={960} y={215} inF={at('lonely', u.pillIn)} outF={end('lonely')} color={C.grey} />;
 };
 
 const Comment: React.FC<T> = ({tl}) => {
@@ -431,10 +517,10 @@ const Comment: React.FC<T> = ({tl}) => {
   const bob = 10 * Math.sin(((frame - inF) / fps) * Math.PI * 1.2);
   return (
     <>
-      <Positioned x={960} y={330 + bob} style={{opacity: s, transform: `translate(-50%, -50%) scale(${s})`, filter: 'drop-shadow(0 0 24px rgba(238,240,248,0.35))'}}>
-        <Heart size={140} fill="#05060D" stroke={C.white} strokeWidth={6} />
+      <Positioned x={960} y={185 + bob} style={{opacity: s, transform: `translate(-50%, -50%) scale(${s})`, filter: 'drop-shadow(0 0 24px rgba(238,240,248,0.35))'}}>
+        <Heart size={110} fill="#05060D" stroke={C.white} strokeWidth={6} />
       </Positioned>
-      <Pill text={u.pill} x={960} y={175} inF={at('comment', u.pillIn)} outF={end('comment') + 1} />
+      <Pill text={u.pill} x={960} y={80} inF={at('comment', u.pillIn)} outF={end('comment') + 1} />
     </>
   );
 };

@@ -40,6 +40,8 @@ python scripts/prepare_nori.py
 ```
 
 `point.png` should point to the right; the video mirrors it when Nori points left.
+Right now only `idle.png` is provided, so every pose uses it (Nori still walks, jumps, sinks when sad and breathes).
+When you add `point.png`, set `mirror: true` on the first scene in `src/script.ts` so Nori points left at the colour fan.
 
 ## Files
 

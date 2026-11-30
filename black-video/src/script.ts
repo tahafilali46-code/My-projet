@@ -41,8 +41,10 @@ export type Scene = {
 };
 
 export const SCENES: Scene[] = [
-  {id: 'hook', start: 0.0, line: 'Black is your favourite color?', speak: 2.2, pose: 'point', x: 560, fromX: -250, walkSeconds: 1.4, light: 1.0, glow: true},
-  {id: 'secret', start: 3.1, line: 'I know your secret...', speak: 2.0, pose: 'think', x: 560, light: 1.0},
+  // Nori enters from the right and stands right of the colour fan.
+  // NOTE: if your point.png points to the right, set mirror: true here so he points at the fan.
+  {id: 'hook', start: 0.0, line: 'Black is your favourite color?', speak: 2.2, pose: 'point', x: 1090, fromX: 2150, walkSeconds: 1.4, light: 1.0, glow: true},
+  {id: 'secret', start: 3.1, line: 'I know your secret...', speak: 2.0, pose: 'think', x: 600, light: 1.0},
   {id: 'depressed', start: 5.8, line: "People think you're depressed.", speak: 2.1, pose: 'sad', x: 620, light: 1.0},
   {id: 'tired', start: 8.4, line: "You're not... you're just tired of explaining yourself.", speak: 4.1, pose: 'idle', x: 700, light: 1.0},
   {id: 'prove', start: 13.0, line: 'But first, let me prove I know you.', speak: 3.0, pose: 'point', x: 760, light: 1.0, cut: true},
@@ -62,16 +64,33 @@ export const SCENES: Scene[] = [
 /** Text and timing of the on-screen elements, per scene. */
 export const UI = {
   hook: {
-    colors: ['#F05A5A', '#4A7BF7', '#4CC46A', '#9B5CF6', '#EEF0F8', '#05060D'],
-    circlesY: 640,
-    circlesX: [930, 1070, 1210, 1350, 1490, 1630],
-    firstIn: 0.3,
-    stagger: 0.14,
-    focusAt: 1.6, // others dim to 30%, black rises
-    rise: 70,
+    // paint-fan of colour swatch cards
+    swatches: [
+      {name: 'RED', color: '#E63946'},
+      {name: 'ORANGE', color: '#F4842D'},
+      {name: 'YELLOW', color: '#FFD166'},
+      {name: 'PURPLE', color: '#8E5CF7'},
+      {name: 'PINK', color: '#FF7EB6'},
+      {name: 'BLACK', color: '#0B0C14'},
+    ],
+    pivotX: 640, // bottom-centre pivot of the fan
+    pivotY: 830,
+    cardW: 110,
+    cardH: 300,
+    spread: 40, // degrees: cards go from -spread to +spread
+    appearAt: 0.0,
+    openStart: 0.3,
+    openEnd: 1.0,
+    pickAt: 1.2, // black card slides out
+    pickRise: 120,
+    pickScale: 1.15,
+    dimTo: 0.4,
+    badgeAt: 1.45,
     pill: 'FAVORITE COLOR',
+    pillAt: 1.6,
+    orbit: {rx: 300, ry: 90, cy: 640, secondsPerTurn: 6},
   },
-  secret: {pill: 'SECRET', lockIn: 0.4, pillIn: 0.8, lockX: 1080, lockY: 560},
+  secret: {pill: 'SECRET', lockIn: 0.4, pillIn: 0.8, lockX: 1000, lockY: 560},
   depressed: {ghostsX: [1300, 1480], ghostsIn: 0.3, bubble: 'depressed?', bubbleIn: 0.9},
   tired: {
     card: 'ENERGY', cardIn: 0.4, drainFrom: 70, drainTo: 5, drainStart: 0.8, drainEnd: 4.0, redBelow: 30,
@@ -87,7 +106,7 @@ export const UI = {
   },
   friends: {ghostsX: [1470, 1580], ghostsIn: [1.0, 1.4], heartsIn: [1.8, 2.2], ghostScale: 0.55},
   letgo: {leaveOnWord: 'If', walkSeconds: 1.6},
-  notclose: {lockIn: 0.3, shakeStart: 0.6, shakeSeconds: 1.0, pill: 'NOT EVEN CLOSE', pillIn: 1.4, pulseAt: 3.0},
+  notclose: {lockIn: 0.3, shakeStart: 0.6, shakeSeconds: 1.0, pill: 'NOT EVEN CLOSE', pillIn: 1.4, pulseAt: 3.0, pillX: 1420, pillY: 430},
   strong: {ghostsX: [320, 450, 580], ghostsIn: [0.4, 0.7, 1.0], card: 'STRONG FOR EVERYONE', cardIn: 0.6, fillStart: 1.0, fillEnd: 3.4},
   nobody: {card: 'MESSAGES', cardIn: 0.4, bubble: 'are you okay?', received: '0 received', receivedIn: 1.6, ghostsTurnAt: 0.8},
   trust: {card: 'TRUST', cardIn: 0.4, dropStart: 1.2, dropEnd: 3.6, redBelow: 30},
@@ -112,7 +131,7 @@ export const MUSIC = {
 export const LAYOUT = {
   floorLineY: 888,
   feetY: 880,
-  characterHeight: Math.round(HEIGHT * 0.42),
+  characterHeight: Math.round(HEIGHT * 0.55), // ~594 px
   captionY: 985,
   moveFrames: 22, // walking between positions
 };

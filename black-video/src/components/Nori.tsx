@@ -44,6 +44,10 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
   const t = frame - seg.from;
   const fade = prev ? Math.min(1, t / 6) : 1;
 
+  // two poses that use the same PNG (e.g. both fall back to idle.png) need no crossfade
+  const samePicture =
+    !!prev && pngFor(prev.pose, files) !== null && pngFor(prev.pose, files) === pngFor(seg.pose, files);
+
   const x = characterX(tl, frame);
   const time = frame / fps;
 
@@ -124,8 +128,9 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
           filter: brightness < 1 ? `brightness(${brightness})` : undefined,
         }}
       >
-        {prev && fade < 1 && layer(prev.pose, prev.mirror, 1 - fade, `nori-prev-${idx}`)}
-        {layer(seg.pose, seg.mirror, fade, `nori-${idx}`)}
+        {/* old pose stays solid underneath while the new one fades in on top (no see-through moment) */}
+        {prev && fade < 1 && !samePicture && layer(prev.pose, prev.mirror, 1, `nori-prev-${idx}`)}
+        {layer(seg.pose, seg.mirror, samePicture ? 1 : fade, `nori-${idx}`)}
       </div>
     </>
   );
