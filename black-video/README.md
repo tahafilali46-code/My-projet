@@ -1,0 +1,54 @@
+# Black is your favourite color?
+
+A 16:9 animated psychology explainer (1920x1080, 30 fps, ~66 s) made with **Remotion** (React + TypeScript).
+Nori stands under a spotlight on a dark stage. Cards and labels pop in every 2–3 s, and karaoke captions run along the bottom.
+
+## Run it
+
+```
+npm install
+npm run dev        # opens Remotion Studio to preview and scrub
+npm run render     # -> out/black.mp4
+npm run stills     # check images at 2, 10, 20, 35, 55, 63 s -> out/still-*.png
+```
+
+The first render downloads a headless Chrome. If you already have one, set `REMOTION_BROWSER=/path/to/chrome-headless-shell`.
+
+## Edit the video
+
+**Everything is in `src/script.ts`**:
+- `SCENES`: each line's text, start time, speaking time, pose, character x, light level, cuts and glow
+- `UI`: the text and timing of every card, pill, counter and ghost
+- `MUSIC`: music volume, where it gets softer, stops and comes back
+
+To change a line or a time, edit that file only.
+
+## Optional files in `public/`
+
+| File | What happens |
+|---|---|
+| `nori/idle.png`, `point.png`, `happy.png`, `think.png`, `sad.png`, `walk.png` | Used for Nori. A missing pose falls back to `idle.png`. With no PNGs at all, a built-in vector Nori is drawn. |
+| `voiceover.mp3` | Used as the audio track. If it is longer than the video, the video gets longer. |
+| `voiceover.json` | Word timestamps `[{"word": "Black", "start": 0.12, "end": 0.40}, ...]`, for example from Whisper. If it has the same number of words as the script, scenes and captions follow the real voice. |
+| `music.mp3` | Background music at 15%. It gets softer at scene 10, fades to silence at the reveal (56.9 s) and comes back at 61.8 s. |
+
+The PNGs need transparent backgrounds. If yours have a background, run:
+
+```
+pip install "rembg[cpu]" pillow
+python scripts/prepare_nori.py
+```
+
+`point.png` should point to the right; the video mirrors it when Nori points left.
+
+## Files
+
+```
+src/script.ts            all text + timing (edit this)
+src/Video.tsx            <Composition id="Black" ...> + detection of optional files
+src/Main.tsx             puts the layers together, BlurCut, music volume
+src/timeline.ts          turns the script into frames (positions, poses, light, zoom)
+src/components/          Stage (spotlight, particles), Nori, Captions, Card, Pill, CheckRow, Ghost, icons
+src/scenes/Overlays.tsx  what appears in each scene
+public/fonts/            Inter (SIL Open Font License)
+```
