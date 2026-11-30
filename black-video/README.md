@@ -23,6 +23,14 @@ The first render downloads a headless Chrome. If you already have one, set `REMO
 
 To change a line or a time, edit that file only.
 
+## Sound effects
+
+All sound events and their volumes are in **`src/sfx.ts`** (`VOL` at the top).
+Sounds live in `public/sfx/`. Your own `<name>.mp3` is used first. If it isn't there, the generated `<name>.wav` is used.
+To (re)generate the missing ones: `python scripts/make_sfx.py` (needs numpy).
+Names: pop, whoosh, ding, click, tick, swoosh_soft, glitch, heartbeat, unlock, sparkle, drop.
+No two sounds start less than 3 frames apart. Music (if any) ducks to 8% under effects at volume 0.5 or more.
+
 ## Optional files in `public/`
 
 | File | What happens |

@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FPS, MUSIC} from './script';
 import './theme';
 import {Captions} from './components/Captions';
@@ -7,6 +7,7 @@ import {Nori} from './components/Nori';
 import {Stage} from './components/Stage';
 import {BehindOverlays, FrontOverlays} from './scenes/Overlays';
 import {Timeline, VoiceWord, buildTimeline, cameraZoom, cutAmount} from './timeline';
+import {SFX_SECONDS, SfxEvent, buildSfx, duckedMusic, sfxFile} from './sfx';
 
 export type MainProps = {
   hasVoice: boolean;
@@ -41,11 +42,27 @@ const musicVolume = (tl: Timeline, f: number) => {
   return fadeIn * fadeOut;
 };
 
+/** Each sound effect starts exactly at its event frame. */
+const SfxTrack: React.FC<{events: SfxEvent[]; files: string[]}> = ({events, files}) => (
+  <>
+    {events.map((e, i) => {
+      const file = sfxFile(e.name, files);
+      if (!file) return null;
+      return (
+        <Sequence key={i} from={e.frame} durationInFrames={Math.ceil(SFX_SECONDS[e.name] * FPS) + 6} layout="none" name={`sfx ${e.label}`}>
+          <Audio src={staticFile(file)} volume={e.volume} />
+        </Sequence>
+      );
+    })}
+  </>
+);
+
 export const Main: React.FC<MainProps> = ({hasVoice, hasMusic, voiceWords, files}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const tl = useMemo(() => buildTimeline(durationInFrames, voiceWords), [durationInFrames, voiceWords]);
   const zoom = cameraZoom(tl, frame);
+  const sfx = useMemo(() => buildSfx(tl), [tl]);
 
   return (
     <AbsoluteFill style={{backgroundColor: '#08091A'}}>
@@ -59,7 +76,8 @@ export const Main: React.FC<MainProps> = ({hasVoice, hasMusic, voiceWords, files
       </BlurCut>
       <Captions tl={tl} />
       {hasVoice && <Audio src={staticFile('voiceover.mp3')} />}
-      {hasMusic && <Audio src={staticFile('music.mp3')} loop volume={(f) => musicVolume(tl, f)} />}
+      {hasMusic && <Audio src={staticFile('music.mp3')} loop volume={(f) => duckedMusic(sfx, f, musicVolume(tl, f))} />}
+      <SfxTrack events={sfx} files={files} />
     </AbsoluteFill>
   );
 };
