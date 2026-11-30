@@ -29,9 +29,8 @@ export type Scene = {
   mirror?: boolean;
   /** character centre x in px (target position for this scene) */
   x: number;
-  /** only for an entrance: start x and walk time */
-  fromX?: number;
-  walkSeconds?: number;
+  /** extra pose changes inside the scene (seconds after the scene start) */
+  poses?: {at: number; pose: Pose; mirror?: boolean}[];
   /** multiplies spotlight + particle opacity */
   light: number;
   /** BlurCut transition into this scene (character jumps to x instead of walking) */
@@ -41,9 +40,10 @@ export type Scene = {
 };
 
 export const SCENES: Scene[] = [
-  // Nori enters from the right and stands right of the colour fan.
-  // NOTE: if your point.png points to the right, set mirror: true here so he points at the fan.
-  {id: 'hook', start: 0.0, line: 'Black is your favourite color?', speak: 2.2, pose: 'point', x: 1090, fromX: 2150, walkSeconds: 1.4, light: 1.0, glow: true},
+  // Nori is already centre stage at frame 0 (soft fade + pop), the fan is on his left.
+  // When the black card rises he turns and points at it (point.png points right, so it is mirrored).
+  {id: 'hook', start: 0.0, line: 'Black is your favourite color?', speak: 2.2, pose: 'idle', x: 960, light: 1.0, glow: true,
+    poses: [{at: 1.2, pose: 'point', mirror: true}]},
   {id: 'secret', start: 3.1, line: 'I know your secret...', speak: 2.0, pose: 'think', x: 600, light: 1.0},
   {id: 'depressed', start: 5.8, line: "People think you're depressed.", speak: 2.1, pose: 'sad', x: 620, light: 1.0},
   {id: 'tired', start: 8.4, line: "You're not... you're just tired of explaining yourself.", speak: 4.1, pose: 'idle', x: 700, light: 1.0},
@@ -73,7 +73,7 @@ export const UI = {
       {name: 'PINK', color: '#FF7EB6'},
       {name: 'BLACK', color: '#0B0C14'},
     ],
-    pivotX: 640, // bottom-centre pivot of the fan
+    pivotX: 520, // bottom-centre pivot of the fan
     pivotY: 830,
     cardW: 110,
     cardH: 300,
@@ -88,7 +88,7 @@ export const UI = {
     badgeAt: 1.45,
     pill: 'FAVORITE COLOR',
     pillAt: 1.6,
-    orbit: {rx: 300, ry: 90, cy: 640, secondsPerTurn: 6},
+    orbit: {rx: 270, ry: 85, cy: 640, secondsPerTurn: 6},
   },
   secret: {pill: 'SECRET', lockIn: 0.4, pillIn: 0.8, lockX: 1000, lockY: 560},
   depressed: {ghostsX: [1300, 1480], ghostsIn: 0.3, bubble: 'depressed?', bubbleIn: 0.9},
@@ -133,5 +133,6 @@ export const LAYOUT = {
   feetY: 880,
   characterHeight: Math.round(HEIGHT * 0.55), // ~594 px
   captionY: 985,
-  moveFrames: 22, // walking between positions
+  moveFrames: 22, // walking between positions (always a short move on screen)
+  introFrames: 10, // fade + pop at the very start
 };

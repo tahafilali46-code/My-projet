@@ -80,9 +80,7 @@ type Move = {from: number; to: number; x0: number; x1: number};
 const moves = (tl: Timeline): Move[] => {
   const out: Move[] = [];
   tl.scenes.forEach((s, i) => {
-    if (s.fromX !== undefined) {
-      out.push({from: s.from, to: s.from + sec(s.walkSeconds ?? 1.4), x0: s.fromX, x1: s.x});
-    } else if (i > 0 && !s.cut && tl.scenes[i - 1].x !== s.x) {
+    if (i > 0 && !s.cut && tl.scenes[i - 1].x !== s.x) {
       out.push({from: s.from, to: s.from + LAYOUT.moveFrames, x0: tl.scenes[i - 1].x, x1: s.x});
     }
   });
@@ -102,7 +100,9 @@ export const poseSegments = (tl: Timeline): PoseSeg[] => {
     } else {
       segs.push({from: s.from, pose: s.pose, mirror: !!s.mirror});
     }
+    for (const p of s.poses ?? []) segs.push({from: s.from + sec(p.at), pose: p.pose, mirror: !!p.mirror});
   });
+  segs.sort((a, b) => a.from - b.from);
   // merge identical neighbours so nothing re-animates without a real change
   return segs.filter((seg, i) => i === 0 || seg.pose !== segs[i - 1].pose || seg.mirror !== segs[i - 1].mirror);
 };

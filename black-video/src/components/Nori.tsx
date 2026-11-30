@@ -55,6 +55,11 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
   const breathe = 1 + 0.0075 * (1 - Math.cos((2 * Math.PI * time) / 2.8));
   let y = 4 * Math.sin((2 * Math.PI * time) / 3);
 
+  // intro: already centre stage at frame 0, soft fade + small pop (0.9 -> 1.0)
+  const intro = spring({frame, fps, durationInFrames: LAYOUT.introFrames, config: {damping: 14, stiffness: 160}});
+  const introScale = interpolate(intro, [0, 1], [0.9, 1]);
+  const introOpacity = interpolate(frame, [0, LAYOUT.introFrames], [0.5, 1], {extrapolateRight: 'clamp'});
+
   // pose change squash
   const squash = prev ? interpolate(spring({frame: t, fps, config: {damping: 12, stiffness: 180}}), [0, 1], [0.96, 1]) : 1;
 
@@ -123,7 +128,8 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
           top: LAYOUT.feetY - H,
           width: BOX_W,
           height: H,
-          transform: `translateY(${y}px) scale(${squash}) scaleY(${breathe})`,
+          transform: `translateY(${y}px) scale(${squash * introScale}) scaleY(${breathe})`,
+          opacity: introOpacity,
           transformOrigin: '50% 100%',
           filter: brightness < 1 ? `brightness(${brightness})` : undefined,
         }}
