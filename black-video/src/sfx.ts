@@ -13,7 +13,11 @@ export type SfxName =
   | 'pop' | 'whoosh' | 'ding' | 'click' | 'tick' | 'swoosh_soft'
   | 'glitch' | 'heartbeat' | 'unlock' | 'sparkle' | 'drop';
 
-/** Volume for each kind of event (0..1). Voiceover is always 1.0. */
+/** Extra gain on ALL sound effects, in dB (+8 dB = x2.5). */
+export const SFX_GAIN_DB = 8;
+export const sfxGain = Math.pow(10, SFX_GAIN_DB / 20);
+
+/** Volume for each kind of event (before SFX_GAIN_DB). Voiceover is always 1.0. */
 export const VOL = {
   cardPop: 0.35,
   pillPop: 0.35,

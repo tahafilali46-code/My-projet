@@ -1,9 +1,9 @@
 /** What appears on screen in each scene. Texts and timings come from UI in script.ts. */
 import React from 'react';
-import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FPS, SceneId, UI} from '../script';
 import {C, FONT} from '../theme';
-import {Timeline, wordFrame} from '../timeline';
+import {Timeline, characterX, wordFrame} from '../timeline';
 import {Bar, BigNumber, Card, CheckRow, Ghost, Heart, Padlock, Pill, useLife} from '../components/ui';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -33,27 +33,27 @@ export const BehindOverlays: React.FC<P> = ({tl, files}) => {
   const leaving = frame >= leaveF && frame < leaveF + leaveDur;
 
   const lonelyDim = 0.75;
+  const noriX = characterX(tl, frame); // ghosts keep their distance from Nori
 
   return (
     <>
       <Hook tl={tl} />
       {/* 3: two people talking about you */}
       {UI.depressed.ghostsX.map((x, i) => (
-        <Ghost key={`d${i}`} x={x} inF={at('depressed', UI.depressed.ghostsIn + i * 0.15)} outF={end('depressed')} mirror={i === 1} files={files} seed={i} />
+        <Ghost key={`d${i}`} x={x} inF={at('depressed', UI.depressed.ghostsIn + i * 0.15)} outF={end('depressed')} mirror={i === 1} files={files} seed={i} avoidX={noriX} />
       ))}
 
       {/* 7-8: two real friends */}
-      <Ghost x={UI.friends.ghostsX[0]} inF={at('friends', UI.friends.ghostsIn[0])} outF={end('letgo')} scale={UI.friends.ghostScale} files={files} seed={3} />
+      <Ghost x={UI.friends.ghostsX[0]} inF={at('friends', UI.friends.ghostsIn[0])} outF={end('letgo')} files={files} seed={3} avoidX={noriX} />
       <Ghost
         x={leavingX}
         inF={at('friends', UI.friends.ghostsIn[1])}
         outF={leaveF + leaveDur}
-        scale={UI.friends.ghostScale}
+        avoidX={noriX}
         files={files}
         seed={4}
         hop={leaving}
         alpha={interpolate(frame, [leaveF + leaveDur * 0.3, leaveF + leaveDur], [1, 0], clamp)}
-        
       />
 
       {/* 10-11: the people you are strong for (they turn away in 11) */}
@@ -67,12 +67,13 @@ export const BehindOverlays: React.FC<P> = ({tl, files}) => {
           seed={5 + i}
           mirror={frame >= at('nobody', UI.nobody.ghostsTurnAt + i * 0.2)}
           dim={0.9}
+          avoidX={noriX}
         />
       ))}
 
       {/* 15: surrounded by people, still lonely */}
       {UI.lonely.ghostsX.map((x, i) => (
-        <Ghost key={`l${i}`} x={x} inF={at('lonely', UI.lonely.firstIn + i * UI.lonely.stagger)} outF={end('lonely')} files={files} seed={8 + i} dim={lonelyDim} mirror={x > 960} />
+        <Ghost key={`l${i}`} x={x} inF={at('lonely', UI.lonely.firstIn + i * UI.lonely.stagger)} outF={end('lonely')} files={files} seed={8 + i} dim={lonelyDim} mirror={x > 960} avoidX={noriX} />
       ))}
     </>
   );
@@ -302,7 +303,7 @@ const Tired: React.FC<T> = ({tl}) => {
           <BigNumber text={`${Math.round(pct)}%`} color={color} />
         </div>
       </Card>
-      <Pill text={u.pill} x={1390} y={630} inF={at('tired', u.pillIn)} outF={outF} size={32} />
+      <Pill text={u.pill} x={1390} y={u.pillY} inF={at('tired', u.pillIn)} outF={outF} size={32} />
     </>
   );
 };
@@ -363,7 +364,7 @@ const Friends: React.FC<T> = ({tl}) => {
         const fade = interpolate(frame, [outF - 8, outF], [1, 0], clamp);
         const bob = 8 * Math.sin(((frame - inF) / fps) * Math.PI * 1.6 + i);
         return (
-          <Positioned key={i} x={x} y={490 + bob - 20 * s} style={{opacity: s * fade, transform: `translate(-50%, -50%) scale(${s})`}}>
+          <Positioned key={i} x={x} y={325 + bob - 20 * s} style={{opacity: s * fade, transform: `translate(-50%, -50%) scale(${s})`}}>
             <Heart size={54} fill={C.teal} />
           </Positioned>
         );
@@ -420,7 +421,7 @@ const Nobody: React.FC<T> = ({tl}) => {
   const recF = at('nobody', u.receivedIn);
   const rec = frame < recF ? 0 : spring({frame: frame - recF, fps, config: {damping: 12, stiffness: 180}});
   return (
-    <Card title={u.card} x={1120} y={290} w={560} h={330} inF={at('nobody', u.cardIn)} outF={end('nobody')}>
+    <Card title={u.card} x={1080} y={290} w={560} h={330} inF={at('nobody', u.cardIn)} outF={end('nobody')}>
       <div style={{display: 'flex', flexDirection: 'column', gap: 30, marginTop: 16}}>
         <div style={{alignSelf: 'flex-start', padding: '20px 32px', borderRadius: '28px 28px 28px 8px', background: 'rgba(130,140,175,0.18)', border: `2px solid ${C.grey}`, fontFamily: FONT, fontWeight: 600, fontSize: 40, color: C.grey}}>
           {u.bubble}
@@ -486,15 +487,51 @@ const Reveal: React.FC<T> = ({tl}) => {
   const op = useLife(inF, outF + 1, 8);
   if (frame < inF || frame >= outF) return null;
   const open = frame < openF ? 0 : spring({frame: frame - openF, fps, config: {damping: 10, stiffness: 160}});
-  const burst = interpolate(frame, [openF, openF + 18], [0, 1], clamp);
+  const grow = frame < openF ? 0 : spring({frame: frame - openF, fps, config: {damping: 12, stiffness: 120}});
   const breathe = 1 + 0.025 * Math.sin(((frame - inF) / fps) * Math.PI * 2.2);
+  // the padlock jumps toward the camera: bigger and a little lower/right, then opens
+  const lx = interpolate(grow, [0, 1], [u.lockX, u.openX]);
+  const ly = interpolate(grow, [0, 1], [u.lockY, u.openY]);
+  const scale = interpolate(grow, [0, 1], [1, u.openScale]) * breathe;
+  const since = frame - openF;
+  const flash = since < 0 ? 0 : interpolate(since, [0, 2, 14], [0, 0.85, 0], clamp);
   return (
     <>
-      {frame >= openF && (
-        <Positioned x={960} y={175} style={{width: 600, height: 600, borderRadius: '50%', background: `radial-gradient(circle, rgba(61,214,196,0.8) 0%, rgba(61,214,196,0.25) 35%, rgba(61,214,196,0) 65%)`, opacity: 1 - burst * 0.6, transform: `translate(-50%, -50%) scale(${0.3 + burst * 1.2})`}} />
+      {/* bright teal flash */}
+      {flash > 0 && (
+        <div style={{position: 'absolute', left: -400, top: -400, width: 2720, height: 1880, background: `radial-gradient(circle at ${lx + 400}px ${ly + 400}px, rgba(200,255,248,0.95) 0%, rgba(61,214,196,0.7) 18%, rgba(61,214,196,0.15) 45%, rgba(61,214,196,0) 70%)`, opacity: flash}} />
       )}
-      <Positioned x={960} y={175} style={{opacity: op, transform: `translate(-50%, -50%) scale(${breathe})`}}>
-        <Padlock size={130} open={open} glow={0.4 + open} />
+      {since >= 0 && (
+        <Positioned x={lx} y={ly} style={{width: 700, height: 700, borderRadius: '50%', background: `radial-gradient(circle, rgba(61,214,196,0.8) 0%, rgba(61,214,196,0.25) 35%, rgba(61,214,196,0) 65%)`, opacity: interpolate(since, [0, 20], [1, 0.45], clamp), transform: `translate(-50%, -50%) scale(${0.3 + grow * 1.1})`}} />
+      )}
+      {/* burst of particles out of the lock */}
+      {since >= 0 &&
+        new Array(u.burst).fill(0).map((_, i) => {
+          const ang = (i / u.burst) * Math.PI * 2 + random(`ba${i}`) * 0.4;
+          const speed = 260 + random(`bs${i}`) * 420; // px per second
+          const tt = since / fps;
+          const dist = speed * tt * (1 - Math.min(0.6, tt * 0.5));
+          const size = 4 + random(`bz${i}`) * 6;
+          const color = i % 4 === 0 ? '#FFFFFF' : i % 4 === 1 ? '#7FF0E2' : i % 4 === 2 ? C.teal : '#FF7A59';
+          return (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: lx + Math.cos(ang) * dist - size / 2,
+                top: ly + Math.sin(ang) * dist - size / 2,
+                width: size,
+                height: size,
+                borderRadius: '50%',
+                background: color,
+                boxShadow: `0 0 ${size * 2}px ${color}, 0 0 ${size * 4}px ${color}`,
+                opacity: interpolate(since, [0, 4, 20], [0, 1, 0], clamp),
+              }}
+            />
+          );
+        })}
+      <Positioned x={lx} y={ly} style={{opacity: op, transform: `translate(-50%, -50%) scale(${scale})`}}>
+        <Padlock size={110} open={open} glow={0.5 + open} />
       </Positioned>
     </>
   );
@@ -514,13 +551,42 @@ const Comment: React.FC<T> = ({tl}) => {
   const inF = at('comment', u.heartIn);
   if (frame < inF) return null;
   const s = spring({frame: frame - inF, fps, config: {damping: 9, stiffness: 160}});
-  const bob = 10 * Math.sin(((frame - inF) / fps) * Math.PI * 1.2);
+  const tt = (frame - inF) / fps;
+  const bob = 10 * Math.sin(tt * Math.PI * 1.2);
+  const glowPulse = 0.5 + 0.5 * Math.sin(tt * Math.PI * 1.6);
   return (
     <>
-      <Positioned x={960} y={185 + bob} style={{opacity: s, transform: `translate(-50%, -50%) scale(${s})`, filter: 'drop-shadow(0 0 24px rgba(238,240,248,0.35))'}}>
-        <Heart size={110} fill="#05060D" stroke={C.white} strokeWidth={6} />
+      {/* small hearts floating up around the big heart */}
+      {new Array(u.floatingHearts).fill(0).map((_, i) => {
+        const cycle = 2.2 + random(`fh-c${i}`) * 1.2;
+        const p = ((tt + random(`fh-o${i}`) * cycle) % cycle) / cycle;
+        const x0 = 960 + (random(`fh-x${i}`) - 0.5) * 360;
+        const size = 18 + random(`fh-s${i}`) * 16;
+        const color = i % 3 === 0 ? '#FFFFFF' : i % 3 === 1 ? C.teal : '#FF8FA8';
+        return (
+          <Positioned
+            key={i}
+            x={x0 + 14 * Math.sin(p * Math.PI * 2 + i)}
+            y={u.heartY + 120 - p * 240}
+            style={{opacity: s * Math.sin(p * Math.PI) * 0.9, filter: `drop-shadow(0 0 6px ${color})`}}
+          >
+            <Heart size={size} fill={color} />
+          </Positioned>
+        );
+      })}
+      <Positioned
+        x={960}
+        y={u.heartY + bob}
+        style={{
+          opacity: s,
+          transform: `translate(-50%, -50%) scale(${s})`,
+          filter: `drop-shadow(0 0 ${14 + 10 * glowPulse}px rgba(255,255,255,0.75)) drop-shadow(0 0 ${40 + 20 * glowPulse}px rgba(255,255,255,0.35))`,
+        }}
+      >
+        <Heart size={u.heartSize} fill="#05060D" stroke={C.white} strokeWidth={5} />
       </Positioned>
-      <Pill text={u.pill} x={960} y={80} inF={at('comment', u.pillIn)} outF={end('comment') + 1} />
+      <Pill text={u.pill} x={u.pillX} y={u.pillY} inF={at('comment', u.pillIn)} outF={end('comment') + 1} />
     </>
   );
 };
+

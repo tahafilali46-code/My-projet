@@ -56,7 +56,7 @@ export const SCENES: Scene[] = [
   {id: 'nobody', start: 42.0, line: "that nobody asks if you're okay anymore.", speak: 3.2, pose: 'sad', x: 760, light: 0.6},
   {id: 'trust', start: 46.0, line: "When someone breaks your trust, you don't fight.", speak: 3.6, pose: 'think', x: 760, light: 0.6},
   {id: 'silent', start: 50.5, line: 'You just go silent.', speak: 1.8, pose: 'sad', x: 760, light: 0.55},
-  {id: 'reveal', start: 53.2, line: 'And now... the secret.', speak: 2.7, pose: 'think', x: 960, light: 0.45, cut: true},
+  {id: 'reveal', start: 53.2, line: 'And now... the secret.', speak: 2.7, pose: 'think', x: 960, light: 0.12, cut: true},
   {id: 'lonely', start: 56.9, line: "You feel lonely... even when you're surrounded by people.", speak: 4.2, pose: 'sad', x: 960, light: 0.35},
   {id: 'comment', start: 61.8, line: 'If I was right... comment 🖤', speak: 3.1, pose: 'happy', x: 960, light: 1.0, cut: true, glow: true},
 ];
@@ -90,30 +90,30 @@ export const UI = {
     pillAt: 1.6,
     orbit: {rx: 270, ry: 85, cy: 640, secondsPerTurn: 6},
   },
-  secret: {pill: 'SECRET', lockIn: 0.4, pillIn: 0.8, lockX: 1000, lockY: 560},
-  depressed: {ghostsX: [1300, 1480], ghostsIn: 0.3, bubble: 'depressed?', bubbleIn: 0.9},
+  secret: {pill: 'SECRET', lockIn: 0.2, pillIn: 0.8, lockX: 1000, lockY: 560},
+  depressed: {ghostsX: [1290, 1490], ghostsIn: 0.3, bubble: 'depressed?', bubbleIn: 0.9},
   tired: {
-    card: 'ENERGY', cardIn: 0.4, drainFrom: 70, drainTo: 5, drainStart: 0.8, drainEnd: 4.0, redBelow: 30,
-    pill: 'TIRED OF EXPLAINING', pillIn: 1.8,
+    card: 'ENERGY', cardIn: 0.0, drainFrom: 70, drainTo: 5, drainStart: 0.6, drainEnd: 4.0, redBelow: 30,
+    pill: 'TIRED OF EXPLAINING', pillIn: 1.8, pillY: 690,
   },
-  prove: {card: '3 SIGNS', cardIn: 0.4, numbersIn: [1.0, 1.7, 2.4]},
+  prove: {card: '3 SIGNS', cardIn: 0.2, numbersIn: [0.9, 1.6, 2.3]},
   described: {
     // one card shown across scenes observer -> friends -> letgo
-    card: 'DESCRIBED AS', box: {x: 330, y: 300, w: 560, h: 320}, cardIn: 0.5,
+    card: 'DESCRIBED AS', box: {x: 330, y: 300, w: 560, h: 320}, cardIn: 0.4,
     rows: ['OBSERVER', 'REAL FRIENDS ONLY', 'LETS PEOPLE GO'],
     rowIn: 0.6, // seconds after each scene start
     pill: 'PROOF', pillIn: 0.3,
   },
-  friends: {ghostsX: [1470, 1580], ghostsIn: [1.0, 1.4], heartsIn: [1.8, 2.2], ghostScale: 0.55},
+  friends: {ghostsX: [1560, 1770], ghostsIn: [1.0, 1.4], heartsIn: [1.8, 2.2]},
   letgo: {leaveOnWord: 'If', walkSeconds: 1.6},
   notclose: {lockIn: 0.3, shakeStart: 0.6, shakeSeconds: 1.0, pill: 'NOT EVEN CLOSE', pillIn: 1.4, pulseAt: 3.0, pillX: 1420, pillY: 430},
-  strong: {ghostsX: [320, 450, 580], ghostsIn: [0.4, 0.7, 1.0], card: 'STRONG FOR EVERYONE', cardIn: 0.6, fillStart: 1.0, fillEnd: 3.4},
-  nobody: {card: 'MESSAGES', cardIn: 0.4, bubble: 'are you okay?', received: '0 received', receivedIn: 1.6, ghostsTurnAt: 0.8},
-  trust: {card: 'TRUST', cardIn: 0.4, dropStart: 1.2, dropEnd: 3.6, redBelow: 30},
+  strong: {ghostsX: [140, 316, 492], ghostsIn: [0.2, 0.5, 0.8], card: 'STRONG FOR EVERYONE', cardIn: 0.5, fillStart: 1.0, fillEnd: 3.4},
+  nobody: {card: 'MESSAGES', cardIn: 0.2, bubble: 'are you okay?', received: '0 received', receivedIn: 1.6, ghostsTurnAt: 0.8},
+  trust: {card: 'TRUST', cardIn: 0.0, dropStart: 1.0, dropEnd: 3.6, redBelow: 30},
   silent: {dotsIn: 0.3, dotsOut: 1.6, pill: 'SILENT', pillIn: 0.7},
-  reveal: {lockIn: 0.3, openBeforeEnd: 0.7},
-  lonely: {ghostsX: [300, 460, 620, 1300, 1460, 1620], firstIn: 0.3, stagger: 0.35, pill: 'LONELY', pillIn: 0.6},
-  comment: {heartIn: 0.4, pill: 'COMMENT', pillIn: 0.8},
+  reveal: {lockIn: 0.3, openBeforeEnd: 0.7, lockX: 1250, lockY: 330, openX: 1330, openY: 430, openScale: 2, burst: 28},
+  lonely: {ghostsX: [302, 497, 692, 1228, 1423, 1618], firstIn: 0.3, stagger: 0.35, pill: 'LONELY', pillIn: 0.6},
+  comment: {heartIn: 0.2, heartSize: 220, heartY: 145, pill: 'COMMENT', pillIn: 0.8, pillX: 1240, pillY: 145, floatingHearts: 10},
 } as const;
 
 /** Music (public/music.mp3, optional) */
@@ -145,3 +145,28 @@ export const NORI_GLOW = {
   sparkles: 12, // little twinkling stars around him
   sparkleSeconds: 1.6, // one twinkle cycle
 };
+
+/** Grey "other people" figures, made from Nori's idle.png silhouette. */
+export const GHOSTS = {
+  color: '#5F6996',
+  opacity: 0.75,
+  scale: 0.85, // of Nori's height
+  minGap: 60, // px between a ghost and Nori, never less
+};
+
+/** Nori's figure width / height (from public/nori/idle.png) */
+export const NORI_ASPECT = 561 / 1480;
+
+/** Camera: slow push-in each scene; stronger push toward Nori on emotional lines. */
+export const CAMERA = {
+  push: 1.05, // every scene: 1.00 -> 1.05
+  emotional: {depressed: 1.15, nobody: 1.15, silent: 1.15, lonely: 1.15, reveal: 1.2} as Partial<Record<SceneId, number>>,
+  blendFrames: 15, // smooth hand-over between scenes without a cut
+  focusY: 600, // zoom point for emotional push (keeps feet clear of the captions)
+  revealFocusY: 660,
+  shake: {px: 3, frames: 6}, // when the trust bar hits 0% and when the padlock shakes
+  revealParticleSpeed: 0.25, // particles slow down in "And now... the secret"
+};
+
+/** All cards are drawn this much bigger (box + text). */
+export const CARD_SCALE = 1.25;

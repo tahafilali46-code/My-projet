@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {HEIGHT, LAYOUT, WIDTH} from '../script';
 import {C} from '../theme';
-import {Timeline, lightAt, spotX} from '../timeline';
+import {Timeline, lightAt, particleTime, spotX} from '../timeline';
 
 // Particle colours, matched to Nori: mostly teal + mint, a few scarf-coral and sprout-green.
 const TEAL = '#3DD6C4';
@@ -24,7 +24,8 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
   const light = lightAt(tl, frame);
   const sx = spotX(tl, frame);
   const topX = (sx + WIDTH / 2) / 2; // cone starts near top centre and leans toward the character
-  const t = frame / fps;
+  const t = particleTime(tl, frame); // slows down during the reveal
+  void fps;
   const floor = LAYOUT.floorLineY;
 
   const comets = useMemo(

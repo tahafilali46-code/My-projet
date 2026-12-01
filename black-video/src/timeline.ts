@@ -1,6 +1,6 @@
 /** Turns script.ts into frame numbers: scene ranges, word timings, character state, light. */
 import {Easing, interpolate, random} from 'remotion';
-import {FPS, LAYOUT, Pose, SCENES, Scene, SceneId} from './script';
+import {CAMERA, FPS, HEIGHT, LAYOUT, Pose, SCENES, Scene, SceneId, UI, WIDTH} from './script';
 
 export type TimedWord = {text: string; from: number; to: number};
 export type TimedScene = Scene & {from: number; to: number; words: TimedWord[]};
@@ -148,15 +148,76 @@ export const lightAt = (tl: Timeline, frame: number): number => {
   return l;
 };
 
-/** Slow zoom 1.00 -> 1.03 over each shot (a shot ends at a cut). */
-export const cameraZoom = (tl: Timeline, frame: number): number => {
-  const bounds = [0, ...tl.cuts, tl.total];
-  for (let i = 0; i < bounds.length - 1; i++) {
-    if (frame >= bounds[i] && frame < bounds[i + 1]) {
-      return interpolate(frame, [bounds[i], bounds[i + 1]], [1, 1.03]);
+export type Camera = {scale: number; ox: number; oy: number; dx: number; dy: number};
+
+const ease = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
+/** Camera target inside one scene: zoom amount + zoom point at progress p (0..1). */
+const sceneCamera = (tl: Timeline, i: number, frame: number) => {
+  const s = tl.scenes[i];
+  const p = clamp01((frame - s.from) / Math.max(1, s.to - s.from));
+  const strong = CAMERA.emotional[s.id];
+  if (strong) {
+    // slower, stronger push toward Nori (eased so it keeps creeping in)
+    const oy = s.id === 'reveal' ? CAMERA.revealFocusY : CAMERA.focusY;
+    return {scale: 1 + (strong - 1) * ease(p), ox: characterX(tl, frame), oy};
+  }
+  return {scale: 1 + (CAMERA.push - 1) * p, ox: WIDTH / 2, oy: HEIGHT * 0.62};
+};
+
+/** Small shakes: when the trust bar hits 0% and when the padlock shakes. */
+const shakeStarts = (tl: Timeline) => [
+  tl.byId.notclose.from + Math.round(UI.notclose.shakeStart * FPS),
+  tl.byId.trust.from + Math.round(UI.trust.dropEnd * FPS),
+];
+
+export const cameraAt = (tl: Timeline, frame: number): Camera => {
+  const i = sceneIndexAt(tl, frame);
+  const s = tl.scenes[i];
+  let cam = sceneCamera(tl, i, frame);
+  // without a cut, hand over smoothly from where the previous scene ended
+  if (i > 0 && !s.cut) {
+    const k = clamp01((frame - s.from) / CAMERA.blendFrames);
+    if (k < 1) {
+      const prev = sceneCamera(tl, i - 1, s.from - 1);
+      const e = ease(k);
+      cam = {
+        scale: prev.scale + (cam.scale - prev.scale) * e,
+        ox: prev.ox + (cam.ox - prev.ox) * e,
+        oy: prev.oy + (cam.oy - prev.oy) * e,
+      };
     }
   }
-  return 1.03;
+  let dx = 0;
+  let dy = 0;
+  for (const st of shakeStarts(tl)) {
+    if (frame >= st && frame < st + CAMERA.shake.frames) {
+      const fade = 1 - (frame - st) / CAMERA.shake.frames;
+      dx = (random(`shx${frame}`) * 2 - 1) * CAMERA.shake.px * (0.5 + 0.5 * fade);
+      dy = (random(`shy${frame}`) * 2 - 1) * CAMERA.shake.px * (0.5 + 0.5 * fade);
+    }
+  }
+  return {...cam, dx, dy};
+};
+
+/** Particle clock: normal speed, slowed down during the reveal. */
+export const particleTime = (tl: Timeline, frame: number): number => {
+  const r = tl.byId.reveal;
+  const slow = CAMERA.revealParticleSpeed;
+  const speedAt = (f: number) => {
+    if (f < r.from || f >= r.to + 15) return 1;
+    const inK = clamp01((f - r.from) / 20);
+    const outK = clamp01((r.to + 15 - f) / 15);
+    return 1 - (1 - slow) * Math.min(inK, outK);
+  };
+  // integrate speed over frames (closed form outside the reveal window)
+  if (frame <= r.from) return frame / FPS;
+  let t = r.from / FPS;
+  const end = Math.min(frame, r.to + 15);
+  for (let f = r.from; f < end; f++) t += speedAt(f) / FPS;
+  if (frame > end) t += (frame - end) / FPS;
+  return t;
 };
 
 /** 0..1 strength of the BlurCut effect at this frame. */

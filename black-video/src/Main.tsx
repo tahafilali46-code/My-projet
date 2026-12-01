@@ -6,8 +6,8 @@ import {Captions} from './components/Captions';
 import {Nori} from './components/Nori';
 import {Stage} from './components/Stage';
 import {BehindOverlays, FrontOverlays} from './scenes/Overlays';
-import {Timeline, VoiceWord, buildTimeline, cameraZoom, cutAmount} from './timeline';
-import {SFX_SECONDS, SfxEvent, buildSfx, duckedMusic, sfxFile} from './sfx';
+import {Timeline, VoiceWord, buildTimeline, cameraAt, cutAmount} from './timeline';
+import {SFX_SECONDS, SfxEvent, buildSfx, duckedMusic, sfxFile, sfxGain} from './sfx';
 
 export type MainProps = {
   hasVoice: boolean;
@@ -50,7 +50,7 @@ const SfxTrack: React.FC<{events: SfxEvent[]; files: string[]}> = ({events, file
       if (!file) return null;
       return (
         <Sequence key={i} from={e.frame} durationInFrames={Math.ceil(SFX_SECONDS[e.name] * FPS) + 6} layout="none" name={`sfx ${e.label}`}>
-          <Audio src={staticFile(file)} volume={e.volume} />
+          <Audio src={staticFile(file)} volume={e.volume * sfxGain} />
         </Sequence>
       );
     })}
@@ -61,13 +61,18 @@ export const Main: React.FC<MainProps> = ({hasVoice, hasMusic, voiceWords, files
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const tl = useMemo(() => buildTimeline(durationInFrames, voiceWords), [durationInFrames, voiceWords]);
-  const zoom = cameraZoom(tl, frame);
+  const cam = cameraAt(tl, frame);
   const sfx = useMemo(() => buildSfx(tl), [tl]);
 
   return (
     <AbsoluteFill style={{backgroundColor: '#08091A'}}>
       <BlurCut tl={tl}>
-        <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 62%'}}>
+        <AbsoluteFill
+          style={{
+            transform: `translate(${cam.dx}px, ${cam.dy}px) scale(${cam.scale})`,
+            transformOrigin: `${cam.ox}px ${cam.oy}px`,
+          }}
+        >
           <Stage tl={tl} />
           <BehindOverlays tl={tl} files={files} />
           <Nori tl={tl} files={files} />

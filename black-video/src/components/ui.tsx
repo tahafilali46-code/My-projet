@@ -1,7 +1,7 @@
 /** Reusable on-screen elements: Card, Pill, CheckRow, Ghost, icons. */
 import React from 'react';
 import {interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {LAYOUT} from '../script';
+import {CARD_SCALE, GHOSTS, LAYOUT, NORI_ASPECT} from '../script';
 import {C, FONT} from '../theme';
 import {NoriSvg} from './NoriSvg';
 
@@ -33,30 +33,41 @@ export const Card: React.FC<{
   const op = useLife(inF, outF);
   if (frame < inF || frame >= outF) return null;
   const s = spring({frame: frame - inF, fps, config: {damping: 14, stiffness: 160}});
+  // drawn CARD_SCALE bigger (box + text), around the same centre
+  const k = CARD_SCALE;
   return (
     <div
       style={{
         position: 'absolute',
-        left: x,
-        top: y,
-        width: w,
-        height: h,
-        boxSizing: 'border-box',
-        borderRadius: 18,
-        border: `3px solid ${C.cardBorder}`,
-        background: C.card,
-        boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
+        left: x - (w * (k - 1)) / 2,
+        top: y - (h * (k - 1)) / 2,
+        width: w * k,
+        height: h * k,
         opacity: op,
         transform: `translateY(${interpolate(s, [0, 1], [20, 0])}px) scale(${interpolate(s, [0, 1], [0.95, 1])})`,
-        fontFamily: FONT,
-        padding: '26px 30px',
       }}
     >
-      <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18}}>
-        <div style={{width: 12, height: 12, borderRadius: 6, background: C.teal, boxShadow: `0 0 12px ${C.teal}`}} />
-        <div style={{color: C.grey, fontWeight: 700, fontSize: 24, letterSpacing: 2, textTransform: 'uppercase'}}>{title}</div>
+      <div
+        style={{
+          width: w,
+          height: h,
+          transform: `scale(${k})`,
+          transformOrigin: '0 0',
+          boxSizing: 'border-box',
+          borderRadius: 18,
+          border: `3px solid ${C.cardBorder}`,
+          background: C.card,
+          boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
+          fontFamily: FONT,
+          padding: '26px 30px',
+        }}
+      >
+        <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18}}>
+          <div style={{width: 12, height: 12, borderRadius: 6, background: C.teal, boxShadow: `0 0 12px ${C.teal}`}} />
+          <div style={{color: C.grey, fontWeight: 700, fontSize: 24, letterSpacing: 2, textTransform: 'uppercase'}}>{title}</div>
+        </div>
+        {children}
       </div>
-      {children}
     </div>
   );
 };
@@ -138,9 +149,11 @@ export const CheckRow: React.FC<{text: string; inF: number}> = ({text, inF}) => 
 
 // ---------- Ghost ----------
 
-const GHOST_SOLID = '#4E567D';
-
-/** "Other people": the idle silhouette tinted grey-blue at 80% opacity, no face. */
+/**
+ * "Other people": Nori's idle.png silhouette tinted GHOSTS.color at GHOSTS.opacity,
+ * no face, GHOSTS.scale of Nori's height. If `avoidX` (Nori's x) is given, the ghost
+ * is pushed sideways so there is always at least GHOSTS.minGap px between them.
+ */
 export const Ghost: React.FC<{
   x: number;
   inF: number;
@@ -149,31 +162,36 @@ export const Ghost: React.FC<{
   mirror?: boolean;
   files: string[];
   seed?: number;
-  dim?: number; // extra multiplier (e.g. when the stage is dark)
+  dim?: number; // extra brightness multiplier (e.g. when the stage is dark)
   hop?: boolean; // walking
   alpha?: number; // extra fade
-}> = ({x, inF, outF, scale = 0.72, mirror, files, seed = 0, dim = 1, hop, alpha = 1}) => {
+  avoidX?: number;
+}> = ({x, inF, outF, scale = GHOSTS.scale, mirror, files, seed = 0, dim = 1, hop, alpha = 1, avoidX}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const op = useLife(inF, outF, 10);
   if (frame < inF || frame >= outF) return null;
   const h = LAYOUT.characterHeight * scale;
-  const w = (h * 300) / 400;
+  const figureW = h * NORI_ASPECT;
+  if (avoidX !== undefined) {
+    const minDist = (LAYOUT.characterHeight * NORI_ASPECT) / 2 + figureW / 2 + GHOSTS.minGap;
+    if (Math.abs(x - avoidX) < minDist) x = avoidX + Math.sign(x - avoidX || 1) * minDist;
+  }
   const t = frame / fps;
   let y = 3 * Math.sin(2 * Math.PI * (t / 3.4) + seed * 1.7);
   if (hop) y -= 8 * Math.abs(Math.sin(2 * Math.PI * t));
   const usePng = files.includes('nori/idle.png');
+  const boxW = usePng ? figureW : (h * 300) / 400;
   return (
     <div
       style={{
         position: 'absolute',
-        left: x - w / 2,
+        left: x - boxW / 2,
         top: LAYOUT.feetY - h,
-        width: w,
+        width: boxW,
         height: h,
-        // #5F6996 at 80% over the background, drawn solid so overlapping people don't stack
-        opacity: op * alpha,
-        filter: `brightness(${dim}) drop-shadow(-4px 0 3px rgba(8,9,26,0.85))`,
+        opacity: op * alpha * GHOSTS.opacity,
+        filter: dim < 1 ? `brightness(${dim})` : undefined,
         transform: `translateY(${y}px) ${mirror ? 'scaleX(-1)' : ''}`,
         transformOrigin: '50% 100%',
       }}
@@ -183,15 +201,14 @@ export const Ghost: React.FC<{
           style={{
             width: '100%',
             height: '100%',
-            background: GHOST_SOLID,
+            background: GHOSTS.color,
             WebkitMaskImage: `url(${staticFile('nori/idle.png')})`,
-            WebkitMaskSize: 'contain',
+            WebkitMaskSize: '100% 100%',
             WebkitMaskRepeat: 'no-repeat',
-            WebkitMaskPosition: 'center bottom',
           }}
         />
       ) : (
-        <NoriSvg pose="idle" silhouette={GHOST_SOLID} uid={`ghost-${seed}`} />
+        <NoriSvg pose="idle" silhouette={GHOSTS.color} uid={`ghost-${seed}`} />
       )}
     </div>
   );
