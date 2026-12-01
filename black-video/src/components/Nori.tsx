@@ -194,7 +194,11 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
     if (bt >= 0 && bt <= M.blinkFrames) lid = Math.sin((bt / M.blinkFrames) * Math.PI);
   }
 
-  const filters = [NORI_GLOW.outer, g.bright < 1 ? `brightness(${g.bright.toFixed(3)})` : ''].filter(Boolean).join(' ');
+  const gp = NORI_GLOW.strength * (0.85 + 0.15 * Math.sin((2 * Math.PI * time) / NORI_GLOW.pulseSeconds));
+  const glow = gp > 0
+    ? `drop-shadow(0 0 6px rgba(170,255,240,${(0.85 * gp).toFixed(3)})) drop-shadow(0 0 22px rgba(61,214,196,${(0.75 * gp).toFixed(3)})) drop-shadow(0 0 55px rgba(61,214,196,${(0.5 * gp).toFixed(3)}))`
+    : '';
+  const filters = [glow, g.bright < 1 ? `brightness(${g.bright.toFixed(3)})` : ''].filter(Boolean).join(' ');
 
   const container: React.CSSProperties = {
     position: 'absolute',

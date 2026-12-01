@@ -143,8 +143,10 @@ export const LAYOUT = {
 
 /** Nori's own glow (always on): soft aura behind, glowing outline, twinkling sparkles. */
 export const NORI_GLOW = {
-  outer: 'drop-shadow(0 0 25px rgba(61,214,196,0.35))', // Nori glows by himself
-  backGlow: 0.06, // very faint wide teal glow behind him (radius below)
+  // Nori glows by himself: a bright thin rim + a wide soft halo, gently pulsing
+  strength: 1, // 0 = no glow, 1 = default, 1.5 = even stronger
+  pulseSeconds: 2.4,
+  backGlow: 0.1, // faint wide teal glow behind him (radius below)
   backGlowRadius: 600,
   sparkles: 12, // little twinkling stars around him
   sparkleSeconds: 1.6, // one twinkle cycle
