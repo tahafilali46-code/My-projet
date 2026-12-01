@@ -100,7 +100,10 @@ export const poseSegments = (tl: Timeline): PoseSeg[] => {
     } else {
       segs.push({from: s.from, pose: s.pose, mirror: !!s.mirror});
     }
-    for (const p of s.poses ?? []) segs.push({from: s.from + sec(p.at), pose: p.pose, mirror: !!p.mirror});
+    for (const p of s.poses ?? []) {
+      const base = p.atWord !== undefined ? wordFrame(s, p.atWord) : s.from + sec(p.at ?? 0);
+      segs.push({from: base + sec(p.offset ?? 0), pose: p.pose, mirror: !!p.mirror});
+    }
   });
   segs.sort((a, b) => a.from - b.from);
   // merge identical neighbours so nothing re-animates without a real change

@@ -23,6 +23,12 @@ The first render downloads a headless Chrome. If you already have one, set `REMO
 
 To change a line or a time, edit that file only.
 
+## Nori puppet rig
+
+`python scripts/build_rig.py` cuts `public/nori/idle.png` into layers in `public/nori/rig/` (head, body, two arms, scarf, eyelids) and writes the pivots to `src/rig.generated.ts`. Check `public/nori/rig/debug.png` after changing the picture.
+Gestures per scene are the `pose` / `poses` fields in `src/script.ts` (idle, point, happy, think, sad, shrug, wave, hips); angles and timings are in `RIG_MOTION`.
+If `sad.png`, `happy.png` or `think.png` exist in `public/nori/`, run the script again: their faces are used for those gestures while the arms stay rigged.
+
 ## Sound effects
 
 All sound events and their volumes are in **`src/sfx.ts`** (`VOL` at the top).

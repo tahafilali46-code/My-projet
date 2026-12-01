@@ -1,6 +1,6 @@
 import React, {useMemo} from 'react';
 import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
-import {HEIGHT, LAYOUT, WIDTH} from '../script';
+import {HEIGHT, LAYOUT, NORI_GLOW, WIDTH} from '../script';
 import {C} from '../theme';
 import {Timeline, lightAt, particleTime, spotX} from '../timeline';
 
@@ -23,7 +23,6 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
   const {fps} = useVideoConfig();
   const light = lightAt(tl, frame);
   const sx = spotX(tl, frame);
-  const topX = (sx + WIDTH / 2) / 2; // cone starts near top centre and leans toward the character
   const t = particleTime(tl, frame); // slows down during the reveal
   void fps;
   const floor = LAYOUT.floorLineY;
@@ -95,29 +94,31 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
         />
       ))}
 
-      {/* light cone */}
-      <svg width={WIDTH} height={HEIGHT} style={{position: 'absolute', inset: 0, filter: 'blur(70px)', opacity: light}}>
-        <defs>
-          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={C.spot} stopOpacity={0.75} />
-            <stop offset="100%" stopColor={C.spot} stopOpacity={0.35} />
-          </linearGradient>
-        </defs>
-        <polygon points={`${topX - 70},-80 ${topX + 70},-80 ${sx + 330},${floor} ${sx - 330},${floor}`} fill="url(#cone)" />
-      </svg>
-
-      {/* pool of light on the floor */}
+      {/* very faint, wide teal glow behind Nori (no spotlight) */}
       <div
         style={{
           position: 'absolute',
-          left: sx - 340,
-          top: floor - 60,
-          width: 680,
-          height: 120,
+          left: sx - NORI_GLOW.backGlowRadius,
+          top: floor - LAYOUT.characterHeight / 2 - NORI_GLOW.backGlowRadius,
+          width: NORI_GLOW.backGlowRadius * 2,
+          height: NORI_GLOW.backGlowRadius * 2,
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse at center, rgba(110,122,210,0.75) 0%, rgba(70,80,160,0.35) 45%, rgba(70,80,160,0) 72%)',
-          filter: 'blur(14px)',
-          opacity: light,
+          background: `radial-gradient(circle, ${TEAL} 0%, rgba(61,214,196,0) 70%)`,
+          opacity: NORI_GLOW.backGlow,
+        }}
+      />
+
+      {/* soft small shadow under his feet */}
+      <div
+        style={{
+          position: 'absolute',
+          left: sx - 150,
+          top: floor - 22,
+          width: 300,
+          height: 40,
+          borderRadius: '50%',
+          background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 75%)',
+          filter: 'blur(6px)',
         }}
       />
 

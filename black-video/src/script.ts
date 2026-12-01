@@ -13,7 +13,9 @@ export const HEIGHT = 1080;
 export const DURATION_IN_FRAMES = 1990; // ~66.3 s
 export const END_HOLD_SECONDS = 1.4; // hold after the last line
 
-export type Pose = 'idle' | 'point' | 'happy' | 'think' | 'sad' | 'walk';
+/** Gestures of the rigged Nori. point: mirror=true points LEFT (screen), otherwise right.
+ *  wave: one-arm goodbye (same side rule). shrug / hips: both arms out 40 / 30 deg. */
+export type Pose = 'idle' | 'point' | 'happy' | 'think' | 'sad' | 'walk' | 'shrug' | 'wave' | 'hips';
 
 export type SceneId =
   | 'hook' | 'secret' | 'depressed' | 'tired' | 'prove' | 'observer' | 'friends' | 'letgo'
@@ -30,7 +32,7 @@ export type Scene = {
   /** character centre x in px (target position for this scene) */
   x: number;
   /** extra pose changes inside the scene (seconds after the scene start) */
-  poses?: {at: number; pose: Pose; mirror?: boolean}[];
+  poses?: {at?: number; atWord?: string; offset?: number; pose: Pose; mirror?: boolean}[];
   /** multiplies spotlight + particle opacity */
   light: number;
   /** BlurCut transition into this scene (character jumps to x instead of walking) */
@@ -46,13 +48,15 @@ export const SCENES: Scene[] = [
     poses: [{at: 1.2, pose: 'point', mirror: true}]},
   {id: 'secret', start: 3.1, line: 'I know your secret...', speak: 2.0, pose: 'think', x: 600, light: 1.0},
   {id: 'depressed', start: 5.8, line: "People think you're depressed.", speak: 2.1, pose: 'sad', x: 620, light: 1.0},
-  {id: 'tired', start: 8.4, line: "You're not... you're just tired of explaining yourself.", speak: 4.1, pose: 'idle', x: 700, light: 1.0},
+  {id: 'tired', start: 8.4, line: "You're not... you're just tired of explaining yourself.", speak: 4.1, pose: 'shrug', x: 700, light: 1.0,
+    poses: [{at: 0.7, pose: 'idle'}]},
   {id: 'prove', start: 13.0, line: 'But first, let me prove I know you.', speak: 3.0, pose: 'point', x: 760, light: 1.0, cut: true},
   {id: 'observer', start: 17.5, line: 'You notice everything, but say very little.', speak: 3.2, pose: 'point', mirror: true, x: 1280, light: 1.0},
   {id: 'friends', start: 21.5, line: "You'd rather have two real friends than a hundred fake ones.", speak: 4.6, pose: 'happy', x: 1280, light: 1.0},
-  {id: 'letgo', start: 27.5, line: "You don't chase people. If they leave... you let them.", speak: 4.4, pose: 'idle', x: 1280, light: 1.0},
+  {id: 'letgo', start: 27.5, line: "You don't chase people. If they leave... you let them.", speak: 4.4, pose: 'idle', x: 1280, light: 1.0,
+    poses: [{atWord: 'let', pose: 'wave'}, {atWord: 'let', offset: 1.4, pose: 'idle'}]},
   {id: 'notclose', start: 32.9, line: "But that's not your secret. Not even close.", speak: 3.4, pose: 'think', x: 960, light: 0.85, cut: true},
-  {id: 'strong', start: 37.4, line: "You've been strong for everyone for so long...", speak: 3.8, pose: 'idle', x: 760, light: 0.65},
+  {id: 'strong', start: 37.4, line: "You've been strong for everyone for so long...", speak: 3.8, pose: 'hips', x: 760, light: 0.65},
   {id: 'nobody', start: 42.0, line: "that nobody asks if you're okay anymore.", speak: 3.2, pose: 'sad', x: 760, light: 0.6},
   {id: 'trust', start: 46.0, line: "When someone breaks your trust, you don't fight.", speak: 3.6, pose: 'think', x: 760, light: 0.6},
   {id: 'silent', start: 50.5, line: 'You just go silent.', speak: 1.8, pose: 'sad', x: 760, light: 0.55},
@@ -139,11 +143,29 @@ export const LAYOUT = {
 
 /** Nori's own glow (always on): soft aura behind, glowing outline, twinkling sparkles. */
 export const NORI_GLOW = {
-  aura: 0.4, // opacity of the soft teal halo behind him
-  auraPulseSeconds: 2.4,
-  rim: 1.0, // strength of the glowing outline (0 = off)
+  outer: 'drop-shadow(0 0 25px rgba(61,214,196,0.35))', // Nori glows by himself
+  backGlow: 0.06, // very faint wide teal glow behind him (radius below)
+  backGlowRadius: 600,
   sparkles: 12, // little twinkling stars around him
   sparkleSeconds: 1.6, // one twinkle cycle
+};
+
+/** Rig motion (degrees; + = clockwise on screen). */
+export const RIG_MOTION = {
+  transitionFrames: 10, // spring between gestures
+  headSway: 3, headSwaySeconds: 4.5,
+  armSwing: 3, armSwingSeconds: 3,
+  blinkEvery: [3, 4] as [number, number], blinkFrames: 6,
+  reactHop: 8, reactHeadTurn: 6, reactSeconds: 0.6,
+  // gesture targets
+  point: {arm: 85, head: 6, wiggle: 4},
+  happy: {arms: 110, wave: 15},
+  wave: {arm: 110, wave: 15},
+  think: {arm: -162, armScale: 0.75, head: -8},
+  sad: {armsIn: 6, head: 10, sink: 10, brightness: 0.85, breathSeconds: 4.2},
+  shrug: {arms: 40},
+  hips: {arms: 30},
+  walkSwing: 12,
 };
 
 /** Grey "other people" figures, made from Nori's idle.png silhouette. */

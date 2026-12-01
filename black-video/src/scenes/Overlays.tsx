@@ -32,7 +32,7 @@ export const BehindOverlays: React.FC<P> = ({tl, files}) => {
   const leavingX = interpolate(frame, [leaveF, leaveF + leaveDur], [UI.friends.ghostsX[1], 2150], clamp);
   const leaving = frame >= leaveF && frame < leaveF + leaveDur;
 
-  const lonelyDim = 0.75;
+  const lonelyDim = 1; // keep the crowd visible in the dark lonely scene
   const noriX = characterX(tl, frame); // ghosts keep their distance from Nori
 
   return (

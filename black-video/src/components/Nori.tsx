@@ -1,13 +1,17 @@
 import React, {useMemo} from 'react';
 import {Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {LAYOUT, NORI_GLOW, Pose} from '../script';
+import {FPS, LAYOUT, NORI_GLOW, Pose, RIG_MOTION as M} from '../script';
 import {C} from '../theme';
-import {Timeline, characterX, glowAt, poseSegments} from '../timeline';
+import {RIG} from '../rig.generated';
+import {buildSfx} from '../sfx';
+import {PoseSeg, Timeline, characterX, poseSegments} from '../timeline';
 import {NoriSvg} from './NoriSvg';
 
 const H = LAYOUT.characterHeight;
 const W_SVG = Math.round((H * 300) / 400);
 const BOX_W = 700; // wide enough for any PNG pose
+const K = H / RIG.height; // rig canvas -> screen
+const RW = RIG.width * K;
 
 /** Which PNG to use for a pose (falls back to idle.png), or null to draw the vector Nori. */
 export const pngFor = (pose: Pose, files: string[]): string | null => {
@@ -16,52 +20,128 @@ export const pngFor = (pose: Pose, files: string[]): string | null => {
   return null;
 };
 
-const PoseImage: React.FC<{pose: Pose; files: string[]; walkPhase: number; blink: number; uid: string}> = ({
-  pose, files, walkPhase, blink, uid,
-}) => {
-  const png = pngFor(pose, files);
-  if (png) {
-    return <Img src={staticFile(png)} style={{height: H, width: 'auto', display: 'block'}} />;
-  }
-  return (
-    <div style={{width: W_SVG, height: H}}>
-      <NoriSvg pose={pose} walkPhase={walkPhase} blink={blink} uid={uid} />
-    </div>
-  );
+const hasRig = (files: string[]) => files.includes('nori/rig/body.png');
+
+// ---------------- gestures ----------------
+
+type G = {
+  armL: number; armR: number; scaleL: number; scaleR: number; head: number; sink: number; bright: number;
+  waveL: number; waveR: number; wiggleL: number; wiggleR: number; swing: number;
 };
+const BASE: G = {armL: 0, armR: 0, scaleL: 1, scaleR: 1, head: 0, sink: 0, bright: 1, waveL: 0, waveR: 0, wiggleL: 0, wiggleR: 0, swing: 0};
+
+/** Target values for a gesture. "left" = the screen-left arm / pointing to screen-left. */
+const target = (pose: Pose, left: boolean): G => {
+  switch (pose) {
+    case 'walk':
+      return {...BASE, swing: M.walkSwing};
+    case 'point':
+      return left
+        ? {...BASE, armL: M.point.arm, head: -M.point.head, wiggleL: M.point.wiggle}
+        : {...BASE, armR: -M.point.arm, head: M.point.head, wiggleR: M.point.wiggle};
+    case 'happy':
+      return {...BASE, armL: M.happy.arms, armR: -M.happy.arms, waveL: M.happy.wave, waveR: M.happy.wave};
+    case 'wave':
+      return left ? {...BASE, armL: M.wave.arm, waveL: M.wave.wave} : {...BASE, armR: -M.wave.arm, waveR: M.wave.wave};
+    case 'think':
+      return {...BASE, armL: M.think.arm, scaleL: M.think.armScale, head: M.think.head};
+    case 'sad':
+      return {...BASE, armL: -M.sad.armsIn, armR: M.sad.armsIn, head: M.sad.head, sink: M.sad.sink, bright: M.sad.brightness};
+    case 'shrug':
+      return {...BASE, armL: M.shrug.arms, armR: -M.shrug.arms};
+    case 'hips':
+      return {...BASE, armL: M.hips.arms, armR: -M.hips.arms};
+    default:
+      return BASE;
+  }
+};
+
+const segIndexAt = (segs: PoseSeg[], frame: number) => {
+  let idx = 0;
+  segs.forEach((s, i) => {
+    if (frame >= s.from) idx = i;
+  });
+  return idx;
+};
+
+/** Spring-blended gesture values at a frame. */
+const gestureAt = (segs: PoseSeg[], frame: number, fps: number): {g: G; idx: number; t: number} => {
+  const idx = segIndexAt(segs, frame);
+  const seg = segs[idx];
+  const cur = target(seg.pose, seg.mirror);
+  const t = frame - seg.from;
+  if (idx === 0) return {g: cur, idx, t};
+  const prev = target(segs[idx - 1].pose, segs[idx - 1].mirror);
+  const k = spring({frame: t, fps, durationInFrames: M.transitionFrames + 4, config: {damping: 14, stiffness: 170}});
+  const g = {} as G;
+  (Object.keys(BASE) as (keyof G)[]).forEach((key) => {
+    g[key] = prev[key] + (cur[key] - prev[key]) * k;
+  });
+  return {g, idx, t};
+};
+
+// ---------------- the component ----------------
 
 export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const segs = useMemo(() => poseSegments(tl), [tl]);
+  const rig = hasRig(files);
 
-  let idx = 0;
-  segs.forEach((s, i) => {
-    if (frame >= s.from) idx = i;
-  });
+  // breathing phase is integrated so slower breathing (sad) never jumps
+  const breathPhase = useMemo(() => {
+    const out = new Float64Array(tl.total + 1);
+    for (let f = 1; f <= tl.total; f++) {
+      const {g} = gestureAt(segs, f, FPS);
+      const sadAmt = (1 - g.bright) / (1 - M.sad.brightness || 1);
+      const period = 2.8 + (M.sad.breathSeconds - 2.8) * Math.max(0, Math.min(1, sadAmt));
+      out[f] = out[f - 1] + 1 / (period * FPS);
+    }
+    return out;
+  }, [tl, segs]);
+
+  // blinks every 3-4 s
+  const blinks = useMemo(() => {
+    const out: number[] = [];
+    let f = 40;
+    let i = 0;
+    while (f < tl.total) {
+      out.push(f);
+      f += Math.round((M.blinkEvery[0] + random(`blink${i++}`) * (M.blinkEvery[1] - M.blinkEvery[0])) * FPS);
+    }
+    return out;
+  }, [tl]);
+
+  // small surprise reaction to every new card / pill / bubble
+  const reactions = useMemo(
+    () =>
+      buildSfx(tl)
+        .filter((e) => /^(card|pill|bubble)/.test(e.label))
+        .map((e) => {
+          const nx = characterX(tl, e.frame);
+          const dir = nx < 900 ? 1 : nx > 1020 ? -1 : e.frame < tl.byId.secret.from ? -1 : 1;
+          return {frame: e.frame, dir};
+        }),
+    [tl],
+  );
+
+  const {g, idx, t} = gestureAt(segs, frame, fps);
   const seg = segs[idx];
   const prev = idx > 0 ? segs[idx - 1] : null;
-  const t = frame - seg.from;
-  const fade = prev ? Math.min(1, t / 6) : 1;
-
-  // two poses that use the same PNG (e.g. both fall back to idle.png) need no crossfade
-  const samePicture =
-    !!prev && pngFor(prev.pose, files) !== null && pngFor(prev.pose, files) === pngFor(seg.pose, files);
-
   const x = characterX(tl, frame);
   const time = frame / fps;
 
-  // always alive: breathing + bob
-  const breathe = 1 + 0.0075 * (1 - Math.cos((2 * Math.PI * time) / 2.8));
-  let y = 4 * Math.sin((2 * Math.PI * time) / 3);
+  // breathing + idle bob
+  const breathe = 1 + 0.0075 * (1 - Math.cos(2 * Math.PI * breathPhase[Math.min(frame, tl.total)]));
+  let y = 4 * Math.sin((2 * Math.PI * time) / 3) + g.sink;
 
   // intro: already centre stage at frame 0, soft fade + small pop (0.9 -> 1.0)
   const intro = spring({frame, fps, durationInFrames: LAYOUT.introFrames, config: {damping: 14, stiffness: 160}});
   const introScale = interpolate(intro, [0, 1], [0.9, 1]);
   const introOpacity = interpolate(frame, [0, LAYOUT.introFrames], [0.5, 1], {extrapolateRight: 'clamp'});
 
-  // pose change squash
-  const squash = prev ? interpolate(spring({frame: t, fps, config: {damping: 12, stiffness: 180}}), [0, 1], [0.96, 1]) : 1;
+  // small squash on every gesture change
+  const squash = prev ? interpolate(spring({frame: t, fps, config: {damping: 12, stiffness: 180}}), [0, 1], [0.98, 1]) : 1;
 
   // walking hop: twice per second
   if (seg.pose === 'walk') y -= 10 * Math.abs(Math.sin(2 * Math.PI * time));
@@ -76,83 +156,131 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
     y -= 30 * (jump(2) + jump(16));
   }
 
-  // sad: sink and darken (eased in/out)
-  const sadNow = seg.pose === 'sad' ? Math.min(1, t / 8) : prev?.pose === 'sad' ? Math.max(0, 1 - t / 8) : 0;
-  y += 10 * sadNow;
-  const brightness = 1 - 0.15 * sadNow;
+  // reactions: 8 px hop + head turns toward the new element
+  let reactTurn = 0;
+  for (const r of reactions) {
+    const rt = frame - r.frame;
+    if (rt < 0 || rt > M.reactSeconds * fps + 20) continue;
+    const up = spring({frame: rt, fps, config: {damping: 10, stiffness: 260}});
+    const down = spring({frame: rt - 5, fps, config: {damping: 10, stiffness: 260}});
+    y -= M.reactHop * Math.max(0, up - down);
+    const turnIn = spring({frame: rt, fps, config: {damping: 14, stiffness: 160}});
+    const turnOut = spring({frame: rt - Math.round(M.reactSeconds * fps), fps, config: {damping: 14, stiffness: 160}});
+    reactTurn += M.reactHeadTurn * r.dir * (turnIn - turnOut);
+  }
 
-  const glow = glowAt(tl, frame);
+  // always-on sway + gesture oscillations
+  const head = g.head + M.headSway * Math.sin((2 * Math.PI * time) / M.headSwaySeconds) + reactTurn;
+  const sw = Math.sin((2 * Math.PI * time) / M.armSwingSeconds);
+  const wave = Math.sin(2 * Math.PI * 2.2 * time);
+  const wiggle = Math.sin(2 * Math.PI * 3 * time);
+  const walk = Math.sin(2 * Math.PI * 2 * time);
+  const armL = g.armL + M.armSwing * sw + g.waveL * wave + g.wiggleL * wiggle + g.swing * walk;
+  const armR = g.armR - M.armSwing * Math.sin((2 * Math.PI * time) / M.armSwingSeconds + 0.7) - g.waveR * wave - g.wiggleR * wiggle - g.swing * walk;
 
-  // always-on glow: pulsing aura + glowing outline + sparkles
-  const pulse = 0.5 + 0.5 * Math.sin((2 * Math.PI * time) / NORI_GLOW.auraPulseSeconds);
-  const aura = Math.max(glow, NORI_GLOW.aura * (0.75 + 0.25 * pulse)) * introOpacity;
-  const rimA = Math.min(1, (0.75 + 0.25 * pulse) * NORI_GLOW.rim);
-  const rim = NORI_GLOW.rim > 0
-    ? `drop-shadow(0 0 6px rgba(160,255,240,${rimA.toFixed(3)})) drop-shadow(0 0 18px rgba(61,214,196,${rimA.toFixed(3)})) drop-shadow(0 0 45px rgba(61,214,196,${(rimA * 0.6).toFixed(3)}))`
-    : '';
-  const filters = [rim, brightness < 1 ? `brightness(${brightness})` : ''].filter(Boolean).join(' ');
-  const walkPhase = (time * 2) % 1;
-  const blinkCycle = frame % 100;
-  const blink = blinkCycle < 4 ? Math.sin((blinkCycle / 4) * Math.PI) : 0;
+  // blink: eyelids 0 -> 1 -> 0 over 6 frames
+  let lid = 0;
+  for (const b of blinks) {
+    const bt = frame - b;
+    if (bt >= 0 && bt <= M.blinkFrames) lid = Math.sin((bt / M.blinkFrames) * Math.PI);
+  }
 
-  const layer = (pose: Pose, mirror: boolean, opacity: number, key: string) => (
-    <div
-      key={key}
-      style={{
-        position: 'absolute',
-        left: 0,
-        bottom: 0,
-        width: BOX_W,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-end',
-        opacity,
-        transform: mirror ? 'scaleX(-1)' : undefined,
-      }}
-    >
-      <PoseImage pose={pose} files={files} walkPhase={walkPhase} blink={blink} uid={key} />
-    </div>
-  );
+  const filters = [NORI_GLOW.outer, g.bright < 1 ? `brightness(${g.bright.toFixed(3)})` : ''].filter(Boolean).join(' ');
+
+  const container: React.CSSProperties = {
+    position: 'absolute',
+    left: x - (rig ? RW : BOX_W) / 2,
+    top: LAYOUT.feetY - H,
+    width: rig ? RW : BOX_W,
+    height: H,
+    transform: `translateY(${y}px) scale(${squash * introScale}) scaleY(${breathe})`,
+    opacity: introOpacity,
+    transformOrigin: '50% 100%',
+    filter: filters,
+  };
 
   return (
     <>
-      {aura > 0 && (
-        <div
-          style={{
-            position: 'absolute',
-            left: x - 380,
-            top: LAYOUT.feetY - H / 2 - 380,
-            width: 760,
-            height: 760,
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${C.teal} 0%, rgba(61,214,196,0.35) 30%, rgba(61,214,196,0) 68%)`,
-            opacity: aura,
-          }}
-        />
-      )}
-      <div
-        style={{
-          position: 'absolute',
-          left: x - BOX_W / 2,
-          top: LAYOUT.feetY - H,
-          width: BOX_W,
-          height: H,
-          transform: `translateY(${y}px) scale(${squash * introScale}) scaleY(${breathe})`,
-          opacity: introOpacity,
-          transformOrigin: '50% 100%',
-          filter: filters || undefined,
-        }}
-      >
-        {/* old pose stays solid underneath while the new one fades in on top (no see-through moment) */}
-        {prev && fade < 1 && !samePicture && layer(prev.pose, prev.mirror, 1, `nori-prev-${idx}`)}
-        {layer(seg.pose, seg.mirror, samePicture ? 1 : fade, `nori-${idx}`)}
+      <div style={container}>
+        {rig ? (
+          <RigLayers armL={armL} armR={armR} scaleL={g.scaleL} scaleR={g.scaleR} head={head} lid={lid}
+            pose={seg.pose} prevPose={prev?.pose ?? null} t={t} />
+        ) : (
+          <PoseImage pose={seg.pose} files={files} walkPhase={(time * 2) % 1} blink={lid} uid={`nori-${idx}`} />
+        )}
       </div>
       <Sparkles x={x} y={y} time={time} opacity={introOpacity} />
     </>
   );
 };
 
-/** Little 4-point stars that twinkle around Nori and follow him. */
+// ---------------- rig layers ----------------
+
+const layerStyle = (pivot: readonly number[], transform: string): React.CSSProperties => ({
+  position: 'absolute',
+  left: 0,
+  top: 0,
+  width: RW,
+  height: H,
+  transformOrigin: `${pivot[0] * K}px ${pivot[1] * K}px`,
+  transform,
+});
+
+const headFile = (pose: Pose | null) =>
+  pose && (RIG.expressions as readonly string[]).includes(pose) ? `nori/rig/head_${pose}.png` : 'nori/rig/head.png';
+
+const RigLayers: React.FC<{
+  armL: number; armR: number; scaleL: number; scaleR: number; head: number; lid: number;
+  pose: Pose; prevPose: Pose | null; t: number;
+}> = ({armL, armR, scaleL, scaleR, head, lid, pose, prevPose, t}) => {
+  const cur = headFile(pose);
+  const old = headFile(prevPose);
+  const faceFade = cur !== old ? Math.min(1, t / 8) : 1;
+  const P = RIG.pivots;
+  const lidStyle = (side: 'left' | 'right'): React.CSSProperties => {
+    const e = RIG.eyes[side];
+    return {
+      position: 'absolute', left: 0, top: 0, width: RW, height: H,
+      transformOrigin: `${e.cx * K}px ${(e.cy - e.ry) * K}px`,
+      transform: `scaleY(${lid})`,
+      opacity: lid > 0.02 ? 1 : 0,
+    };
+  };
+  return (
+    <>
+      <div style={layerStyle(P.neck, `rotate(${head}deg)`)}>
+        {faceFade < 1 && <Img src={staticFile(old)} style={{position: 'absolute', width: RW, height: H}} />}
+        <Img src={staticFile(cur)} style={{position: 'absolute', width: RW, height: H, opacity: faceFade}} />
+        <Img src={staticFile('nori/rig/eyelid_left.png')} style={lidStyle('left')} />
+        <Img src={staticFile('nori/rig/eyelid_right.png')} style={lidStyle('right')} />
+      </div>
+      <Img src={staticFile('nori/rig/body.png')} style={layerStyle(P.feet, 'none')} />
+      <Img src={staticFile('nori/rig/arm_left.png')} style={layerStyle(P.armLeft, `rotate(${armL}deg) scale(${scaleL})`)} />
+      <Img src={staticFile('nori/rig/arm_right.png')} style={layerStyle(P.armRight, `rotate(${armR}deg) scale(${scaleR})`)} />
+      <Img src={staticFile('nori/rig/scarf.png')} style={layerStyle(P.feet, 'none')} />
+    </>
+  );
+};
+
+// ---------------- fallback (no rig): whole-pose pictures or vector Nori ----------------
+
+const PoseImage: React.FC<{pose: Pose; files: string[]; walkPhase: number; blink: number; uid: string}> = ({
+  pose, files, walkPhase, blink, uid,
+}) => {
+  const png = pngFor(pose, files);
+  return (
+    <div style={{position: 'absolute', left: 0, bottom: 0, width: BOX_W, display: 'flex', justifyContent: 'center', alignItems: 'flex-end'}}>
+      {png ? (
+        <Img src={staticFile(png)} style={{height: H, width: 'auto', display: 'block'}} />
+      ) : (
+        <div style={{width: W_SVG, height: H}}>
+          <NoriSvg pose={pose} walkPhase={walkPhase} blink={blink} uid={uid} />
+        </div>
+      )}
+    </div>
+  );
+};
+
 const Sparkles: React.FC<{x: number; y: number; time: number; opacity: number}> = ({x, y, time, opacity}) => (
   <>
     {new Array(NORI_GLOW.sparkles).fill(0).map((_, i) => {
