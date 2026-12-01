@@ -25,10 +25,13 @@ const hasRig = (files: string[]) => files.includes('nori/rig/body.png');
 // ---------------- gestures ----------------
 
 type G = {
-  armL: number; armR: number; scaleL: number; scaleR: number; head: number; sink: number; bright: number;
-  waveL: number; waveR: number; wiggleL: number; wiggleR: number; swing: number;
+  uL: number; fL: number; uR: number; fR: number; fsL: number; fsR: number;
+  head: number; sink: number; bright: number; waveL: number; waveR: number; wiggleL: number; wiggleR: number; swing: number;
 };
-const BASE: G = {armL: 0, armR: 0, scaleL: 1, scaleR: 1, head: 0, sink: 0, bright: 1, waveL: 0, waveR: 0, wiggleL: 0, wiggleR: 0, swing: 0};
+const BASE: G = {uL: 0, fL: 0, uR: 0, fR: 0, fsL: 1, fsR: 1, head: 0, sink: 0, bright: 1, waveL: 0, waveR: 0, wiggleL: 0, wiggleR: 0, swing: 0};
+
+/** Both arms the same way (right arm mirrored). */
+const both = (upper: number, fore: number): Partial<G> => ({uL: upper, fL: fore, uR: -upper, fR: -fore});
 
 /** Target values for a gesture. "left" = the screen-left arm / pointing to screen-left. */
 const target = (pose: Pose, left: boolean): G => {
@@ -37,20 +40,22 @@ const target = (pose: Pose, left: boolean): G => {
       return {...BASE, swing: M.walkSwing};
     case 'point':
       return left
-        ? {...BASE, armL: M.point.arm, head: -M.point.head, wiggleL: M.point.wiggle}
-        : {...BASE, armR: -M.point.arm, head: M.point.head, wiggleR: M.point.wiggle};
+        ? {...BASE, uL: M.point.upper, fL: M.point.fore, head: -M.point.head, wiggleL: M.point.wiggle}
+        : {...BASE, uR: -M.point.upper, fR: -M.point.fore, head: M.point.head, wiggleR: M.point.wiggle};
     case 'happy':
-      return {...BASE, armL: M.happy.arms, armR: -M.happy.arms, waveL: M.happy.wave, waveR: M.happy.wave};
+      return {...BASE, ...both(M.happy.upper, M.happy.fore), waveL: M.happy.wave, waveR: M.happy.wave};
     case 'wave':
-      return left ? {...BASE, armL: M.wave.arm, waveL: M.wave.wave} : {...BASE, armR: -M.wave.arm, waveR: M.wave.wave};
+      return left
+        ? {...BASE, uL: M.wave.upper, fL: M.wave.fore, waveL: M.wave.wave}
+        : {...BASE, uR: -M.wave.upper, fR: -M.wave.fore, waveR: M.wave.wave};
     case 'think':
-      return {...BASE, armL: M.think.arm, scaleL: M.think.armScale, head: M.think.head};
+      return {...BASE, uL: M.think.upper, fL: M.think.fore, fsL: M.think.foreScale, head: M.think.head};
     case 'sad':
-      return {...BASE, armL: -M.sad.armsIn, armR: M.sad.armsIn, head: M.sad.head, sink: M.sad.sink, bright: M.sad.brightness};
+      return {...BASE, ...both(M.sad.upper, M.sad.fore), head: M.sad.head, sink: M.sad.sink, bright: M.sad.brightness};
     case 'shrug':
-      return {...BASE, armL: M.shrug.arms, armR: -M.shrug.arms};
+      return {...BASE, ...both(M.shrug.upper, M.shrug.fore)};
     case 'hips':
-      return {...BASE, armL: M.hips.arms, armR: -M.hips.arms};
+      return {...BASE, ...both(M.hips.upper, M.hips.fore)};
     default:
       return BASE;
   }
@@ -175,8 +180,12 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
   const wave = Math.sin(2 * Math.PI * 2.2 * time);
   const wiggle = Math.sin(2 * Math.PI * 3 * time);
   const walk = Math.sin(2 * Math.PI * 2 * time);
-  const armL = g.armL + M.armSwing * sw + g.waveL * wave + g.wiggleL * wiggle + g.swing * walk;
-  const armR = g.armR - M.armSwing * Math.sin((2 * Math.PI * time) / M.armSwingSeconds + 0.7) - g.waveR * wave - g.wiggleR * wiggle - g.swing * walk;
+  // upper arms: gesture + gentle swing; forearms: gesture + wave / wiggle from the elbow
+  const swingR = Math.sin((2 * Math.PI * time) / M.armSwingSeconds + 0.7);
+  const uL = g.uL + M.armSwing * sw + g.swing * walk + 0.25 * g.waveL * wave;
+  const uR = g.uR - M.armSwing * swingR - g.swing * walk - 0.25 * g.waveR * wave;
+  const fL = g.fL + g.waveL * wave + g.wiggleL * wiggle + 0.5 * g.swing * walk;
+  const fR = g.fR - g.waveR * wave - g.wiggleR * wiggle - 0.5 * g.swing * walk;
 
   // blink: eyelids 0 -> 1 -> 0 over 6 frames
   let lid = 0;
@@ -203,7 +212,7 @@ export const Nori: React.FC<{tl: Timeline; files: string[]}> = ({tl, files}) => 
     <>
       <div style={container}>
         {rig ? (
-          <RigLayers armL={armL} armR={armR} scaleL={g.scaleL} scaleR={g.scaleR} head={head} lid={lid}
+          <RigLayers uL={uL} fL={fL} uR={uR} fR={fR} fsL={g.fsL} fsR={g.fsR} head={head} lid={lid}
             pose={seg.pose} prevPose={prev?.pose ?? null} t={t} />
         ) : (
           <PoseImage pose={seg.pose} files={files} walkPhase={(time * 2) % 1} blink={lid} uid={`nori-${idx}`} />
@@ -230,9 +239,9 @@ const headFile = (pose: Pose | null) =>
   pose && (RIG.expressions as readonly string[]).includes(pose) ? `nori/rig/head_${pose}.png` : 'nori/rig/head.png';
 
 const RigLayers: React.FC<{
-  armL: number; armR: number; scaleL: number; scaleR: number; head: number; lid: number;
+  uL: number; fL: number; uR: number; fR: number; fsL: number; fsR: number; head: number; lid: number;
   pose: Pose; prevPose: Pose | null; t: number;
-}> = ({armL, armR, scaleL, scaleR, head, lid, pose, prevPose, t}) => {
+}> = ({uL, fL, uR, fR, fsL, fsR, head, lid, pose, prevPose, t}) => {
   const cur = headFile(pose);
   const old = headFile(prevPose);
   const faceFade = cur !== old ? Math.min(1, t / 8) : 1;
@@ -255,9 +264,17 @@ const RigLayers: React.FC<{
         <Img src={staticFile('nori/rig/eyelid_right.png')} style={lidStyle('right')} />
       </div>
       <Img src={staticFile('nori/rig/body.png')} style={layerStyle(P.feet, 'none')} />
-      <Img src={staticFile('nori/rig/arm_left.png')} style={layerStyle(P.armLeft, `rotate(${armL}deg) scale(${scaleL})`)} />
-      <Img src={staticFile('nori/rig/arm_right.png')} style={layerStyle(P.armRight, `rotate(${armR}deg) scale(${scaleR})`)} />
+      {/* upper arms go under the scarf (hides the shoulder joint) */}
+      <Img src={staticFile('nori/rig/arm_left_upper.png')} style={layerStyle(P.armLeft, `rotate(${uL}deg)`)} />
+      <Img src={staticFile('nori/rig/arm_right_upper.png')} style={layerStyle(P.armRight, `rotate(${uR}deg)`)} />
       <Img src={staticFile('nori/rig/scarf.png')} style={layerStyle(P.feet, 'none')} />
+      {/* forearms + hands (with the round elbow cap) ride on the upper arm and bend at the elbow, in front of the scarf */}
+      <div style={layerStyle(P.armLeft, `rotate(${uL}deg)`)}>
+        <Img src={staticFile('nori/rig/arm_left_fore.png')} style={layerStyle(P.elbowLeft, `rotate(${fL}deg) scale(${fsL})`)} />
+      </div>
+      <div style={layerStyle(P.armRight, `rotate(${uR}deg)`)}>
+        <Img src={staticFile('nori/rig/arm_right_fore.png')} style={layerStyle(P.elbowRight, `rotate(${fR}deg) scale(${fsR})`)} />
+      </div>
     </>
   );
 };

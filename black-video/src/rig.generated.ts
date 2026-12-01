@@ -11,6 +11,14 @@ export const RIG = {
       398,
       628
     ],
+    "elbowLeft": [
+      108,
+      738
+    ],
+    "elbowRight": [
+      458,
+      740
+    ],
     "neck": [
       280,
       540

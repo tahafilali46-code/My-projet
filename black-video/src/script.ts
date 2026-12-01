@@ -157,14 +157,14 @@ export const RIG_MOTION = {
   armSwing: 3, armSwingSeconds: 3,
   blinkEvery: [3, 4] as [number, number], blinkFrames: 6,
   reactHop: 8, reactHeadTurn: 6, reactSeconds: 0.6,
-  // gesture targets
-  point: {arm: 85, head: 6, wiggle: 4},
-  happy: {arms: 110, wave: 15},
-  wave: {arm: 110, wave: 15},
-  think: {arm: -162, armScale: 0.75, head: -8},
-  sad: {armsIn: 6, head: 10, sink: 10, brightness: 0.85, breathSeconds: 4.2},
-  shrug: {arms: 40},
-  hips: {arms: 30},
+  // gesture targets: upper = shoulder angle, fore = elbow bend (screen-left arm; the right arm is mirrored)
+  point: {upper: 80, fore: 8, head: 6, wiggle: 5},
+  happy: {upper: 72, fore: 62, wave: 18}, // elbows out to the side, forearms up
+  wave: {upper: 72, fore: 68, wave: 18},
+  think: {upper: -35, fore: -148, foreScale: 1.08, head: -8}, // elbow at the belly, hand under the chin
+  sad: {upper: -5, fore: -8, head: 10, sink: 10, brightness: 0.85, breathSeconds: 4.2},
+  shrug: {upper: 15, fore: 55},
+  hips: {upper: 35, fore: -75}, // elbows out, hands on the hips
   walkSwing: 12,
 };
 

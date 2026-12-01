@@ -31,6 +31,9 @@ ARM_TOP = 588
 PIVOT_LEFT = (172, 628)  # shoulder joints
 PIVOT_RIGHT = (398, 628)
 NECK = (280, 540)
+# elbows: middle of each arm, with the arm direction (shoulder -> hand) and the arm's half width
+ELBOW_LEFT, AXIS_LEFT, R_LEFT = (108, 738), (-83, 225), 38
+ELBOW_RIGHT, AXIS_RIGHT, R_RIGHT = (458, 740), (82, 230), 36
 FEET = (280, 1478)
 EYES = {"left": ((161, 354), (66, 64)), "right": ((364, 340), (66, 64))}  # centre, radii
 FACE_SAMPLE = [(90, 290), (445, 280), (280, 250)]
@@ -117,6 +120,29 @@ def main() -> None:
 
     layer(rgba, arm_l).save(OUT / "arm_left.png")
     layer(rgba, arm_r).save(OUT / "arm_right.png")
+    # two segments per arm: upper arm (shoulder -> elbow) and forearm + hand (elbow -> hand).
+    # The forearm layer also carries a round "elbow cap" cut from the arm itself, so the joint
+    # stays round and seamless when it bends.
+    h, w = arm_l.shape
+    ys, xs = np.mgrid[0:h, 0:w]
+    for side, m, (ex, ey), (ax, ay), r in [
+        ("left", arm_l, ELBOW_LEFT, AXIS_LEFT, R_LEFT),
+        ("right", arm_r, ELBOW_RIGHT, AXIS_RIGHT, R_RIGHT),
+    ]:
+        along = (xs - ex) * ax + (ys - ey) * ay  # < 0: shoulder side
+        upper = m & (along < 0)
+        cap = m & ((xs - ex) ** 2 + (ys - ey) ** 2 <= (r + 4) ** 2)
+        fore = (m & (along >= 0)) | cap
+        layer(rgba, upper).save(OUT / f"arm_{side}_upper.png")
+        fore_img = layer(rgba, fore)
+        # soften only the cap rim a little so it blends over the upper arm
+        alpha = np.array(fore_img)[:, :, 3].astype(float)
+        dist = np.sqrt((xs - ex) ** 2 + (ys - ey) ** 2)
+        rim = cap & ~(m & (along >= 0)) & (dist > r)
+        alpha[rim] *= np.clip((r + 4 - dist[rim]) / 4, 0, 1)
+        arr = np.array(fore_img)
+        arr[:, :, 3] = alpha.astype(np.uint8)
+        Image.fromarray(arr).save(OUT / f"arm_{side}_fore.png")
     head_img = extend_head_down(layer(rgba, head))
     head_img.save(OUT / "head.png")
     # scarf as its own top layer (covers shoulders + neck seams); grown by 1 px for its soft edge
@@ -147,7 +173,7 @@ def main() -> None:
         ys, xs = np.nonzero(np.array(edge))
         for x, y in zip(xs[::2], ys[::2]):
             d.point((x, y), fill=col)
-    for p in (PIVOT_LEFT, PIVOT_RIGHT, NECK, FEET):
+    for p in (PIVOT_LEFT, PIVOT_RIGHT, NECK, FEET, ELBOW_LEFT, ELBOW_RIGHT):
         d.ellipse([p[0] - 8, p[1] - 8, p[0] + 8, p[1] + 8], outline=(255, 0, 0, 255), width=3)
     dbg.convert("RGB").save(OUT / "debug.png")
 
@@ -155,7 +181,7 @@ def main() -> None:
     data = {
         "width": w,
         "height": h,
-        "pivots": {"armLeft": PIVOT_LEFT, "armRight": PIVOT_RIGHT, "neck": NECK, "feet": FEET},
+        "pivots": {"armLeft": PIVOT_LEFT, "armRight": PIVOT_RIGHT, "elbowLeft": ELBOW_LEFT, "elbowRight": ELBOW_RIGHT, "neck": NECK, "feet": FEET},
         "eyes": {k: {"cx": v[0][0], "cy": v[0][1], "rx": v[1][0], "ry": v[1][1]} for k, v in EYES.items()},
         "expressions": expressions,
     }
