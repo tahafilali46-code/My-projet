@@ -117,7 +117,7 @@ export const Pill: React.FC<{
 
 // ---------- CheckRow ----------
 
-export const CheckRow: React.FC<{text: string; inF: number}> = ({text, inF}) => {
+export const CheckRow: React.FC<{text: string; inF: number; icon?: React.ReactNode}> = ({text, inF, icon}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (frame < inF) return <div style={{height: 60, marginBottom: 12}} />;
@@ -136,7 +136,10 @@ export const CheckRow: React.FC<{text: string; inF: number}> = ({text, inF}) => 
         transform: `translateX(${interpolate(s, [0, 1], [-18, 0])}px)`,
       }}
     >
-      <div style={{color: C.white, fontFamily: FONT, fontWeight: 700, fontSize: 38, letterSpacing: 1}}>{text}</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
+        {icon}
+        <div style={{color: C.white, fontFamily: FONT, fontWeight: 700, fontSize: 38, letterSpacing: 1}}>{text}</div>
+      </div>
       <svg width={56} height={56} viewBox="0 0 56 56">
         <circle cx={28} cy={28} r={24} fill="none" stroke={C.teal} strokeWidth={4}
           strokeDasharray={151} strokeDashoffset={151 * circle} transform="rotate(-90 28 28)" />
@@ -166,7 +169,8 @@ export const Ghost: React.FC<{
   hop?: boolean; // walking
   alpha?: number; // extra fade
   avoidX?: number;
-}> = ({x, inF, outF, scale = GHOSTS.scale, mirror, files, seed = 0, dim = 1, hop, alpha = 1, avoidX}) => {
+  sink?: number; // px down (sad / sitting)
+}> = ({x, inF, outF, scale = GHOSTS.scale, mirror, files, seed = 0, dim = 1, hop, alpha = 1, avoidX, sink = 0}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const op = useLife(inF, outF, 10);
@@ -180,6 +184,7 @@ export const Ghost: React.FC<{
   const t = frame / fps;
   let y = 3 * Math.sin(2 * Math.PI * (t / 3.4) + seed * 1.7);
   if (hop) y -= 8 * Math.abs(Math.sin(2 * Math.PI * t));
+  y += sink;
   const usePng = files.includes('nori/idle.png');
   const boxW = usePng ? figureW : (h * 300) / 400;
   return (

@@ -11,7 +11,7 @@ import {Timeline} from './timeline';
 
 export type SfxName =
   | 'pop' | 'whoosh' | 'ding' | 'click' | 'tick' | 'swoosh_soft'
-  | 'glitch' | 'heartbeat' | 'unlock' | 'sparkle' | 'drop';
+  | 'glitch' | 'heartbeat' | 'unlock' | 'sparkle' | 'drop' | 'rain' | 'crack';
 
 /** Extra gain on ALL sound effects, in dB (+8 dB = x2.5). */
 export const SFX_GAIN_DB = 8;
@@ -41,7 +41,7 @@ export const VOL = {
 /** Sound lengths in seconds (used for music ducking). */
 export const SFX_SECONDS: Record<SfxName, number> = {
   pop: 0.06, whoosh: 0.35, ding: 0.8, click: 0.015, tick: 0.008, swoosh_soft: 0.25,
-  glitch: 0.12, heartbeat: 0.42, unlock: 0.65, sparkle: 0.3, drop: 0.4,
+  glitch: 0.12, heartbeat: 0.42, unlock: 0.65, sparkle: 0.3, drop: 0.4, rain: 2.2, crack: 0.35,
 };
 
 export const MIN_GAP_FRAMES = 3; // no two sounds start closer than this

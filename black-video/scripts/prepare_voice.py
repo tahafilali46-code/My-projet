@@ -63,7 +63,63 @@ def script_lines() -> list[str]:
     return out
 
 
+def blue_lines() -> list[str]:
+    src = (ROOT / "src" / "blueScript.ts").read_text(encoding="utf-8")
+    block = src[src.index("export const BLUE_SCENES"): src.index("export const BLUE_UI")]
+    lines = []
+    for m in re.finditer(r"line:\s*(['\"])(.*?)(?<!\\)\1", block, re.S):
+        txt = m.group(2).replace("\\'", "'").replace('\\"', '"')
+        if txt:
+            lines.append(txt)
+    return lines
+
+
+def main_blue() -> None:
+    """Blue video: keep the recording as it is, find where each line starts.
+
+    python scripts/prepare_voice.py --blue   (reads public/voiceover_blue.mp3)
+    Silence: -40 dB, at least 0.25 s. Speech parts are merged so there is one per line.
+    Writes public/voiceover_blue.json {lead, lines:[{start, end}]} (times after the lead-in).
+    """
+    src = ROOT / "public" / "voiceover_blue.mp3"
+    if len(sys.argv) > 2:
+        src = Path(sys.argv[2])
+    if not src.exists():
+        sys.exit(f"Not found: {src}")
+    total = duration(src)
+    log = run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", "silencedetect=noise=-40dB:d=0.25", "-f", "null", "-"])
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    if len(ends) < len(starts):
+        ends.append(total)
+    speech, t = [], 0.0
+    for s0, e0 in zip(starts, ends):
+        if s0 > t + 0.03:
+            speech.append([t, s0])
+        t = e0
+    if t < total - 0.03:
+        speech.append([t, total])
+    lines = blue_lines()
+    n = len(lines)
+    if len(speech) < n:
+        sys.exit(f"Found only {len(speech)} speech parts for {n} lines: leave a short pause between lines.")
+    # merge the parts separated by the smallest pauses until there is one part per line
+    while len(speech) > n:
+        gaps = [speech[i + 1][0] - speech[i][1] for i in range(len(speech) - 1)]
+        i = gaps.index(min(gaps))
+        speech[i] = [speech[i][0], speech[i + 1][1]]
+        del speech[i + 1]
+    lead = max(0.0, speech[0][0] - 0.05)
+    out = {"lead": round(lead, 3), "lines": [{"start": round(a - lead, 3), "end": round(b - lead, 3)} for a, b in speech]}
+    (ROOT / "public" / "voiceover_blue.json").write_text(json.dumps(out, indent=1))
+    print(f"lead-in silence trimmed: {lead:.2f} s; {n} lines detected:")
+    for (a, b), line in zip(speech, lines):
+        print(f"  {a - lead:6.2f}s - {b - lead:6.2f}s  {line[:70]}")
+
+
 def main() -> None:
+    if len(sys.argv) >= 2 and sys.argv[1] == "--blue":
+        return main_blue()
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     src = Path(sys.argv[1])

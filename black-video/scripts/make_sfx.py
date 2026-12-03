@@ -149,6 +149,30 @@ def drop():
     return chirp(400, 80, 0.4, "exp") * np.exp(-t / 0.2)
 
 
+def rain():
+    """soft rain: filtered noise with tiny random drops, 2.2 s, fades in and out"""
+    t = t_axis(2.2)
+    base = lowpass(rng.standard_normal(len(t)), 2500) * 0.5
+    drops = np.zeros(len(t))
+    for _ in range(140):
+        i = rng.integers(0, len(t) - 400)
+        drops[i : i + 400] += np.sin(2 * np.pi * rng.uniform(2500, 5000) * t[:400]) * np.exp(-t[:400] / 0.004) * rng.uniform(0.1, 0.35)
+    env = np.minimum(1, np.minimum(t / 0.4, (2.2 - t) / 0.5))
+    return (base + drops) * env
+
+
+def crack():
+    """short noise burst + low thump"""
+    out = np.zeros(int(SR * 0.35))
+    t = t_axis(0.04)
+    out[: len(t)] += rng.standard_normal(len(t)) * np.exp(-t / 0.008)
+    t2 = t_axis(0.3)
+    thump = np.sin(2 * np.pi * (70 + 40 * np.exp(-t2 / 0.03)) * t2) * np.exp(-t2 / 0.08) * 0.9
+    s = int(SR * 0.01)
+    out[s : s + len(thump)] += thump[: len(out) - s]
+    return out
+
+
 SOUNDS = {
     "pop": (pop, 0.55),
     "whoosh": (whoosh, 0.5),
@@ -161,6 +185,8 @@ SOUNDS = {
     "unlock": (unlock, 0.55),
     "sparkle": (sparkle, 0.45),
     "drop": (drop, 0.55),
+    "rain": (rain, 0.4),
+    "crack": (crack, 0.7),
 }
 
 

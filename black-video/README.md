@@ -23,6 +23,20 @@ The first render downloads a headless Chrome. If you already have one, set `REMO
 
 To change a line or a time, edit that file only.
 
+## Blue video ("If blue is your favourite color")
+
+```
+npx remotion render Blue out/blue.mp4                   # 1920x1080
+npx remotion render BlueVertical out/blue_vertical.mp4  # 1080x1920 TikTok version
+node scripts/stills_fast.mjs Blue out/b 5 20 40         # quick check stills (bundles once)
+```
+
+- All lines, timings, Nori's actions (`beats`) and on-screen texts are in **`src/blueScript.ts`**.
+- Voiceover: put it in `public/voiceover_blue.mp3`, then run `python scripts/prepare_voice.py --blue`.
+  It prints where each line starts and writes `public/voiceover_blue.json`; the scenes then follow the voice.
+- Gestures available for `beats`: idle, walk, pointLeft, pointRight, presentUp, wave, happyJump, think, shrug,
+  handOnHeart, reachOut, hug, handsOnHips, sad, peace (eyes closed), lookUp, turnAway, walkAway; head actions: nod, look.
+
 ## Nori puppet rig
 
 `python scripts/build_rig.py` cuts `public/nori/idle.png` into layers in `public/nori/rig/` (head, body, two arms, scarf, eyelids) and writes the pivots to `src/rig.generated.ts`. Check `public/nori/rig/debug.png` after changing the picture.
