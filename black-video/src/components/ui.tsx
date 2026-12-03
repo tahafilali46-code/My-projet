@@ -27,14 +27,15 @@ export const Card: React.FC<{
   inF: number;
   outF: number;
   children?: React.ReactNode;
-}> = ({title, x, y, w, h, inF, outF, children}) => {
+  scale?: number;
+}> = ({title, x, y, w, h, inF, outF, children, scale}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const op = useLife(inF, outF);
   if (frame < inF || frame >= outF) return null;
   const s = spring({frame: frame - inF, fps, config: {damping: 14, stiffness: 160}});
   // drawn CARD_SCALE bigger (box + text), around the same centre
-  const k = CARD_SCALE;
+  const k = scale ?? CARD_SCALE;
   return (
     <div
       style={{

@@ -24,6 +24,8 @@ export type NoriInput = {
   reactions?: Reaction[];
   heads?: HeadAction[];
   opacityAt?: (frame: number) => number;
+  /** whole body mirrored (e.g. RIGHT shots facing left); gestures swap sides so they still read right */
+  flipAt?: (frame: number) => boolean;
 };
 
 // ---------------- gesture library ----------------
@@ -107,14 +109,23 @@ export const segIndexAt = (segs: PoseSeg[], frame: number) => {
   return idx;
 };
 
+const SIDED = ['presentUp', 'wave', 'reachOut', 'hug', 'point'];
+/** When the body is mirrored, swap a gesture's side so it still points / reaches the same way on screen. */
+const sided = (pose: string, mirror: boolean, flipped: boolean): G => {
+  if (!flipped) return target(pose, mirror);
+  if (pose === 'pointLeft') return target('pointRight', mirror);
+  if (pose === 'pointRight') return target('pointLeft', mirror);
+  return target(pose, SIDED.includes(pose) ? !mirror : mirror);
+};
+
 /** Spring-blended gesture values (8-12 frame transitions; reachOut is slower). */
-export const gestureAt = (segs: PoseSeg[], frame: number, fps: number) => {
+export const gestureAt = (segs: PoseSeg[], frame: number, fps: number, flipped = false) => {
   const idx = segIndexAt(segs, frame);
   const seg = segs[idx];
-  const cur = target(seg.pose, seg.mirror);
+  const cur = sided(seg.pose, seg.mirror, flipped);
   const t = frame - seg.from;
   if (idx === 0) return {g: cur, idx, t};
-  const prev = target(segs[idx - 1].pose, segs[idx - 1].mirror);
+  const prev = sided(segs[idx - 1].pose, segs[idx - 1].mirror, flipped);
   const slow = seg.pose === 'reachOut' ? 2.2 : 1;
   const k = spring({frame: t / slow, fps, durationInFrames: M.transitionFrames + 4, config: {damping: 14, stiffness: 170}});
   const g = {} as G;
@@ -150,7 +161,8 @@ export const makeNoriRig = (input: NoriInput) => {
   const heads = input.heads ?? [];
 
   const stateAt = (frame: number): NoriState => {
-    const {g, idx, t} = gestureAt(segs, frame, fps);
+    const flipped = input.flipAt ? input.flipAt(frame) : false;
+    const {g, idx, t} = gestureAt(segs, frame, fps, flipped);
     const seg = segs[idx];
     const prev = idx > 0 ? segs[idx - 1] : null;
     const time = frame / fps;
@@ -214,7 +226,7 @@ export const makeNoriRig = (input: NoriInput) => {
       y,
       lean: g.lean + (g.flip > 0.5 ? 0 : 0),
       scale: squash * introScale * g.squeeze,
-      flipX: 1 - 2 * g.flip, // passes through 0: reads as turning around
+      flipX: (1 - 2 * g.flip) * (flipped ? -1 : 1), // passes through 0: reads as turning around
       breathe: 1 + 0.0075 * (1 - Math.cos(2 * Math.PI * breath[Math.max(0, Math.min(frame, total + 1))])),
       opacity: introOpacity * (input.opacityAt ? input.opacityAt(frame) : 1),
       bright: g.bright,

@@ -7,13 +7,13 @@ import {C, FONT} from '../theme';
 import {Captions} from '../components/Captions';
 import {BlurCut, SfxTrack, cutAmountAt} from '../components/media';
 import {Nori} from '../components/Nori';
-import {Stage} from '../components/Stage';
 import {NoriInput, makeNoriRig} from '../rig/noriRig';
 import {duckedMusic} from '../sfx';
 import {blueMarks} from './marks';
 import {BlueBehind, BlueFront} from './Overlays';
 import {buildBlueSfx} from './sfx';
-import {BlueVoice, blueCamera, blueLight, blueParticleTime, buildBlueTimeline, deepAt, noriOpacity, noriX} from './timeline';
+import {BlueVoice, blueCamera, blueLight, buildBlueTimeline, noriFlipped, noriOpacity, noriX} from './timeline';
+import {BlueSky} from './sky';
 
 export type BlueProps = {hasVoice: boolean; hasMusic: boolean; voice: BlueVoice | null; files: string[]};
 
@@ -28,10 +28,11 @@ const useBlue = ({voice}: BlueProps) => {
       heads: tl.heads,
       xAt: (f) => noriX(tl, f),
       opacityAt: (f) => noriOpacity(tl, f),
+      flipAt: (f) => noriFlipped(tl, f),
       total: durationInFrames,
       fps: FPS,
       reactions: sfx.filter((e) => /^(card|pill)/.test(e.label) && e.x !== undefined)
-        .map((e) => ({frame: e.frame, dir: (e.x as number) < noriX(tl, e.frame) ? -1 : 1})),
+        .map((e) => ({frame: e.frame, dir: ((e.x as number) < noriX(tl, e.frame) ? -1 : 1) * (noriFlipped(tl, e.frame) ? -1 : 1)})),
     };
     const rig = makeNoriRig(input);
     return {tl, m, sfx, input, rig, shakes: [m.crack]};
@@ -46,11 +47,11 @@ const BlueScene: React.FC<BlueProps & {captions: boolean}> = (props) => {
   const p = {tl, m, files: props.files, nori: rig.stateAt};
   return (
     <AbsoluteFill style={{width: WIDTH, height: HEIGHT}}>
-      <BlurCut amount={cutAmountAt(tl.cuts, frame)}>
+      <BlurCut amount={cutAmountAt(tl.blurCuts, frame, 2)}>
+        <BlueSky t={frame / FPS} light={blueLight(tl, frame)} />
         <AbsoluteFill style={{transform: `translate(${cam.dx}px, ${cam.dy}px) scale(${cam.scale})`, transformOrigin: `${cam.ox}px ${cam.oy}px`}}>
-          <Stage light={blueLight(tl, frame)} t={blueParticleTime(tl, frame)} sx={noriX(tl, frame)} deep={deepAt(tl, frame)} />
           <BlueBehind {...p} />
-          <Nori input={input} files={props.files} />
+          <Nori input={input} files={props.files} glow="soft" sparkles={false} />
           <BlueFront {...p} />
         </AbsoluteFill>
       </BlurCut>
@@ -76,7 +77,7 @@ const BlueAudio: React.FC<BlueProps> = (props) => {
 };
 
 export const Blue: React.FC<BlueProps> = (props) => (
-  <AbsoluteFill style={{backgroundColor: C.bg}}>
+  <AbsoluteFill style={{backgroundColor: '#000000'}}>
     <BlueScene {...props} captions />
     <BlueAudio {...props} />
   </AbsoluteFill>
@@ -93,11 +94,10 @@ const VIDEO_TOP = (VH - VIDEO_H) / 2;
 export const BlueVertical: React.FC<BlueProps> = (props) => {
   const frame = useCurrentFrame();
   const {tl} = useBlue(props);
-  const deep = deepAt(tl, frame);
   return (
-    <AbsoluteFill style={{backgroundColor: C.bg}}>
-      {/* same dark sky + particles above and below the video */}
-      <Stage light={blueLight(tl, frame)} t={blueParticleTime(tl, frame) + 7} sx={VW / 2} deep={deep} w={VW} h={VH} particlesOnly />
+    <AbsoluteFill style={{backgroundColor: '#000000'}}>
+      {/* same black sky + sparse blue dots above and below the video */}
+      <BlueSky t={frame / FPS} light={blueLight(tl, frame)} w={VW} h={VH} seed="vsky" />
       {/* title */}
       <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 72,
         lineHeight: 1.12, color: C.white, letterSpacing: 1, textShadow: '0 4px 20px rgba(0,0,0,0.7)'}}>
@@ -105,7 +105,7 @@ export const BlueVertical: React.FC<BlueProps> = (props) => {
       </div>
       {/* the 16:9 video, full width in the middle (soft edges) */}
       <div style={{position: 'absolute', left: 0, top: VIDEO_TOP, width: VW, height: VIDEO_H, overflow: 'hidden',
-        WebkitMaskImage: 'linear-gradient(180deg, transparent 0, black 40px, black calc(100% - 40px), transparent 100%)'}}>
+        }}>
         <div style={{width: WIDTH, height: HEIGHT, transform: `scale(${SCALE})`, transformOrigin: '0 0', position: 'relative'}}>
           <BlueScene {...props} captions={false} />
         </div>

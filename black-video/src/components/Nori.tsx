@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import {Img, random, staticFile, useCurrentFrame} from 'remotion';
 import {LAYOUT, NORI_GLOW, Pose} from '../script';
+import {BLUE_GLOW} from '../blueScript';
 import {C} from '../theme';
 import {RIG} from '../rig.generated';
 import {H, K, NoriInput, NoriState, RW, makeNoriRig} from '../rig/noriRig';
@@ -20,17 +21,31 @@ const hasRig = (files: string[]) => files.includes('nori/rig/body.png');
 /** Build the rig once per input (call inside useMemo). */
 export const useNoriRig = (input: NoriInput) => useMemo(() => makeNoriRig(input), [input]);
 
-export const Nori: React.FC<{input: NoriInput; files: string[]}> = ({input, files}) => {
+/** glow: 'strong' = layered teal glow (Black video); 'soft' = two-layer breathing glow + rim light that
+ *  dims when sad and brightens when happy (Blue video). sparkles = little twinkling stars around him. */
+export const Nori: React.FC<{input: NoriInput; files: string[]; glow?: 'strong' | 'soft'; sparkles?: boolean}> = ({
+  input, files, glow: glowMode = 'strong', sparkles = true,
+}) => {
   const frame = useCurrentFrame();
   const rig = useNoriRig(input);
   const s = rig.stateAt(frame);
   const time = frame / input.fps;
   const useRig = hasRig(files);
 
-  const gp = NORI_GLOW.strength * (0.85 + 0.15 * Math.sin((2 * Math.PI * time) / NORI_GLOW.pulseSeconds));
-  const glow = gp > 0
-    ? `drop-shadow(0 0 6px rgba(170,255,240,${(0.85 * gp).toFixed(3)})) drop-shadow(0 0 22px rgba(61,214,196,${(0.75 * gp).toFixed(3)})) drop-shadow(0 0 55px rgba(61,214,196,${(0.5 * gp).toFixed(3)}))`
-    : '';
+  let glow = '';
+  if (glowMode === 'soft') {
+    const breathe = 1 + BLUE_GLOW.breathAmount * Math.sin((2 * Math.PI * time) / BLUE_GLOW.breathSeconds);
+    const sadK = Math.max(0, Math.min(1, (1 - s.bright) / 0.15)); // sad gestures dim the glow to 50 %
+    const happy = s.pose === 'happyJump' || s.pose === 'happy' || s.pose === 'wave';
+    const mood = (1 - (1 - BLUE_GLOW.sad) * sadK) * (happy ? BLUE_GLOW.happy : 1);
+    const k = breathe * mood;
+    glow = `drop-shadow(0 0 1.5px rgba(200,255,245,${Math.min(1, 0.7 * k).toFixed(3)})) drop-shadow(0 0 18px rgba(61,214,196,${Math.min(1, 0.55 * k).toFixed(3)})) drop-shadow(0 0 45px rgba(61,214,196,${Math.min(1, 0.3 * k).toFixed(3)}))`;
+  } else {
+    const gp = NORI_GLOW.strength * (0.85 + 0.15 * Math.sin((2 * Math.PI * time) / NORI_GLOW.pulseSeconds));
+    glow = gp > 0
+      ? `drop-shadow(0 0 6px rgba(170,255,240,${(0.85 * gp).toFixed(3)})) drop-shadow(0 0 22px rgba(61,214,196,${(0.75 * gp).toFixed(3)})) drop-shadow(0 0 55px rgba(61,214,196,${(0.5 * gp).toFixed(3)}))`
+      : '';
+  }
   const filters = [glow, s.bright < 1 ? `brightness(${s.bright.toFixed(3)})` : ''].filter(Boolean).join(' ');
   const flip = Math.abs(s.flipX) < 0.02 ? 0.02 * Math.sign(s.flipX || 1) : s.flipX;
 
@@ -51,7 +66,7 @@ export const Nori: React.FC<{input: NoriInput; files: string[]}> = ({input, file
       >
         {useRig ? <RigLayers s={s} /> : <PoseImage pose={s.pose} files={files} walkPhase={(time * 2) % 1} blink={s.lid} uid="nori" />}
       </div>
-      <Sparkles x={s.x} y={s.y} time={time} opacity={s.opacity} />
+      {sparkles && <Sparkles x={s.x} y={s.y} time={time} opacity={s.opacity} />}
     </>
   );
 };

@@ -4,12 +4,12 @@ import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {FPS} from '../script';
 import {SFX_SECONDS, SfxEvent, sfxFile, sfxGain} from '../sfx';
 
-/** 0..1 strength of a BlurCut at this frame (6 frames out, 6 frames in around each cut). */
-export const cutAmountAt = (cuts: number[], frame: number): number => {
+/** 0..1 strength of a BlurCut at this frame (`half` frames out + `half` frames in around each cut). */
+export const cutAmountAt = (cuts: number[], frame: number, half = 6): number => {
   let a = 0;
   for (const c of cuts) {
     const d = Math.abs(frame + 0.5 - c);
-    if (d < 6) a = Math.max(a, 1 - d / 6);
+    if (d < half) a = Math.max(a, 1 - d / half);
   }
   return a;
 };
