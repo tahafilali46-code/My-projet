@@ -6,25 +6,16 @@ import {Captions} from './components/Captions';
 import {Nori} from './components/Nori';
 import {Stage} from './components/Stage';
 import {BehindOverlays, FrontOverlays} from './scenes/Overlays';
-import {Timeline, VoiceWord, buildTimeline, cameraAt, cutAmount} from './timeline';
-import {SFX_SECONDS, SfxEvent, buildSfx, duckedMusic, sfxFile, sfxGain} from './sfx';
+import {Timeline, VoiceWord, buildTimeline, cameraAt, characterX, lightAt, particleTime, poseSegments, spotX} from './timeline';
+import {BlurCut, SfxTrack, cutAmountAt} from './components/media';
+import {NoriInput} from './rig/noriRig';
+import {buildSfx, duckedMusic} from './sfx';
 
 export type MainProps = {
   hasVoice: boolean;
   hasMusic: boolean;
   voiceWords: VoiceWord[] | null;
   files: string[];
-};
-
-/** BlurCut: 6 frames of zoom 1.0 -> 1.06 + blur 0 -> 18 px out of a cut, then back in. */
-const BlurCut: React.FC<{tl: Timeline; children: React.ReactNode}> = ({tl, children}) => {
-  const frame = useCurrentFrame();
-  const a = cutAmount(tl, frame);
-  return (
-    <AbsoluteFill style={{transform: `scale(${1 + 0.06 * a})`, filter: a > 0 ? `blur(${18 * a}px)` : undefined}}>
-      {children}
-    </AbsoluteFill>
-  );
 };
 
 const musicVolume = (tl: Timeline, f: number) => {
@@ -42,40 +33,41 @@ const musicVolume = (tl: Timeline, f: number) => {
   return fadeIn * fadeOut;
 };
 
-/** Each sound effect starts exactly at its event frame. */
-const SfxTrack: React.FC<{events: SfxEvent[]; files: string[]}> = ({events, files}) => (
-  <>
-    {events.map((e, i) => {
-      const file = sfxFile(e.name, files);
-      if (!file) return null;
-      return (
-        <Sequence key={i} from={e.frame} durationInFrames={Math.ceil(SFX_SECONDS[e.name] * FPS) + 6} layout="none" name={`sfx ${e.label}`}>
-          <Audio src={staticFile(file)} volume={e.volume * sfxGain} />
-        </Sequence>
-      );
-    })}
-  </>
-);
-
 export const Main: React.FC<MainProps> = ({hasVoice, hasMusic, voiceWords, files}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const tl = useMemo(() => buildTimeline(durationInFrames, voiceWords), [durationInFrames, voiceWords]);
   const cam = cameraAt(tl, frame);
   const sfx = useMemo(() => buildSfx(tl), [tl]);
+  const noriInput = useMemo<NoriInput>(
+    () => ({
+      segs: poseSegments(tl),
+      xAt: (f: number) => characterX(tl, f),
+      total: tl.total,
+      fps: FPS,
+      // small surprise reaction to every new card / pill / bubble
+      reactions: sfx
+        .filter((e) => /^(card|pill|bubble)/.test(e.label))
+        .map((e) => {
+          const nx = characterX(tl, e.frame);
+          return {frame: e.frame, dir: nx < 900 ? 1 : nx > 1020 ? -1 : e.frame < tl.byId.secret.from ? -1 : 1};
+        }),
+    }),
+    [tl, sfx],
+  );
 
   return (
     <AbsoluteFill style={{backgroundColor: '#08091A'}}>
-      <BlurCut tl={tl}>
+      <BlurCut amount={cutAmountAt(tl.cuts, frame)}>
         <AbsoluteFill
           style={{
             transform: `translate(${cam.dx}px, ${cam.dy}px) scale(${cam.scale})`,
             transformOrigin: `${cam.ox}px ${cam.oy}px`,
           }}
         >
-          <Stage tl={tl} />
+          <Stage light={lightAt(tl, frame)} t={particleTime(tl, frame)} sx={spotX(tl, frame)} />
           <BehindOverlays tl={tl} files={files} />
-          <Nori tl={tl} files={files} />
+          <Nori input={noriInput} files={files} />
           <FrontOverlays tl={tl} files={files} />
         </AbsoluteFill>
       </BlurCut>

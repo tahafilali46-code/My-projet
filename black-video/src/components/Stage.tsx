@@ -2,7 +2,6 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import {HEIGHT, LAYOUT, NORI_GLOW, WIDTH} from '../script';
 import {C} from '../theme';
-import {Timeline, lightAt, particleTime, spotX} from '../timeline';
 
 // Particle colours, matched to Nori: mostly teal + mint, a few scarf-coral and sprout-green.
 const TEAL = '#3DD6C4';
@@ -18,33 +17,50 @@ const COMET_ANGLE = (-14 * Math.PI) / 180; // left -> right, slightly upward
 
 const wrap = (v: number, min: number, span: number) => ((((v - min) % span) + span) % span) + min;
 
-export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const light = lightAt(tl, frame);
-  const sx = spotX(tl, frame);
-  const t = particleTime(tl, frame); // slows down during the reveal
-  void fps;
+const mix = (a: string, b: string, k: number) => {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * k)).join(',')})`;
+};
+
+/**
+ * Background stage: dark sky, particles in Nori's colours, faint glow + shadow + floor orbits.
+ * light = scene light (dims particles), t = particle clock in seconds, sx = Nori's x,
+ * deep = 0..1 shift to deep navy with a soft blue glow, particlesOnly = no floor/glow (for fills).
+ */
+export const Stage: React.FC<{
+  light: number;
+  t: number;
+  sx: number;
+  deep?: number;
+  w?: number;
+  h?: number;
+  particlesOnly?: boolean;
+}> = ({light, t, sx, deep = 0, w = WIDTH, h = HEIGHT, particlesOnly = false}) => {
+  useCurrentFrame();
+  useVideoConfig();
+  const WIDTH_ = w;
+  const HEIGHT_ = h;
   const floor = LAYOUT.floorLineY;
 
   const comets = useMemo(
     () =>
       new Array(COMETS).fill(0).map((_, i) => ({
-        x: random(`cx${i}`) * (WIDTH + 400),
-        y: random(`cy${i}`) * (HEIGHT + 200),
+        x: random(`cx${i}`) * (WIDTH_ + 400),
+        y: random(`cy${i}`) * (HEIGHT_ + 200),
         tail: 30 + random(`ct${i}`) * 30,
         head: 3 + random(`ch${i}`),
         speed: 25 + random(`cs${i}`) * 35,
         op: 0.45 + random(`co${i}`) * 0.4,
         color: pickColor(random(`cc${i}`)),
       })),
-    [],
+    [w, h],
   );
   const dots = useMemo(
     () =>
       new Array(DOTS).fill(0).map((_, i) => ({
-        x: random(`dx${i}`) * WIDTH,
-        y: random(`dy${i}`) * (HEIGHT + 100),
+        x: random(`dx${i}`) * WIDTH_,
+        y: random(`dy${i}`) * (HEIGHT_ + 100),
         size: 2 + random(`ds${i}`) * 3,
         rise: 8 + random(`dr${i}`) * 18,
         sway: 6 + random(`dw${i}`) * 14,
@@ -52,19 +68,19 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
         phase: random(`dp${i}`) * Math.PI * 2,
         color: pickColor(random(`dc${i}`)),
       })),
-    [],
+    [w, h],
   );
   const bokeh = useMemo(
     () =>
       new Array(BOKEH).fill(0).map((_, i) => ({
-        x: random(`bx${i}`) * WIDTH,
+        x: random(`bx${i}`) * WIDTH_,
         y: 80 + random(`by${i}`) * 700,
         size: 40 + random(`bs${i}`) * 50,
         op: 0.05 + random(`bo${i}`) * 0.07,
         vx: (random(`bv${i}`) - 0.5) * 14,
         vy: (random(`bw${i}`) - 0.5) * 8,
       })),
-    [],
+    [w, h],
   );
 
   // two orbit rings on the floor around the character
@@ -75,14 +91,18 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
   const orbitCy = floor - 4;
 
   return (
-    <AbsoluteFill style={{backgroundColor: C.bg, overflow: 'hidden'}}>
+    <AbsoluteFill style={{backgroundColor: deep > 0 ? mix(C.bg, '#0B1A3A', deep) : C.bg, overflow: 'hidden'}}>
+      {deep > 0 && (
+        <div style={{position: 'absolute', left: WIDTH_ / 2 - 900, top: HEIGHT_ / 2 - 900, width: 1800, height: 1800, borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(79,163,255,0.22) 0%, rgba(79,163,255,0.06) 40%, rgba(79,163,255,0) 70%)', opacity: deep}} />
+      )}
       {/* bokeh (deep background) */}
       {bokeh.map((b, i) => (
         <div
           key={`b${i}`}
           style={{
             position: 'absolute',
-            left: wrap(b.x + b.vx * t, -120, WIDTH + 240) - b.size / 2,
+            left: wrap(b.x + b.vx * t, -120, WIDTH_ + 240) - b.size / 2,
             top: b.y + b.vy * t + 20 * Math.sin(t * 0.3 + i) - b.size / 2,
             width: b.size,
             height: b.size,
@@ -94,6 +114,7 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
         />
       ))}
 
+      {!particlesOnly && (<>
       {/* very faint, wide teal glow behind Nori (no spotlight) */}
       <div
         style={{
@@ -123,10 +144,10 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
       />
 
       {/* floor line */}
-      <div style={{position: 'absolute', left: 0, top: floor - 1, width: WIDTH, height: 2, background: C.floor}} />
+      <div style={{position: 'absolute', left: 0, top: floor - 1, width: WIDTH_, height: 2, background: C.floor}} />
 
       {/* orbit rings around the stage floor (behind the character) */}
-      <svg width={WIDTH} height={HEIGHT} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+      <svg width={WIDTH_} height={HEIGHT_} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
         {orbits.map((o, i) => {
           const a = t * o.speed * Math.PI * 2 + i * 2.1;
           const tilt = o.tiltAmp * Math.sin(t * 0.25 + i);
@@ -142,10 +163,12 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
         })}
       </svg>
 
+      </>)}
+
       {/* floating dots, drifting up and twinkling */}
       {dots.map((d, i) => {
         const tw = 0.3 + 0.6 * (0.5 + 0.5 * Math.sin(t * d.tw * Math.PI * 2 + d.phase));
-        const y = wrap(d.y - d.rise * t, -20, HEIGHT + 60);
+        const y = wrap(d.y - d.rise * t, -20, HEIGHT_ + 60);
         const x = d.x + d.sway * Math.sin(t * 0.5 + d.phase);
         return (
           <div
@@ -168,8 +191,8 @@ export const Stage: React.FC<{tl: Timeline}> = ({tl}) => {
       {/* comets: glowing head + fading tail */}
       {comets.map((c, i) => {
         const dist = c.speed * t;
-        const x = wrap(c.x + dist * Math.cos(COMET_ANGLE), -200, WIDTH + 400);
-        const y = wrap(c.y + dist * Math.sin(COMET_ANGLE), -100, HEIGHT + 200);
+        const x = wrap(c.x + dist * Math.cos(COMET_ANGLE), -200, WIDTH_ + 400);
+        const y = wrap(c.y + dist * Math.sin(COMET_ANGLE), -100, HEIGHT_ + 200);
         return (
           <div
             key={`c${i}`}
