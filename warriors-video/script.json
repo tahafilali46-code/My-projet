@@ -1,0 +1,269 @@
+{
+  "title": "The Most Famous Warrior of Every Country",
+  "voice": "am_fenrir",
+  "segments": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "text": "Every country has a legendary warrior… but who was the deadliest in history? Watch till the end."
+    },
+    {
+      "id": "japan",
+      "country": "JPN",
+      "name": "JAPAN",
+      "text": "In Japan, the Samurai.",
+      "warriors": [
+        {
+          "id": "samurai",
+          "word": "Samurai"
+        }
+      ]
+    },
+    {
+      "id": "china",
+      "country": "CHN",
+      "name": "CHINA",
+      "text": "In China, the Shaolin Monk and the Terracotta Warriors.",
+      "warriors": [
+        {
+          "id": "shaolin",
+          "word": "Shaolin"
+        },
+        {
+          "id": "terracotta",
+          "word": "Terracotta"
+        }
+      ]
+    },
+    {
+      "id": "mongolia",
+      "country": "MNG",
+      "name": "MONGOLIA",
+      "text": "In Mongolia, the Mongol horse archer.",
+      "warriors": [
+        {
+          "id": "mongol",
+          "word": "Mongol"
+        }
+      ]
+    },
+    {
+      "id": "nepal",
+      "country": "NPL",
+      "name": "NEPAL",
+      "text": "In Nepal, the Gurkha with his kukri.",
+      "warriors": [
+        {
+          "id": "gurkha",
+          "word": "Gurkha"
+        }
+      ]
+    },
+    {
+      "id": "southafrica",
+      "country": "ZAF",
+      "name": "SOUTH AFRICA",
+      "text": "In South Africa, the Zulu warrior.",
+      "warriors": [
+        {
+          "id": "zulu",
+          "word": "Zulu"
+        }
+      ]
+    },
+    {
+      "id": "kenya",
+      "country": "KEN",
+      "name": "KENYA",
+      "text": "In Kenya, the Maasai warrior.",
+      "warriors": [
+        {
+          "id": "maasai",
+          "word": "Maasai"
+        }
+      ]
+    },
+    {
+      "id": "egypt",
+      "country": "EGY",
+      "name": "EGYPT",
+      "text": "In Egypt, the Mamluks.",
+      "warriors": [
+        {
+          "id": "mamluk",
+          "word": "Mamluks"
+        }
+      ]
+    },
+    {
+      "id": "iran",
+      "country": "IRN",
+      "name": "IRAN",
+      "text": "In Iran, the Persian Immortals.",
+      "warriors": [
+        {
+          "id": "immortal",
+          "word": "Persian"
+        }
+      ]
+    },
+    {
+      "id": "turkey",
+      "country": "TUR",
+      "name": "TURKEY",
+      "text": "In Turkey, the Janissary.",
+      "warriors": [
+        {
+          "id": "janissary",
+          "word": "Janissary"
+        }
+      ]
+    },
+    {
+      "id": "greece",
+      "country": "GRC",
+      "name": "GREECE",
+      "text": "In Greece, the Spartan.",
+      "warriors": [
+        {
+          "id": "spartan",
+          "word": "Spartan"
+        }
+      ]
+    },
+    {
+      "id": "italy",
+      "country": "ITA",
+      "name": "ITALY",
+      "text": "In Italy, the Roman Legionary.",
+      "warriors": [
+        {
+          "id": "legionary",
+          "word": "Roman"
+        }
+      ]
+    },
+    {
+      "id": "spain",
+      "country": "ESP",
+      "name": "SPAIN",
+      "text": "In Spain, the Conquistador.",
+      "warriors": [
+        {
+          "id": "conquistador",
+          "word": "Conquistador"
+        }
+      ]
+    },
+    {
+      "id": "england",
+      "country": "MU_ENG",
+      "name": "ENGLAND",
+      "text": "In England, the Longbowman.",
+      "warriors": [
+        {
+          "id": "longbowman",
+          "word": "Longbowman"
+        }
+      ]
+    },
+    {
+      "id": "norway",
+      "country": "NOR",
+      "name": "NORWAY",
+      "text": "In Norway, the Viking.",
+      "warriors": [
+        {
+          "id": "viking",
+          "word": "Viking"
+        }
+      ]
+    },
+    {
+      "id": "germany",
+      "country": "DEU",
+      "name": "GERMANY",
+      "text": "In Germany, the Teutonic Knight.",
+      "warriors": [
+        {
+          "id": "teutonic",
+          "word": "Teutonic"
+        }
+      ]
+    },
+    {
+      "id": "france",
+      "country": "FRA",
+      "name": "FRANCE",
+      "text": "In France, the Knight, the Musketeer, and Napoleon's Grenadier.",
+      "warriors": [
+        {
+          "id": "knight",
+          "word": "Knight"
+        },
+        {
+          "id": "musketeer",
+          "word": "Musketeer"
+        },
+        {
+          "id": "grenadier",
+          "word": "Napoleon's"
+        }
+      ]
+    },
+    {
+      "id": "mexico",
+      "country": "MEX",
+      "name": "MEXICO",
+      "text": "In Mexico, the Aztec Jaguar Warrior.",
+      "warriors": [
+        {
+          "id": "jaguar",
+          "word": "Aztec"
+        }
+      ]
+    },
+    {
+      "id": "usa",
+      "country": "USA",
+      "name": "USA",
+      "text": "In the USA, the Apache warrior and the US Marine.",
+      "warriors": [
+        {
+          "id": "apache",
+          "word": "Apache"
+        },
+        {
+          "id": "marine",
+          "word": "Marine"
+        }
+      ]
+    },
+    {
+      "id": "morocco",
+      "country": "MAR",
+      "name": "MOROCCO",
+      "type": "finale",
+      "text": "And in Morocco… the Almoravids. Veiled warriors who rose from the Sahara and conquered all the way to Al-Andalus.",
+      "warriors": [
+        {
+          "id": "almoravid",
+          "word": "Almoravids."
+        }
+      ],
+      "pause_before": 0.7
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "text": "Who do you think was the strongest? Tell me in the comments 👇",
+      "tts": "Who do you think was the strongest? Tell me in the comments!"
+    }
+  ],
+  "phoneme_fixes": {
+    "ˈɔlmɔːɹˌævɪdz": "ælmˈɔːɹəvɪdz",
+    "ʃˈeɪəlˌɪn": "ʃˈaʊlˌɪn",
+    "ɡˈɜːkə": "ɡˈɜːɹkə",
+    "kˈʌkɹi": "kˈʊkɹi"
+  }
+}
