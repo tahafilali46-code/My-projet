@@ -1,0 +1,574 @@
+{
+ "n01": {
+  "speaker": "narrator",
+  "text": "Your nightmare... is the Wendigo.",
+  "duration": 2.165,
+  "fileDuration": 3.365,
+  "phrases": [
+   {
+    "text": "Your nightmare",
+    "start": 0.0,
+    "end": 0.8548333333333333
+   },
+   {
+    "text": "is the Wendigo.",
+    "start": 1.1548333333333334,
+    "end": 2.165208333333333
+   }
+  ]
+ },
+ "n02": {
+  "speaker": "narrator",
+  "text": "A terrifying creature that mimics the voices of your loved ones... to lure you into the darkness.",
+  "duration": 6.183,
+  "fileDuration": 7.383,
+  "phrases": [
+   {
+    "text": "A terrifying creature that mimics the voices of your loved ones",
+    "start": 0.0,
+    "end": 4.066958333333333
+   },
+   {
+    "text": "to lure you into the darkness.",
+    "start": 4.366958333333333,
+    "end": 6.183041666666666
+   }
+  ]
+ },
+ "n03": {
+  "speaker": "narrator",
+  "text": "Your savior... is Itachi Uchiha.",
+  "duration": 2.567,
+  "fileDuration": 3.767,
+  "phrases": [
+   {
+    "text": "Your savior",
+    "start": 0.0,
+    "end": 0.8617083333333333
+   },
+   {
+    "text": "is Itachi Uchiha.",
+    "start": 1.1617083333333333,
+    "end": 2.5670416666666664
+   }
+  ]
+ },
+ "n04": {
+  "speaker": "narrator",
+  "text": "A master of Genjutsu... who can manipulate his enemies' perception of reality.",
+  "duration": 4.965,
+  "fileDuration": 6.165,
+  "phrases": [
+   {
+    "text": "A master of Genjutsu",
+    "start": 0.0,
+    "end": 1.617125
+   },
+   {
+    "text": "who can manipulate his enemies' perception of reality.",
+    "start": 1.917125,
+    "end": 4.965208333333333
+   }
+  ]
+ },
+ "n05": {
+  "speaker": "narrator",
+  "text": "It's 3:33 AM.",
+  "duration": 1.698,
+  "fileDuration": 2.898,
+  "phrases": [
+   {
+    "text": "It's 3:33 AM.",
+    "start": 0.0,
+    "end": 1.698
+   }
+  ]
+ },
+ "n06": {
+  "speaker": "narrator",
+  "text": "You're alone inside an abandoned cabin... in the middle of a frozen forest.",
+  "duration": 4.61,
+  "fileDuration": 5.81,
+  "phrases": [
+   {
+    "text": "You're alone inside an abandoned cabin",
+    "start": 0.0,
+    "end": 2.3528333333333333
+   },
+   {
+    "text": "in the middle of a frozen forest.",
+    "start": 2.652833333333333,
+    "end": 4.609666666666667
+   }
+  ]
+ },
+ "n07": {
+  "speaker": "narrator",
+  "text": "Suddenly, you hear three knocks at the door.",
+  "duration": 2.324,
+  "fileDuration": 3.524,
+  "phrases": [
+   {
+    "text": "Suddenly, you hear three knocks at the door.",
+    "start": 0.0,
+    "end": 2.324333333333333
+   }
+  ]
+ },
+ "n08": {
+  "speaker": "narrator",
+  "text": "It's your mother's voice.",
+  "duration": 1.328,
+  "fileDuration": 2.528,
+  "phrases": [
+   {
+    "text": "It's your mother's voice.",
+    "start": 0.0,
+    "end": 1.328
+   }
+  ]
+ },
+ "m01": {
+  "speaker": "mother",
+  "text": "Please... open the door. I'm freezing.",
+  "duration": 3.09,
+  "fileDuration": 4.89,
+  "phrases": [
+   {
+    "text": "Please",
+    "start": 0.0,
+    "end": 0.7608333333333334
+   },
+   {
+    "text": "open the door. I'm freezing.",
+    "start": 1.0608333333333333,
+    "end": 3.0895833333333336
+   }
+  ]
+ },
+ "n09": {
+  "speaker": "narrator",
+  "text": "You reach for the handle.",
+  "duration": 1.277,
+  "fileDuration": 2.477,
+  "phrases": [
+   {
+    "text": "You reach for the handle.",
+    "start": 0.0,
+    "end": 1.2774166666666666
+   }
+  ]
+ },
+ "n10": {
+  "speaker": "narrator",
+  "text": "A hand grabs your wrist.",
+  "duration": 1.5,
+  "fileDuration": 2.7,
+  "phrases": [
+   {
+    "text": "A hand grabs your wrist.",
+    "start": 0.0,
+    "end": 1.5002083333333334
+   }
+  ]
+ },
+ "n11": {
+  "speaker": "narrator",
+  "text": "It's Itachi.",
+  "duration": 0.98,
+  "fileDuration": 2.18,
+  "phrases": [
+   {
+    "text": "It's Itachi.",
+    "start": 0.0,
+    "end": 0.9795416666666666
+   }
+  ]
+ },
+ "n12": {
+  "speaker": "narrator",
+  "text": "His Sharingan is already activated.",
+  "duration": 2.416,
+  "fileDuration": 3.616,
+  "phrases": [
+   {
+    "text": "His Sharingan is already activated.",
+    "start": 0.0,
+    "end": 2.4157083333333333
+   }
+  ]
+ },
+ "i01": {
+  "speaker": "itachi",
+  "text": "That's not your mother.",
+  "duration": 1.502,
+  "fileDuration": 2.702,
+  "phrases": [
+   {
+    "text": "That's not your mother.",
+    "start": 0.0,
+    "end": 1.502
+   }
+  ]
+ },
+ "n13": {
+  "speaker": "narrator",
+  "text": "The voice outside... suddenly stops.",
+  "duration": 2.589,
+  "fileDuration": 3.789,
+  "phrases": [
+   {
+    "text": "The voice outside",
+    "start": 0.0,
+    "end": 1.2464583333333332
+   },
+   {
+    "text": "suddenly stops.",
+    "start": 1.5464583333333333,
+    "end": 2.589375
+   }
+  ]
+ },
+ "i02": {
+  "speaker": "itachi",
+  "text": "Stay behind me.",
+  "duration": 1.458,
+  "fileDuration": 2.658,
+  "phrases": [
+   {
+    "text": "Stay behind me.",
+    "start": 0.0,
+    "end": 1.458125
+   }
+  ]
+ },
+ "n14": {
+  "speaker": "narrator",
+  "text": "The door shatters.",
+  "duration": 1.069,
+  "fileDuration": 2.269,
+  "phrases": [
+   {
+    "text": "The door shatters.",
+    "start": 0.0,
+    "end": 1.069375
+   }
+  ]
+ },
+ "n15": {
+  "speaker": "narrator",
+  "text": "The Wendigo rushes inside.",
+  "duration": 1.802,
+  "fileDuration": 3.002,
+  "phrases": [
+   {
+    "text": "The Wendigo rushes inside.",
+    "start": 0.0,
+    "end": 1.802125
+   }
+  ]
+ },
+ "n16": {
+  "speaker": "narrator",
+  "text": "It sees you standing in the corner.",
+  "duration": 1.775,
+  "fileDuration": 2.975,
+  "phrases": [
+   {
+    "text": "It sees you standing in the corner.",
+    "start": 0.0,
+    "end": 1.7745416666666667
+   }
+  ]
+ },
+ "n17": {
+  "speaker": "narrator",
+  "text": "It lunges at you.",
+  "duration": 1.158,
+  "fileDuration": 2.358,
+  "phrases": [
+   {
+    "text": "It lunges at you.",
+    "start": 0.0,
+    "end": 1.158375
+   }
+  ]
+ },
+ "n18": {
+  "speaker": "narrator",
+  "text": "But your body bursts into black crows.",
+  "duration": 2.273,
+  "fileDuration": 3.473,
+  "phrases": [
+   {
+    "text": "But your body bursts into black crows.",
+    "start": 0.0,
+    "end": 2.272875
+   }
+  ]
+ },
+ "n19": {
+  "speaker": "narrator",
+  "text": "Confused... the creature turns around.",
+  "duration": 2.746,
+  "fileDuration": 3.946,
+  "phrases": [
+   {
+    "text": "Confused",
+    "start": 0.0,
+    "end": 0.89925
+   },
+   {
+    "text": "the creature turns around.",
+    "start": 1.19925,
+    "end": 2.7458333333333336
+   }
+  ]
+ },
+ "n20": {
+  "speaker": "narrator",
+  "text": "It sees you again.",
+  "duration": 1.079,
+  "fileDuration": 2.279,
+  "phrases": [
+   {
+    "text": "It sees you again.",
+    "start": 0.0,
+    "end": 1.0794166666666667
+   }
+  ]
+ },
+ "n21": {
+  "speaker": "narrator",
+  "text": "It attacks.",
+  "duration": 0.865,
+  "fileDuration": 2.065,
+  "phrases": [
+   {
+    "text": "It attacks.",
+    "start": 0.0,
+    "end": 0.8654583333333333
+   }
+  ]
+ },
+ "n22": {
+  "speaker": "narrator",
+  "text": "More crows.",
+  "duration": 0.934,
+  "fileDuration": 2.134,
+  "phrases": [
+   {
+    "text": "More crows.",
+    "start": 0.0,
+    "end": 0.9335416666666667
+   }
+  ]
+ },
+ "n23": {
+  "speaker": "narrator",
+  "text": "The Wendigo keeps attacking... but every version of you disappears.",
+  "duration": 4.136,
+  "fileDuration": 5.336,
+  "phrases": [
+   {
+    "text": "The Wendigo keeps attacking",
+    "start": 0.0,
+    "end": 1.6956666666666667
+   },
+   {
+    "text": "but every version of you disappears.",
+    "start": 1.9956666666666667,
+    "end": 4.135583333333333
+   }
+  ]
+ },
+ "n24": {
+  "speaker": "narrator",
+  "text": "It doesn't realize that you've already escaped.",
+  "duration": 2.418,
+  "fileDuration": 3.618,
+  "phrases": [
+   {
+    "text": "It doesn't realize that you've already escaped.",
+    "start": 0.0,
+    "end": 2.4175833333333334
+   }
+  ]
+ },
+ "n25": {
+  "speaker": "narrator",
+  "text": "The moment it looked into Itachi's eyes... its nightmare began.",
+  "duration": 4.004,
+  "fileDuration": 5.204,
+  "phrases": [
+   {
+    "text": "The moment it looked into Itachi's eyes",
+    "start": 0.0,
+    "end": 2.4739583333333335
+   },
+   {
+    "text": "its nightmare began.",
+    "start": 2.7739583333333333,
+    "end": 4.004375
+   }
+  ]
+ },
+ "n26": {
+  "speaker": "narrator",
+  "text": "The hunter... has become the prey.",
+  "duration": 2.378,
+  "fileDuration": 3.578,
+  "phrases": [
+   {
+    "text": "The hunter",
+    "start": 0.0,
+    "end": 0.833125
+   },
+   {
+    "text": "has become the prey.",
+    "start": 1.133125,
+    "end": 2.378375
+   }
+  ]
+ },
+ "n27": {
+  "speaker": "narrator",
+  "text": "Itachi activates his Mangekyo Sharingan.",
+  "duration": 2.861,
+  "fileDuration": 4.06,
+  "phrases": [
+   {
+    "text": "Itachi activates his Mangekyo Sharingan.",
+    "start": 0.0,
+    "end": 2.8605
+   }
+  ]
+ },
+ "n28": {
+  "speaker": "narrator",
+  "text": "A massive crimson Susanoo rises above the cabin.",
+  "duration": 3.478,
+  "fileDuration": 4.678,
+  "phrases": [
+   {
+    "text": "A massive crimson Susanoo rises above the cabin.",
+    "start": 0.0,
+    "end": 3.4776666666666665
+   }
+  ]
+ },
+ "n29": {
+  "speaker": "narrator",
+  "text": "Before the Wendigo can escape... the Totsuka Blade pierces its body.",
+  "duration": 4.436,
+  "fileDuration": 5.636,
+  "phrases": [
+   {
+    "text": "Before the Wendigo can escape",
+    "start": 0.0,
+    "end": 1.7626666666666666
+   },
+   {
+    "text": "the Totsuka Blade pierces its body.",
+    "start": 2.0626666666666664,
+    "end": 4.435791666666667
+   }
+  ]
+ },
+ "n30": {
+  "speaker": "narrator",
+  "text": "The creature is sealed away.",
+  "duration": 1.56,
+  "fileDuration": 2.76,
+  "phrases": [
+   {
+    "text": "The creature is sealed away.",
+    "start": 0.0,
+    "end": 1.5596666666666668
+   }
+  ]
+ },
+ "n31": {
+  "speaker": "narrator",
+  "text": "For the first time tonight... the forest is silent.",
+  "duration": 3.066,
+  "fileDuration": 4.266,
+  "phrases": [
+   {
+    "text": "For the first time tonight",
+    "start": 0.0,
+    "end": 1.3697916666666667
+   },
+   {
+    "text": "the forest is silent.",
+    "start": 1.6697916666666668,
+    "end": 3.0657083333333333
+   }
+  ]
+ },
+ "n32": {
+  "speaker": "narrator",
+  "text": "You survived.",
+  "duration": 0.985,
+  "fileDuration": 2.185,
+  "phrases": [
+   {
+    "text": "You survived.",
+    "start": 0.0,
+    "end": 0.9850833333333333
+   }
+  ]
+ },
+ "n33": {
+  "speaker": "narrator",
+  "text": "The Wendigo used deception to hunt you.",
+  "duration": 2.439,
+  "fileDuration": 3.639,
+  "phrases": [
+   {
+    "text": "The Wendigo used deception to hunt you.",
+    "start": 0.0,
+    "end": 2.4386666666666668
+   }
+  ]
+ },
+ "n34": {
+  "speaker": "narrator",
+  "text": "Itachi used deception to save you.",
+  "duration": 2.301,
+  "fileDuration": 3.501,
+  "phrases": [
+   {
+    "text": "Itachi used deception to save you.",
+    "start": 0.0,
+    "end": 2.3011666666666666
+   }
+  ]
+ },
+ "n35": {
+  "speaker": "narrator",
+  "text": "But if you heard your mother's voice outside that door...",
+  "duration": 2.718,
+  "fileDuration": 3.918,
+  "phrases": [
+   {
+    "text": "But if you heard your mother's voice outside that door",
+    "start": 0.0,
+    "end": 2.717625
+   }
+  ]
+ },
+ "n36": {
+  "speaker": "narrator",
+  "text": "Would you have opened it?",
+  "duration": 1.107,
+  "fileDuration": 2.307,
+  "phrases": [
+   {
+    "text": "Would you have opened it?",
+    "start": 0.0,
+    "end": 1.107125
+   }
+  ]
+ }
+}

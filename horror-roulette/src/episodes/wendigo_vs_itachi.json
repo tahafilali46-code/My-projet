@@ -1,0 +1,1206 @@
+{
+  "id": "wendigo_vs_itachi",
+  "title": "Horror Roulette - Episode 01: Wendigo vs Itachi",
+  "output": "output/wendigo_vs_itachi.mp4",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "nightmare": {
+    "name": "WENDIGO",
+    "image": "assets/nightmares/wendigo.png",
+    "ability": "VOICE MIMICRY",
+    "color": "#ff1a1a",
+    "focus": {
+      "x": 0.5,
+      "y": 0.27
+    },
+    "card": {
+      "still": [
+        4.8,
+        6.0
+      ],
+      "box": [
+        424,
+        372,
+        658,
+        668
+      ],
+      "model": "models/RealESRGAN_x4plus.pth"
+    },
+    "cutout": "luma",
+    "eyes": [
+      [
+        0.451,
+        0.277
+      ],
+      [
+        0.55,
+        0.277
+      ]
+    ]
+  },
+  "savior": {
+    "name": "ITACHI UCHIHA",
+    "image": "assets/saviors/itachi.png",
+    "ability": "GENJUTSU",
+    "color": "#2b8cff",
+    "focus": {
+      "x": 0.54,
+      "y": 0.1
+    },
+    "card": {
+      "still": [
+        5.83,
+        6.17
+      ],
+      "box": [
+        424,
+        1102,
+        658,
+        1390
+      ],
+      "model": "models/RealESRGAN_x4plus_anime_6B.pth"
+    },
+    "cutout": "ellipse",
+    "eyes": [
+      [
+        0.502,
+        0.081
+      ],
+      [
+        0.577,
+        0.094
+      ]
+    ]
+  },
+  "roulette": {
+    "video": "assets/roulette/roulette.mp4",
+    "regions": {
+      "top": [
+        0,
+        800
+      ],
+      "middle": [
+        800,
+        1032
+      ],
+      "bottom": [
+        1032,
+        1920
+      ]
+    },
+    "nightmareSpin": {
+      "top": [
+        [
+          0.0,
+          3.4
+        ],
+        [
+          4.15,
+          5.45
+        ]
+      ],
+      "middle": [
+        [
+          0.0,
+          3.4
+        ],
+        [
+          4.15,
+          5.45
+        ]
+      ],
+      "bottom": {
+        "freeze": 0.0
+      },
+      "impactAt": 3.5,
+      "duration": 5.3
+    },
+    "saviorSpin": {
+      "top": {
+        "freeze": 5.6
+      },
+      "middle": {
+        "freeze": 5.6,
+        "liveFrom": 4.3,
+        "live": [
+          [
+            6.15,
+            7.5
+          ]
+        ]
+      },
+      "bottom": [
+        [
+          0.4,
+          4.7
+        ],
+        [
+          6.15,
+          7.5
+        ]
+      ],
+      "impactAt": 4.35,
+      "duration": 5.6
+    }
+  },
+  "voices": {
+    "narrator": {
+      "voice": "am_michael",
+      "speed": 1.0,
+      "pitch": -2.0,
+      "reverb": 0.12,
+      "gain": 1.0
+    },
+    "itachi": {
+      "voice": "bm_george",
+      "speed": 0.88,
+      "pitch": -1.5,
+      "reverb": 0.06,
+      "gain": 0.95
+    },
+    "mother": {
+      "voice": "af_heart",
+      "speed": 0.82,
+      "pitch": 0.0,
+      "reverb": 0.35,
+      "gain": 0.8,
+      "muffled": true,
+      "tremble": true
+    }
+  },
+  "pronunciation": {
+    "spoken": {},
+    "phonemes": {
+      "3:33 AM": "θɹˈiː θˈɜːɾi θɹˈiː, ˌeɪˈɛm",
+      "Itachi's": "iːtˈɑːtʃiz",
+      "Itachi": "iːtˈɑːtʃi",
+      "Uchiha": "ˈuːtʃihɑː",
+      "Sharingan": "ʃɑːɹˈiŋɡɑːn",
+      "Susanoo": "sˈuːsɑːnoʊ",
+      "Mangekyo": "mˈɑːŋɡɛkjoʊ",
+      "Genjutsu": "ɡˈɛndʒuːtsuː",
+      "Totsuka": "toʊtsˈuːkɑː"
+    }
+  },
+  "highlights": {
+    "red": [
+      "wendigo",
+      "wendigo's",
+      "nightmare",
+      "nightmare.",
+      "mother",
+      "mother's",
+      "freezing",
+      "3:33",
+      "shatters",
+      "lunges",
+      "attacks",
+      "creature",
+      "hunter",
+      "prey",
+      "darkness",
+      "knocks",
+      "door",
+      "deception",
+      "hunt"
+    ],
+    "blue": [
+      "itachi",
+      "itachi's",
+      "uchiha",
+      "savior",
+      "genjutsu",
+      "sharingan",
+      "mangekyo",
+      "susanoo",
+      "totsuka",
+      "crows",
+      "escaped",
+      "sealed",
+      "survived",
+      "save",
+      "silent",
+      "reality"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s01_nightmare_roulette",
+      "type": "roulette",
+      "spin": "nightmareSpin",
+      "tint": "red",
+      "title": [
+        "YOUR NIGHTMARE",
+        "WENDIGO"
+      ],
+      "beats": [
+        {
+          "line": {
+            "id": "n01",
+            "speaker": "narrator",
+            "text": "Your nightmare... is the Wendigo."
+          },
+          "endAt": 4.0
+        }
+      ],
+      "sfx": [
+        {
+          "id": "spin_ticks",
+          "at": 0.0,
+          "params": {
+            "profile": "nightmare"
+          },
+          "gain": 0.55
+        },
+        {
+          "id": "whoosh",
+          "at": 0.0,
+          "gain": 0.4
+        },
+        {
+          "id": "impact",
+          "at": 3.5,
+          "gain": 1.0
+        },
+        {
+          "id": "growl",
+          "at": 3.6,
+          "gain": 0.75
+        }
+      ],
+      "music": 0.35
+    },
+    {
+      "id": "s02_wendigo_reveal",
+      "type": "reveal",
+      "who": "nightmare",
+      "tint": "red",
+      "title": [
+        "WENDIGO",
+        "VOICE MIMICRY"
+      ],
+      "beats": [
+        {
+          "line": {
+            "id": "n02",
+            "speaker": "narrator",
+            "text": "A terrifying creature that mimics the voices of your loved ones... to lure you into the darkness."
+          },
+          "pre": 0.25,
+          "post": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "drone_swell",
+          "at": 0.0,
+          "gain": 0.6
+        },
+        {
+          "id": "whisper_mimic",
+          "at": 2.2,
+          "gain": 0.35
+        },
+        {
+          "id": "breath",
+          "at": 5.6,
+          "gain": 0.5
+        }
+      ],
+      "music": 0.45
+    },
+    {
+      "id": "s03_savior_roulette",
+      "type": "roulette",
+      "spin": "saviorSpin",
+      "tint": "blue",
+      "title": [
+        "YOUR SAVIOR",
+        "ITACHI UCHIHA"
+      ],
+      "beats": [
+        {
+          "line": {
+            "id": "n03",
+            "speaker": "narrator",
+            "text": "Your savior... is Itachi Uchiha."
+          },
+          "endAt": 4.95
+        }
+      ],
+      "sfx": [
+        {
+          "id": "spin_ticks",
+          "at": 0.0,
+          "params": {
+            "profile": "savior"
+          },
+          "gain": 0.55
+        },
+        {
+          "id": "whoosh",
+          "at": 0.0,
+          "gain": 0.4
+        },
+        {
+          "id": "impact",
+          "at": 4.35,
+          "params": {
+            "bright": true
+          },
+          "gain": 1.0
+        },
+        {
+          "id": "crow_wings",
+          "at": 4.45,
+          "params": {
+            "count": 6
+          },
+          "gain": 0.7
+        },
+        {
+          "id": "crow_caw",
+          "at": 4.9,
+          "gain": 0.35
+        }
+      ],
+      "music": 0.35
+    },
+    {
+      "id": "s04_itachi_reveal",
+      "type": "reveal",
+      "who": "savior",
+      "tint": "blue",
+      "title": [
+        "ITACHI UCHIHA",
+        "GENJUTSU"
+      ],
+      "beats": [
+        {
+          "line": {
+            "id": "n04",
+            "speaker": "narrator",
+            "text": "A master of Genjutsu... who can manipulate his enemies' perception of reality."
+          },
+          "pre": 0.25,
+          "post": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "crow_wings",
+          "at": 0.1,
+          "params": {
+            "count": 8
+          },
+          "gain": 0.55
+        },
+        {
+          "id": "sharingan",
+          "at": "end-1.0",
+          "gain": 0.8
+        }
+      ],
+      "music": 0.45
+    },
+    {
+      "id": "s05_cabin",
+      "type": "story",
+      "tint": "cold",
+      "beats": [
+        {
+          "shot": "clock",
+          "line": {
+            "id": "n05",
+            "speaker": "narrator",
+            "text": "It's 3:33 AM."
+          },
+          "pre": 0.3,
+          "post": 0.21
+        },
+        {
+          "shot": "exterior_approach",
+          "line": {
+            "id": "n06",
+            "speaker": "narrator",
+            "text": "You're alone inside an abandoned cabin... in the middle of a frozen forest."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "shot": "door_knock",
+          "line": {
+            "id": "n07",
+            "speaker": "narrator",
+            "text": "Suddenly, you hear three knocks at the door."
+          },
+          "pre": 0.15,
+          "post": 1.43
+        },
+        {
+          "shot": "door_approach",
+          "line": {
+            "id": "n08",
+            "speaker": "narrator",
+            "text": "It's your mother's voice."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "shot": "door_approach_close",
+          "line": {
+            "id": "m01",
+            "speaker": "mother",
+            "text": "Please... open the door. I'm freezing."
+          },
+          "pre": 0.15,
+          "post": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "wind",
+          "at": 0.0,
+          "dur": "scene",
+          "gain": 0.45
+        },
+        {
+          "id": "clock_tick",
+          "at": 0.0,
+          "dur": 2.6,
+          "gain": 0.35
+        },
+        {
+          "id": "creak",
+          "beat": 1,
+          "at": 1.5,
+          "gain": 0.6
+        },
+        {
+          "id": "knocks",
+          "beat": 2,
+          "at": "lineEnd+0.25",
+          "gain": 1.0
+        },
+        {
+          "id": "creak",
+          "beat": 3,
+          "at": 0.2,
+          "gain": 0.7
+        },
+        {
+          "id": "heartbeat",
+          "beat": 3,
+          "at": 0.0,
+          "dur": "scene",
+          "params": {
+            "bpmFrom": 70,
+            "bpmTo": 118
+          },
+          "gain": 0.8
+        },
+        {
+          "id": "creak",
+          "beat": 4,
+          "at": 0.4,
+          "gain": 0.55
+        }
+      ],
+      "music": 0.3
+    },
+    {
+      "id": "s06_itachi_appears",
+      "type": "story",
+      "tint": "cold",
+      "beats": [
+        {
+          "shot": "hand_reach",
+          "line": {
+            "id": "n09",
+            "speaker": "narrator",
+            "text": "You reach for the handle."
+          },
+          "pre": 0.1,
+          "post": 0.12
+        },
+        {
+          "shot": "wrist_grab",
+          "line": {
+            "id": "n10",
+            "speaker": "narrator",
+            "text": "A hand grabs your wrist."
+          },
+          "pre": 0.05,
+          "post": 0.21
+        },
+        {
+          "shot": "itachi_shadow",
+          "line": {
+            "id": "n11",
+            "speaker": "narrator",
+            "text": "It's Itachi."
+          },
+          "pre": 0.1,
+          "post": 0.12
+        },
+        {
+          "shot": "sharingan_close",
+          "line": {
+            "id": "n12",
+            "speaker": "narrator",
+            "text": "His Sharingan is already activated."
+          },
+          "pre": 0.05,
+          "post": 0.18
+        },
+        {
+          "shot": "itachi_face",
+          "line": {
+            "id": "i01",
+            "speaker": "itachi",
+            "text": "That's not your mother."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "shot": "door_silent",
+          "line": {
+            "id": "n13",
+            "speaker": "narrator",
+            "text": "The voice outside... suddenly stops."
+          },
+          "pre": 0.1,
+          "post": 1.17
+        },
+        {
+          "shot": "itachi_front",
+          "line": {
+            "id": "i02",
+            "speaker": "itachi",
+            "text": "Stay behind me."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "wind",
+          "at": 0.0,
+          "dur": "beats:0-1",
+          "gain": 0.3
+        },
+        {
+          "id": "heartbeat",
+          "at": 0.0,
+          "dur": "beats:0-1",
+          "params": {
+            "bpmFrom": 118,
+            "bpmTo": 130
+          },
+          "gain": 0.8
+        },
+        {
+          "id": "grab_hit",
+          "beat": 1,
+          "at": 0.0,
+          "gain": 0.9
+        },
+        {
+          "id": "crow_wings",
+          "beat": 2,
+          "at": 0.0,
+          "params": {
+            "count": 2
+          },
+          "gain": 0.35
+        },
+        {
+          "id": "sharingan",
+          "beat": 3,
+          "at": 0.0,
+          "gain": 0.7
+        },
+        {
+          "id": "scratch",
+          "beat": 5,
+          "at": "lineEnd+0.3",
+          "gain": 0.8
+        },
+        {
+          "id": "heartbeat",
+          "beat": 5,
+          "at": 0.0,
+          "dur": "beats:5-6",
+          "params": {
+            "bpmFrom": 52,
+            "bpmTo": 60,
+            "deep": true
+          },
+          "gain": 0.9
+        }
+      ],
+      "music": 0.12,
+      "musicDuck": {
+        "beats": [
+          5
+        ],
+        "to": 0.0
+      }
+    },
+    {
+      "id": "s07_wendigo_attacks",
+      "type": "story",
+      "tint": "red",
+      "beats": [
+        {
+          "shot": "door_shatter",
+          "line": {
+            "id": "n14",
+            "speaker": "narrator",
+            "text": "The door shatters."
+          },
+          "pre": 0.28,
+          "post": 0.12
+        },
+        {
+          "shot": "wendigo_enters",
+          "line": {
+            "id": "n15",
+            "speaker": "narrator",
+            "text": "The Wendigo rushes inside."
+          },
+          "pre": 0.05,
+          "post": 0.18
+        },
+        {
+          "shot": "eye_contact",
+          "pre": 0.0,
+          "post": 0.85
+        },
+        {
+          "shot": "silhouette_corner",
+          "line": {
+            "id": "n16",
+            "speaker": "narrator",
+            "text": "It sees you standing in the corner."
+          },
+          "pre": 0.05,
+          "post": 0.06
+        },
+        {
+          "shot": "lunge",
+          "line": {
+            "id": "n17",
+            "speaker": "narrator",
+            "text": "It lunges at you."
+          },
+          "pre": 0.0,
+          "post": 0.06
+        },
+        {
+          "shot": "crow_burst",
+          "line": {
+            "id": "n18",
+            "speaker": "narrator",
+            "text": "But your body bursts into black crows."
+          },
+          "pre": 0.0,
+          "post": 0.21
+        },
+        {
+          "shot": "wendigo_turns",
+          "line": {
+            "id": "n19",
+            "speaker": "narrator",
+            "text": "Confused... the creature turns around."
+          },
+          "pre": 0.05,
+          "post": 0.12
+        },
+        {
+          "shot": "silhouette_again",
+          "line": {
+            "id": "n20",
+            "speaker": "narrator",
+            "text": "It sees you again."
+          },
+          "pre": 0.05,
+          "post": 0.06
+        },
+        {
+          "shot": "lunge2",
+          "line": {
+            "id": "n21",
+            "speaker": "narrator",
+            "text": "It attacks."
+          },
+          "pre": 0.0,
+          "post": 0.06
+        },
+        {
+          "shot": "crow_burst2",
+          "line": {
+            "id": "n22",
+            "speaker": "narrator",
+            "text": "More crows."
+          },
+          "pre": 0.0,
+          "post": 0.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "door_break",
+          "beat": 0,
+          "at": 0.0,
+          "gain": 1.0
+        },
+        {
+          "id": "roar",
+          "beat": 1,
+          "at": 0.0,
+          "gain": 0.85
+        },
+        {
+          "id": "footsteps",
+          "beat": 1,
+          "at": 0.2,
+          "params": {
+            "count": 4
+          },
+          "gain": 0.8
+        },
+        {
+          "id": "sharingan",
+          "beat": 2,
+          "at": 0.1,
+          "gain": 0.6
+        },
+        {
+          "id": "distort_amb",
+          "beat": 2,
+          "at": 0.0,
+          "dur": "scene",
+          "gain": 0.4
+        },
+        {
+          "id": "roar",
+          "beat": 4,
+          "at": 0.0,
+          "params": {
+            "short": true
+          },
+          "gain": 0.7
+        },
+        {
+          "id": "crow_wings",
+          "beat": 5,
+          "at": 0.0,
+          "params": {
+            "count": 14
+          },
+          "gain": 0.85
+        },
+        {
+          "id": "crow_caw",
+          "beat": 5,
+          "at": 0.3,
+          "gain": 0.4
+        },
+        {
+          "id": "footsteps",
+          "beat": 6,
+          "at": 0.2,
+          "params": {
+            "count": 2
+          },
+          "gain": 0.6
+        },
+        {
+          "id": "roar",
+          "beat": 8,
+          "at": 0.0,
+          "params": {
+            "short": true
+          },
+          "gain": 0.7
+        },
+        {
+          "id": "crow_wings",
+          "beat": 9,
+          "at": 0.0,
+          "params": {
+            "count": 16
+          },
+          "gain": 0.85
+        },
+        {
+          "id": "crow_caw",
+          "beat": 9,
+          "at": 0.25,
+          "gain": 0.45
+        }
+      ],
+      "music": 0.4
+    },
+    {
+      "id": "s08_genjutsu_reveal",
+      "type": "story",
+      "tint": "red",
+      "beats": [
+        {
+          "shot": "illusion_ring",
+          "line": {
+            "id": "n23",
+            "speaker": "narrator",
+            "text": "The Wendigo keeps attacking... but every version of you disappears."
+          },
+          "pre": 0.1,
+          "post": 0.18
+        },
+        {
+          "shot": "escape_run",
+          "line": {
+            "id": "n24",
+            "speaker": "narrator",
+            "text": "It doesn't realize that you've already escaped."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "shot": "flashback_eyes",
+          "line": {
+            "id": "n25",
+            "speaker": "narrator",
+            "text": "The moment it looked into Itachi's eyes... its nightmare began."
+          },
+          "pre": 0.15,
+          "post": 0.21
+        },
+        {
+          "shot": "tsukuyomi",
+          "line": {
+            "id": "n26",
+            "speaker": "narrator",
+            "text": "The hunter... has become the prey."
+          },
+          "pre": 0.15,
+          "post": 0.65
+        }
+      ],
+      "sfx": [
+        {
+          "id": "whisper_reverse",
+          "at": 0.0,
+          "dur": "beats:0-0",
+          "gain": 0.4
+        },
+        {
+          "id": "crow_wings",
+          "beat": 0,
+          "at": 1.0,
+          "params": {
+            "count": 10
+          },
+          "gain": 0.5
+        },
+        {
+          "id": "heartbeat",
+          "beat": 0,
+          "at": 0.0,
+          "dur": "beats:0-0",
+          "params": {
+            "bpmFrom": 90,
+            "bpmTo": 100,
+            "distort": true
+          },
+          "gain": 0.6
+        },
+        {
+          "id": "wind",
+          "beat": 1,
+          "at": 0.0,
+          "dur": "beats:1-1",
+          "gain": 0.5
+        },
+        {
+          "id": "snow_steps",
+          "beat": 1,
+          "at": 0.0,
+          "dur": "beats:1-1",
+          "gain": 0.6
+        },
+        {
+          "id": "sharingan",
+          "beat": 2,
+          "at": 0.2,
+          "gain": 0.9
+        },
+        {
+          "id": "riser",
+          "beat": 2,
+          "at": 0.0,
+          "dur": "beats:2-2",
+          "gain": 0.6
+        },
+        {
+          "id": "impact",
+          "beat": 3,
+          "at": 0.0,
+          "params": {
+            "dark": true
+          },
+          "gain": 0.8
+        },
+        {
+          "id": "whisper_reverse",
+          "beat": 3,
+          "at": 0.2,
+          "dur": "beats:3-3",
+          "gain": 0.3
+        }
+      ],
+      "music": 0.5
+    },
+    {
+      "id": "s09_susanoo",
+      "type": "story",
+      "tint": "red",
+      "beats": [
+        {
+          "shot": "mangekyo",
+          "line": {
+            "id": "n27",
+            "speaker": "narrator",
+            "text": "Itachi activates his Mangekyo Sharingan."
+          },
+          "pre": 0.15,
+          "post": 0.18
+        },
+        {
+          "shot": "susanoo_rise",
+          "line": {
+            "id": "n28",
+            "speaker": "narrator",
+            "text": "A massive crimson Susanoo rises above the cabin."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "shot": "totsuka_strike",
+          "line": {
+            "id": "n29",
+            "speaker": "narrator",
+            "text": "Before the Wendigo can escape... the Totsuka Blade pierces its body."
+          },
+          "pre": 0.1,
+          "post": 0.18
+        },
+        {
+          "shot": "sealing",
+          "line": {
+            "id": "n30",
+            "speaker": "narrator",
+            "text": "The creature is sealed away."
+          },
+          "pre": 0.1,
+          "post": 0.65
+        },
+        {
+          "shot": "silent_forest",
+          "line": {
+            "id": "n31",
+            "speaker": "narrator",
+            "text": "For the first time tonight... the forest is silent."
+          },
+          "pre": 0.3,
+          "post": 0.78
+        }
+      ],
+      "sfx": [
+        {
+          "id": "sharingan",
+          "beat": 0,
+          "at": 0.2,
+          "params": {
+            "big": true
+          },
+          "gain": 1.0
+        },
+        {
+          "id": "rumble",
+          "beat": 1,
+          "at": 0.0,
+          "dur": "beats:1-2",
+          "gain": 0.9
+        },
+        {
+          "id": "charge",
+          "beat": 2,
+          "at": 0.0,
+          "dur": "lineEnd-1.2",
+          "gain": 0.7
+        },
+        {
+          "id": "sword_impact",
+          "beat": 2,
+          "at": "lineEnd-1.2",
+          "gain": 1.0
+        },
+        {
+          "id": "roar",
+          "beat": 2,
+          "at": "lineEnd-1.1",
+          "params": {
+            "short": true,
+            "pain": true
+          },
+          "gain": 0.6
+        },
+        {
+          "id": "seal",
+          "beat": 3,
+          "at": 0.0,
+          "gain": 0.8
+        },
+        {
+          "id": "wind",
+          "beat": 4,
+          "at": 0.8,
+          "dur": "scene",
+          "params": {
+            "soft": true
+          },
+          "gain": 0.18
+        }
+      ],
+      "music": 0.55,
+      "musicDuck": {
+        "beats": [
+          3,
+          4
+        ],
+        "to": 0.0
+      }
+    },
+    {
+      "id": "s10_result",
+      "type": "result",
+      "tint": "split",
+      "beats": [
+        {
+          "line": {
+            "id": "n32",
+            "speaker": "narrator",
+            "text": "You survived."
+          },
+          "pre": 0.3,
+          "post": 0.21
+        },
+        {
+          "line": {
+            "id": "n33",
+            "speaker": "narrator",
+            "text": "The Wendigo used deception to hunt you."
+          },
+          "pre": 0.05,
+          "post": 0.18
+        },
+        {
+          "line": {
+            "id": "n34",
+            "speaker": "narrator",
+            "text": "Itachi used deception to save you."
+          },
+          "pre": 0.05,
+          "post": 0.21
+        },
+        {
+          "line": {
+            "id": "n35",
+            "speaker": "narrator",
+            "text": "But if you heard your mother's voice outside that door..."
+          },
+          "pre": 0.1,
+          "post": 0.21
+        },
+        {
+          "line": {
+            "id": "n36",
+            "speaker": "narrator",
+            "text": "Would you have opened it?"
+          },
+          "pre": 0.05,
+          "post": 2.21
+        }
+      ],
+      "sfx": [
+        {
+          "id": "impact",
+          "at": 0.1,
+          "params": {
+            "dark": true
+          },
+          "gain": 0.6
+        },
+        {
+          "id": "drone_swell",
+          "beat": 3,
+          "at": 0.0,
+          "gain": 0.6
+        },
+        {
+          "id": "knocks",
+          "beat": 4,
+          "at": "lineEnd+0.5",
+          "params": {
+            "distant": true
+          },
+          "gain": 0.9
+        }
+      ],
+      "music": 0.35,
+      "musicDuck": {
+        "beats": [
+          4
+        ],
+        "to": 0.0
+      },
+      "status": [
+        [
+          "NIGHTMARE",
+          "WENDIGO",
+          "red"
+        ],
+        [
+          "STATUS",
+          "SEALED",
+          "red"
+        ],
+        [
+          "SAVIOR",
+          "ITACHI UCHIHA",
+          "blue"
+        ],
+        [
+          "STATUS",
+          "VICTORIOUS",
+          "blue"
+        ],
+        [
+          "YOUR STATUS",
+          "SURVIVED",
+          "white"
+        ]
+      ],
+      "finalText": "WOULD YOU OPEN THE DOOR?"
+    }
+  ]
+}

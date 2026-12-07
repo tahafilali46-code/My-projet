@@ -1,0 +1,2061 @@
+{
+ "id": "wendigo_vs_itachi",
+ "fps": 30,
+ "duration": 115.698,
+ "durationInFrames": 3471,
+ "audio": "audio/mix/wendigo_vs_itachi.wav",
+ "scenes": [
+  {
+   "id": "s01_nightmare_roulette",
+   "type": "roulette",
+   "start": 0.0,
+   "beats": [
+    {
+     "shot": null,
+     "start": 0.0,
+     "end": 5.3,
+     "line": "n01",
+     "lineStart": 1.835,
+     "lineEnd": 4.0
+    }
+   ],
+   "end": 5.3,
+   "duration": 5.3
+  },
+  {
+   "id": "s02_wendigo_reveal",
+   "type": "reveal",
+   "start": 5.3,
+   "beats": [
+    {
+     "shot": null,
+     "start": 5.3,
+     "line": "n02",
+     "lineStart": 5.55,
+     "lineEnd": 11.733,
+     "end": 11.943000000000001
+    }
+   ],
+   "end": 11.943000000000001,
+   "duration": 6.643000000000002
+  },
+  {
+   "id": "s03_savior_roulette",
+   "type": "roulette",
+   "start": 11.943000000000001,
+   "beats": [
+    {
+     "shot": null,
+     "start": 11.943000000000001,
+     "end": 17.543,
+     "line": "n03",
+     "lineStart": 14.326,
+     "lineEnd": 16.893
+    }
+   ],
+   "end": 17.543,
+   "duration": 5.599999999999998
+  },
+  {
+   "id": "s04_itachi_reveal",
+   "type": "reveal",
+   "start": 17.543,
+   "beats": [
+    {
+     "shot": null,
+     "start": 17.543,
+     "line": "n04",
+     "lineStart": 17.793,
+     "lineEnd": 22.758,
+     "end": 22.968
+    }
+   ],
+   "end": 22.968,
+   "duration": 5.425000000000001
+  },
+  {
+   "id": "s05_cabin",
+   "type": "story",
+   "start": 22.968,
+   "beats": [
+    {
+     "shot": "clock",
+     "start": 22.968,
+     "line": "n05",
+     "lineStart": 23.268,
+     "lineEnd": 24.966,
+     "end": 25.176000000000002
+    },
+    {
+     "shot": "exterior_approach",
+     "start": 25.176000000000002,
+     "line": "n06",
+     "lineStart": 25.276000000000003,
+     "lineEnd": 29.886000000000003,
+     "end": 30.096000000000004
+    },
+    {
+     "shot": "door_knock",
+     "start": 30.096000000000004,
+     "line": "n07",
+     "lineStart": 30.246000000000002,
+     "lineEnd": 32.57,
+     "end": 34.0
+    },
+    {
+     "shot": "door_approach",
+     "start": 34.0,
+     "line": "n08",
+     "lineStart": 34.1,
+     "lineEnd": 35.428000000000004,
+     "end": 35.638000000000005
+    },
+    {
+     "shot": "door_approach_close",
+     "start": 35.638000000000005,
+     "line": "m01",
+     "lineStart": 35.788000000000004,
+     "lineEnd": 38.878,
+     "end": 39.088
+    }
+   ],
+   "end": 39.088,
+   "duration": 16.12
+  },
+  {
+   "id": "s06_itachi_appears",
+   "type": "story",
+   "start": 39.088,
+   "beats": [
+    {
+     "shot": "hand_reach",
+     "start": 39.088,
+     "line": "n09",
+     "lineStart": 39.188,
+     "lineEnd": 40.465,
+     "end": 40.585
+    },
+    {
+     "shot": "wrist_grab",
+     "start": 40.585,
+     "line": "n10",
+     "lineStart": 40.635,
+     "lineEnd": 42.135,
+     "end": 42.345
+    },
+    {
+     "shot": "itachi_shadow",
+     "start": 42.345,
+     "line": "n11",
+     "lineStart": 42.445,
+     "lineEnd": 43.425,
+     "end": 43.544999999999995
+    },
+    {
+     "shot": "sharingan_close",
+     "start": 43.544999999999995,
+     "line": "n12",
+     "lineStart": 43.59499999999999,
+     "lineEnd": 46.01099999999999,
+     "end": 46.19099999999999
+    },
+    {
+     "shot": "itachi_face",
+     "start": 46.19099999999999,
+     "line": "i01",
+     "lineStart": 46.29099999999999,
+     "lineEnd": 47.79299999999999,
+     "end": 48.00299999999999
+    },
+    {
+     "shot": "door_silent",
+     "start": 48.00299999999999,
+     "line": "n13",
+     "lineStart": 48.102999999999994,
+     "lineEnd": 50.69199999999999,
+     "end": 51.861999999999995
+    },
+    {
+     "shot": "itachi_front",
+     "start": 51.861999999999995,
+     "line": "i02",
+     "lineStart": 51.961999999999996,
+     "lineEnd": 53.419999999999995,
+     "end": 53.629999999999995
+    }
+   ],
+   "end": 53.629999999999995,
+   "duration": 14.541999999999994
+  },
+  {
+   "id": "s07_wendigo_attacks",
+   "type": "story",
+   "start": 53.629999999999995,
+   "beats": [
+    {
+     "shot": "door_shatter",
+     "start": 53.629999999999995,
+     "line": "n14",
+     "lineStart": 53.91,
+     "lineEnd": 54.979,
+     "end": 55.099
+    },
+    {
+     "shot": "wendigo_enters",
+     "start": 55.099,
+     "line": "n15",
+     "lineStart": 55.148999999999994,
+     "lineEnd": 56.95099999999999,
+     "end": 57.13099999999999
+    },
+    {
+     "shot": "eye_contact",
+     "start": 57.13099999999999,
+     "end": 57.980999999999995
+    },
+    {
+     "shot": "silhouette_corner",
+     "start": 57.980999999999995,
+     "line": "n16",
+     "lineStart": 58.03099999999999,
+     "lineEnd": 59.80599999999999,
+     "end": 59.86599999999999
+    },
+    {
+     "shot": "lunge",
+     "start": 59.86599999999999,
+     "line": "n17",
+     "lineStart": 59.86599999999999,
+     "lineEnd": 61.023999999999994,
+     "end": 61.083999999999996
+    },
+    {
+     "shot": "crow_burst",
+     "start": 61.083999999999996,
+     "line": "n18",
+     "lineStart": 61.083999999999996,
+     "lineEnd": 63.357,
+     "end": 63.567
+    },
+    {
+     "shot": "wendigo_turns",
+     "start": 63.567,
+     "line": "n19",
+     "lineStart": 63.617,
+     "lineEnd": 66.363,
+     "end": 66.483
+    },
+    {
+     "shot": "silhouette_again",
+     "start": 66.483,
+     "line": "n20",
+     "lineStart": 66.533,
+     "lineEnd": 67.612,
+     "end": 67.672
+    },
+    {
+     "shot": "lunge2",
+     "start": 67.672,
+     "line": "n21",
+     "lineStart": 67.672,
+     "lineEnd": 68.53699999999999,
+     "end": 68.597
+    },
+    {
+     "shot": "crow_burst2",
+     "start": 68.597,
+     "line": "n22",
+     "lineStart": 68.597,
+     "lineEnd": 69.53099999999999,
+     "end": 69.74099999999999
+    }
+   ],
+   "end": 69.74099999999999,
+   "duration": 16.11099999999999
+  },
+  {
+   "id": "s08_genjutsu_reveal",
+   "type": "story",
+   "start": 69.74099999999999,
+   "beats": [
+    {
+     "shot": "illusion_ring",
+     "start": 69.74099999999999,
+     "line": "n23",
+     "lineStart": 69.84099999999998,
+     "lineEnd": 73.97699999999998,
+     "end": 74.15699999999998
+    },
+    {
+     "shot": "escape_run",
+     "start": 74.15699999999998,
+     "line": "n24",
+     "lineStart": 74.25699999999998,
+     "lineEnd": 76.67499999999998,
+     "end": 76.88499999999998
+    },
+    {
+     "shot": "flashback_eyes",
+     "start": 76.88499999999998,
+     "line": "n25",
+     "lineStart": 77.03499999999998,
+     "lineEnd": 81.03899999999999,
+     "end": 81.24899999999998
+    },
+    {
+     "shot": "tsukuyomi",
+     "start": 81.24899999999998,
+     "line": "n26",
+     "lineStart": 81.39899999999999,
+     "lineEnd": 83.77699999999999,
+     "end": 84.42699999999999
+    }
+   ],
+   "end": 84.42699999999999,
+   "duration": 14.686000000000007
+  },
+  {
+   "id": "s09_susanoo",
+   "type": "story",
+   "start": 84.42699999999999,
+   "beats": [
+    {
+     "shot": "mangekyo",
+     "start": 84.42699999999999,
+     "line": "n27",
+     "lineStart": 84.577,
+     "lineEnd": 87.438,
+     "end": 87.61800000000001
+    },
+    {
+     "shot": "susanoo_rise",
+     "start": 87.61800000000001,
+     "line": "n28",
+     "lineStart": 87.718,
+     "lineEnd": 91.196,
+     "end": 91.40599999999999
+    },
+    {
+     "shot": "totsuka_strike",
+     "start": 91.40599999999999,
+     "line": "n29",
+     "lineStart": 91.50599999999999,
+     "lineEnd": 95.94199999999998,
+     "end": 96.12199999999999
+    },
+    {
+     "shot": "sealing",
+     "start": 96.12199999999999,
+     "line": "n30",
+     "lineStart": 96.22199999999998,
+     "lineEnd": 97.78199999999998,
+     "end": 98.43199999999999
+    },
+    {
+     "shot": "silent_forest",
+     "start": 98.43199999999999,
+     "line": "n31",
+     "lineStart": 98.73199999999999,
+     "lineEnd": 101.79799999999999,
+     "end": 102.57799999999999
+    }
+   ],
+   "end": 102.57799999999999,
+   "duration": 18.150999999999996
+  },
+  {
+   "id": "s10_result",
+   "type": "result",
+   "start": 102.57799999999999,
+   "beats": [
+    {
+     "shot": null,
+     "start": 102.57799999999999,
+     "line": "n32",
+     "lineStart": 102.87799999999999,
+     "lineEnd": 103.86299999999999,
+     "end": 104.07299999999998
+    },
+    {
+     "shot": null,
+     "start": 104.07299999999998,
+     "line": "n33",
+     "lineStart": 104.12299999999998,
+     "lineEnd": 106.56199999999998,
+     "end": 106.74199999999999
+    },
+    {
+     "shot": null,
+     "start": 106.74199999999999,
+     "line": "n34",
+     "lineStart": 106.79199999999999,
+     "lineEnd": 109.09299999999999,
+     "end": 109.30299999999998
+    },
+    {
+     "shot": null,
+     "start": 109.30299999999998,
+     "line": "n35",
+     "lineStart": 109.40299999999998,
+     "lineEnd": 112.12099999999998,
+     "end": 112.33099999999997
+    },
+    {
+     "shot": null,
+     "start": 112.33099999999997,
+     "line": "n36",
+     "lineStart": 112.38099999999997,
+     "lineEnd": 113.48799999999997,
+     "end": 115.69799999999996
+    }
+   ],
+   "end": 115.69799999999996,
+   "duration": 13.119999999999976
+  }
+ ],
+ "captions": [
+  {
+   "start": 1.835,
+   "end": 2.99,
+   "words": [
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "NIGHTMARE",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 2.99,
+   "end": 4.0,
+   "words": [
+    {
+     "w": "IS",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "WENDIGO",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 5.55,
+   "end": 7.583,
+   "words": [
+    {
+     "w": "A",
+     "c": null
+    },
+    {
+     "w": "TERRIFYING",
+     "c": null
+    },
+    {
+     "w": "CREATURE",
+     "c": "red"
+    },
+    {
+     "w": "THAT",
+     "c": null
+    },
+    {
+     "w": "MIMICS",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 7.583,
+   "end": 9.917,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "VOICES",
+     "c": null
+    },
+    {
+     "w": "OF",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "LOVED",
+     "c": null
+    },
+    {
+     "w": "ONES",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 9.917,
+   "end": 11.733,
+   "words": [
+    {
+     "w": "TO",
+     "c": null
+    },
+    {
+     "w": "LURE",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "INTO",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "DARKNESS",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 14.326,
+   "end": 15.488,
+   "words": [
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "SAVIOR",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 15.488,
+   "end": 16.893,
+   "words": [
+    {
+     "w": "IS",
+     "c": null
+    },
+    {
+     "w": "ITACHI",
+     "c": "blue"
+    },
+    {
+     "w": "UCHIHA",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 17.793,
+   "end": 19.71,
+   "words": [
+    {
+     "w": "A",
+     "c": null
+    },
+    {
+     "w": "MASTER",
+     "c": null
+    },
+    {
+     "w": "OF",
+     "c": null
+    },
+    {
+     "w": "GENJUTSU",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 19.71,
+   "end": 21.442,
+   "words": [
+    {
+     "w": "WHO",
+     "c": null
+    },
+    {
+     "w": "CAN",
+     "c": null
+    },
+    {
+     "w": "MANIPULATE",
+     "c": null
+    },
+    {
+     "w": "HIS",
+     "c": null
+    },
+    {
+     "w": "ENEMIES'",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 21.442,
+   "end": 22.758,
+   "words": [
+    {
+     "w": "PERCEPTION",
+     "c": null
+    },
+    {
+     "w": "OF",
+     "c": null
+    },
+    {
+     "w": "REALITY",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 23.268,
+   "end": 25.276,
+   "words": [
+    {
+     "w": "IT'S",
+     "c": null
+    },
+    {
+     "w": "3:33",
+     "c": "red"
+    },
+    {
+     "w": "AM",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 25.276,
+   "end": 27.929,
+   "words": [
+    {
+     "w": "YOU'RE",
+     "c": null
+    },
+    {
+     "w": "ALONE",
+     "c": null
+    },
+    {
+     "w": "INSIDE",
+     "c": null
+    },
+    {
+     "w": "AN",
+     "c": null
+    },
+    {
+     "w": "ABANDONED",
+     "c": null
+    },
+    {
+     "w": "CABIN",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 27.929,
+   "end": 29.036,
+   "words": [
+    {
+     "w": "IN",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "MIDDLE",
+     "c": null
+    },
+    {
+     "w": "OF",
+     "c": null
+    },
+    {
+     "w": "A",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 29.036,
+   "end": 30.246,
+   "words": [
+    {
+     "w": "FROZEN",
+     "c": null
+    },
+    {
+     "w": "FOREST",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 30.246,
+   "end": 31.823,
+   "words": [
+    {
+     "w": "SUDDENLY",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "HEAR",
+     "c": null
+    },
+    {
+     "w": "THREE",
+     "c": null
+    },
+    {
+     "w": "KNOCKS",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 31.823,
+   "end": 32.57,
+   "words": [
+    {
+     "w": "AT",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "DOOR",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 34.1,
+   "end": 35.788,
+   "words": [
+    {
+     "w": "IT'S",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "MOTHER'S",
+     "c": "red"
+    },
+    {
+     "w": "VOICE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 35.788,
+   "end": 36.849,
+   "words": [
+    {
+     "w": "PLEASE",
+     "c": null
+    }
+   ],
+   "speaker": "mother"
+  },
+  {
+   "start": 36.849,
+   "end": 39.188,
+   "words": [
+    {
+     "w": "OPEN",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "DOOR",
+     "c": "red"
+    },
+    {
+     "w": "I'M",
+     "c": null
+    },
+    {
+     "w": "FREEZING",
+     "c": "red"
+    }
+   ],
+   "speaker": "mother"
+  },
+  {
+   "start": 39.188,
+   "end": 40.635,
+   "words": [
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "REACH",
+     "c": null
+    },
+    {
+     "w": "FOR",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "HANDLE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 40.635,
+   "end": 42.445,
+   "words": [
+    {
+     "w": "A",
+     "c": null
+    },
+    {
+     "w": "HAND",
+     "c": null
+    },
+    {
+     "w": "GRABS",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "WRIST",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 42.445,
+   "end": 43.595,
+   "words": [
+    {
+     "w": "IT'S",
+     "c": null
+    },
+    {
+     "w": "ITACHI",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 43.595,
+   "end": 46.291,
+   "words": [
+    {
+     "w": "HIS",
+     "c": null
+    },
+    {
+     "w": "SHARINGAN",
+     "c": "blue"
+    },
+    {
+     "w": "IS",
+     "c": null
+    },
+    {
+     "w": "ALREADY",
+     "c": null
+    },
+    {
+     "w": "ACTIVATED",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 46.291,
+   "end": 48.103,
+   "words": [
+    {
+     "w": "THAT'S",
+     "c": null
+    },
+    {
+     "w": "NOT",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "MOTHER",
+     "c": "red"
+    }
+   ],
+   "speaker": "itachi"
+  },
+  {
+   "start": 48.103,
+   "end": 49.649,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "VOICE",
+     "c": null
+    },
+    {
+     "w": "OUTSIDE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 49.649,
+   "end": 50.692,
+   "words": [
+    {
+     "w": "SUDDENLY",
+     "c": null
+    },
+    {
+     "w": "STOPS",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 51.962,
+   "end": 53.42,
+   "words": [
+    {
+     "w": "STAY",
+     "c": null
+    },
+    {
+     "w": "BEHIND",
+     "c": null
+    },
+    {
+     "w": "ME",
+     "c": null
+    }
+   ],
+   "speaker": "itachi"
+  },
+  {
+   "start": 53.91,
+   "end": 55.149,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "DOOR",
+     "c": "red"
+    },
+    {
+     "w": "SHATTERS",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 55.149,
+   "end": 56.951,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "WENDIGO",
+     "c": "red"
+    },
+    {
+     "w": "RUSHES",
+     "c": null
+    },
+    {
+     "w": "INSIDE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 58.031,
+   "end": 59.14,
+   "words": [
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "SEES",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "STANDING",
+     "c": null
+    },
+    {
+     "w": "IN",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 59.14,
+   "end": 59.866,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "CORNER",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 59.866,
+   "end": 61.084,
+   "words": [
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "LUNGES",
+     "c": "red"
+    },
+    {
+     "w": "AT",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 61.084,
+   "end": 62.741,
+   "words": [
+    {
+     "w": "BUT",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    },
+    {
+     "w": "BODY",
+     "c": null
+    },
+    {
+     "w": "BURSTS",
+     "c": null
+    },
+    {
+     "w": "INTO",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 62.741,
+   "end": 63.617,
+   "words": [
+    {
+     "w": "BLACK",
+     "c": null
+    },
+    {
+     "w": "CROWS",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 63.617,
+   "end": 64.816,
+   "words": [
+    {
+     "w": "CONFUSED",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 64.816,
+   "end": 66.533,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "CREATURE",
+     "c": "red"
+    },
+    {
+     "w": "TURNS",
+     "c": null
+    },
+    {
+     "w": "AROUND",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 66.533,
+   "end": 67.672,
+   "words": [
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "SEES",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "AGAIN",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 67.672,
+   "end": 68.597,
+   "words": [
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "ATTACKS",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 68.597,
+   "end": 69.841,
+   "words": [
+    {
+     "w": "MORE",
+     "c": null
+    },
+    {
+     "w": "CROWS",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 69.841,
+   "end": 71.837,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "WENDIGO",
+     "c": "red"
+    },
+    {
+     "w": "KEEPS",
+     "c": null
+    },
+    {
+     "w": "ATTACKING",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 71.837,
+   "end": 74.257,
+   "words": [
+    {
+     "w": "BUT",
+     "c": null
+    },
+    {
+     "w": "EVERY",
+     "c": null
+    },
+    {
+     "w": "VERSION",
+     "c": null
+    },
+    {
+     "w": "OF",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "DISAPPEARS",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 74.257,
+   "end": 75.408,
+   "words": [
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "DOESN'T",
+     "c": null
+    },
+    {
+     "w": "REALIZE",
+     "c": null
+    },
+    {
+     "w": "THAT",
+     "c": null
+    },
+    {
+     "w": "YOU'VE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 75.408,
+   "end": 77.035,
+   "words": [
+    {
+     "w": "ALREADY",
+     "c": null
+    },
+    {
+     "w": "ESCAPED",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 77.035,
+   "end": 78.684,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "MOMENT",
+     "c": null
+    },
+    {
+     "w": "IT",
+     "c": null
+    },
+    {
+     "w": "LOOKED",
+     "c": null
+    },
+    {
+     "w": "INTO",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 78.684,
+   "end": 79.809,
+   "words": [
+    {
+     "w": "ITACHI'S",
+     "c": "blue"
+    },
+    {
+     "w": "EYES",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 79.809,
+   "end": 81.399,
+   "words": [
+    {
+     "w": "ITS",
+     "c": null
+    },
+    {
+     "w": "NIGHTMARE",
+     "c": "red"
+    },
+    {
+     "w": "BEGAN",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 81.399,
+   "end": 82.532,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "HUNTER",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 82.532,
+   "end": 83.777,
+   "words": [
+    {
+     "w": "HAS",
+     "c": null
+    },
+    {
+     "w": "BECOME",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "PREY",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 84.577,
+   "end": 87.718,
+   "words": [
+    {
+     "w": "ITACHI",
+     "c": "blue"
+    },
+    {
+     "w": "ACTIVATES",
+     "c": null
+    },
+    {
+     "w": "HIS",
+     "c": null
+    },
+    {
+     "w": "MANGEKYO",
+     "c": "blue"
+    },
+    {
+     "w": "SHARINGAN",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 87.718,
+   "end": 89.947,
+   "words": [
+    {
+     "w": "A",
+     "c": null
+    },
+    {
+     "w": "MASSIVE",
+     "c": null
+    },
+    {
+     "w": "CRIMSON",
+     "c": null
+    },
+    {
+     "w": "SUSANOO",
+     "c": "blue"
+    },
+    {
+     "w": "RISES",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 89.947,
+   "end": 91.506,
+   "words": [
+    {
+     "w": "ABOVE",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "CABIN",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 91.506,
+   "end": 93.569,
+   "words": [
+    {
+     "w": "BEFORE",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "WENDIGO",
+     "c": "red"
+    },
+    {
+     "w": "CAN",
+     "c": null
+    },
+    {
+     "w": "ESCAPE",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 93.569,
+   "end": 96.222,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "TOTSUKA",
+     "c": "blue"
+    },
+    {
+     "w": "BLADE",
+     "c": null
+    },
+    {
+     "w": "PIERCES",
+     "c": null
+    },
+    {
+     "w": "ITS",
+     "c": null
+    },
+    {
+     "w": "BODY",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 96.222,
+   "end": 97.782,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "CREATURE",
+     "c": "red"
+    },
+    {
+     "w": "IS",
+     "c": null
+    },
+    {
+     "w": "SEALED",
+     "c": "blue"
+    },
+    {
+     "w": "AWAY",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 98.732,
+   "end": 100.402,
+   "words": [
+    {
+     "w": "FOR",
+     "c": null
+    },
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "FIRST",
+     "c": null
+    },
+    {
+     "w": "TIME",
+     "c": null
+    },
+    {
+     "w": "TONIGHT",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 100.402,
+   "end": 101.798,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "FOREST",
+     "c": null
+    },
+    {
+     "w": "IS",
+     "c": null
+    },
+    {
+     "w": "SILENT",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 102.878,
+   "end": 104.123,
+   "words": [
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "SURVIVED",
+     "c": "blue"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 104.123,
+   "end": 106.058,
+   "words": [
+    {
+     "w": "THE",
+     "c": null
+    },
+    {
+     "w": "WENDIGO",
+     "c": "red"
+    },
+    {
+     "w": "USED",
+     "c": null
+    },
+    {
+     "w": "DECEPTION",
+     "c": "red"
+    },
+    {
+     "w": "TO",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 106.058,
+   "end": 106.792,
+   "words": [
+    {
+     "w": "HUNT",
+     "c": "red"
+    },
+    {
+     "w": "YOU",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 106.792,
+   "end": 109.403,
+   "words": [
+    {
+     "w": "ITACHI",
+     "c": "blue"
+    },
+    {
+     "w": "USED",
+     "c": null
+    },
+    {
+     "w": "DECEPTION",
+     "c": "red"
+    },
+    {
+     "w": "TO",
+     "c": null
+    },
+    {
+     "w": "SAVE",
+     "c": "blue"
+    },
+    {
+     "w": "YOU",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 109.403,
+   "end": 110.535,
+   "words": [
+    {
+     "w": "BUT",
+     "c": null
+    },
+    {
+     "w": "IF",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "HEARD",
+     "c": null
+    },
+    {
+     "w": "YOUR",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 110.535,
+   "end": 112.381,
+   "words": [
+    {
+     "w": "MOTHER'S",
+     "c": "red"
+    },
+    {
+     "w": "VOICE",
+     "c": null
+    },
+    {
+     "w": "OUTSIDE",
+     "c": null
+    },
+    {
+     "w": "THAT",
+     "c": null
+    },
+    {
+     "w": "DOOR",
+     "c": "red"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  {
+   "start": 112.381,
+   "end": 113.608,
+   "words": [
+    {
+     "w": "WOULD",
+     "c": null
+    },
+    {
+     "w": "YOU",
+     "c": null
+    },
+    {
+     "w": "HAVE",
+     "c": null
+    },
+    {
+     "w": "OPENED",
+     "c": null
+    },
+    {
+     "w": "IT?",
+     "c": null
+    }
+   ],
+   "speaker": "narrator"
+  }
+ ],
+ "sfxCues": [
+  {
+   "id": "spin_ticks",
+   "t": 0.0
+  },
+  {
+   "id": "whoosh",
+   "t": 0.0
+  },
+  {
+   "id": "impact",
+   "t": 3.5
+  },
+  {
+   "id": "growl",
+   "t": 3.6
+  },
+  {
+   "id": "drone_swell",
+   "t": 5.3
+  },
+  {
+   "id": "whisper_mimic",
+   "t": 7.5
+  },
+  {
+   "id": "breath",
+   "t": 10.9
+  },
+  {
+   "id": "spin_ticks",
+   "t": 11.943
+  },
+  {
+   "id": "whoosh",
+   "t": 11.943
+  },
+  {
+   "id": "impact",
+   "t": 16.293
+  },
+  {
+   "id": "crow_wings",
+   "t": 16.393
+  },
+  {
+   "id": "crow_caw",
+   "t": 16.843
+  },
+  {
+   "id": "crow_wings",
+   "t": 17.643
+  },
+  {
+   "id": "sharingan",
+   "t": 21.968
+  },
+  {
+   "id": "wind",
+   "t": 22.968
+  },
+  {
+   "id": "clock_tick",
+   "t": 22.968
+  },
+  {
+   "id": "creak",
+   "t": 26.676
+  },
+  {
+   "id": "knocks",
+   "t": 32.82
+  },
+  {
+   "id": "creak",
+   "t": 34.2
+  },
+  {
+   "id": "heartbeat",
+   "t": 34.0
+  },
+  {
+   "id": "creak",
+   "t": 36.038
+  },
+  {
+   "id": "wind",
+   "t": 39.088
+  },
+  {
+   "id": "heartbeat",
+   "t": 39.088
+  },
+  {
+   "id": "grab_hit",
+   "t": 40.585
+  },
+  {
+   "id": "crow_wings",
+   "t": 42.345
+  },
+  {
+   "id": "sharingan",
+   "t": 43.545
+  },
+  {
+   "id": "scratch",
+   "t": 50.992
+  },
+  {
+   "id": "heartbeat",
+   "t": 48.003
+  },
+  {
+   "id": "door_break",
+   "t": 53.63
+  },
+  {
+   "id": "roar",
+   "t": 55.099
+  },
+  {
+   "id": "footsteps",
+   "t": 55.299
+  },
+  {
+   "id": "sharingan",
+   "t": 57.231
+  },
+  {
+   "id": "distort_amb",
+   "t": 57.131
+  },
+  {
+   "id": "roar",
+   "t": 59.866
+  },
+  {
+   "id": "crow_wings",
+   "t": 61.084
+  },
+  {
+   "id": "crow_caw",
+   "t": 61.384
+  },
+  {
+   "id": "footsteps",
+   "t": 63.767
+  },
+  {
+   "id": "roar",
+   "t": 67.672
+  },
+  {
+   "id": "crow_wings",
+   "t": 68.597
+  },
+  {
+   "id": "crow_caw",
+   "t": 68.847
+  },
+  {
+   "id": "whisper_reverse",
+   "t": 69.741
+  },
+  {
+   "id": "crow_wings",
+   "t": 70.741
+  },
+  {
+   "id": "heartbeat",
+   "t": 69.741
+  },
+  {
+   "id": "wind",
+   "t": 74.157
+  },
+  {
+   "id": "snow_steps",
+   "t": 74.157
+  },
+  {
+   "id": "sharingan",
+   "t": 77.085
+  },
+  {
+   "id": "riser",
+   "t": 76.885
+  },
+  {
+   "id": "impact",
+   "t": 81.249
+  },
+  {
+   "id": "whisper_reverse",
+   "t": 81.449
+  },
+  {
+   "id": "sharingan",
+   "t": 84.627
+  },
+  {
+   "id": "rumble",
+   "t": 87.618
+  },
+  {
+   "id": "charge",
+   "t": 91.406
+  },
+  {
+   "id": "sword_impact",
+   "t": 94.742
+  },
+  {
+   "id": "roar",
+   "t": 94.842
+  },
+  {
+   "id": "seal",
+   "t": 96.122
+  },
+  {
+   "id": "wind",
+   "t": 99.232
+  },
+  {
+   "id": "impact",
+   "t": 102.678
+  },
+  {
+   "id": "drone_swell",
+   "t": 109.303
+  },
+  {
+   "id": "knocks",
+   "t": 113.988
+  }
+ ]
+}

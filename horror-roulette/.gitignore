@@ -1,0 +1,6 @@
+node_modules/
+models/
+output/preview/
+assets/audio/sfx/*.npy
+__pycache__/
+*.pyc
