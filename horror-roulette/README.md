@@ -57,6 +57,7 @@ output/         final mp4 + srt
 
 - **Wendigo — real-time 3D** (`src/three/Wendigo.tsx`, `src/three/Stage.tsx`). The creature is built entirely in code with three.js: procedural textures, a jointed skeleton, and pose functions for `idle`, `walk`, `run`, `stalk`, `lunge`, `confused`, `roar`, `frozen` and `pierced`. `WendigoScene` draws it on a transparent WebGL canvas over the 2D sets, with a camera and lighting preset for each shot.
 - **Itachi — 2.5D puppet rig** (`src/three/ItachiRig.tsx`). The anime artwork is mapped onto a dense mesh that is deformed every frame (Live2D-style): breathing, head tilt and turn, the arm reaching out, cloak and hair moving in the wind, blinking, and Sharingan glow. This keeps his original anime look.
+- **Render with one worker (`--concurrency=1`).** With two or more workers, Chromium's software WebGL sometimes outputs tiled or garbled frames where a 3D shot starts. One worker gives clean frames (about 40 minutes for the full episode). To check a finished render, run `python3 tools/detect_glitches.py output/<id>.mp4`. It lists every frame that differs sharply from both of its neighbours while those neighbours match each other.
 - QA compositions: `test-3d` (Wendigo from five camera angles) and `test-itachi` (rig poses). Example: `node tools/preview.mjs test-itachi 0.5 1 3 5 7`.
 - A new nightmare can reuse `WendigoScene` (swap in a new model component), and a new savior can reuse `ItachiRig` once its landmark constants (neck, head, shoulder, hand, eyes) point at the new artwork.
 

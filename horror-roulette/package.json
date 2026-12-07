@@ -8,7 +8,7 @@
     "assets": "python3 tools/build_assets.py",
     "voice": "python3 tools/build_voice.py",
     "timeline": "python3 tools/build_timeline.py",
-    "render": "remotion render src/index.ts wendigo-vs-itachi output/wendigo_vs_itachi.mp4 --concurrency=4",
+    "render": "remotion render src/index.ts wendigo-vs-itachi output/wendigo_vs_itachi.mp4 --concurrency=1",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
