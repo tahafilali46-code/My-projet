@@ -326,10 +326,20 @@ export const Susanoo: React.FC<{rise: number; pulse?: number}> = ({rise, pulse =
         inset: 0,
         opacity: clamp(rise * 1.4),
         transform: `translateY(${(1 - rise) * 700}px) scale(${0.85 + rise * 0.15})`,
-        filter: `drop-shadow(0 0 ${30 + pulse * 30}px #ff2a00) drop-shadow(0 0 80px rgba(255,30,0,0.6))`,
       }}
     >
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">
+        <defs>
+          <filter id="susGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation={14 + pulse * 10} result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#susGlow)">
         <ellipse cx="540" cy="880" rx="520" ry="720" fill="rgba(255,30,10,0.12)" />
         {flames}
         {/* shoulders / torso armour */}
@@ -363,6 +373,7 @@ export const Susanoo: React.FC<{rise: number; pulse?: number}> = ({rise, pulse =
         {/* arms */}
         <path d="M 120 780 Q 60 1000 150 1200 L 230 1180 Q 170 1000 230 820 Z" fill={fill} stroke={stroke} strokeWidth="9" />
         <path d="M 960 780 Q 1020 1000 930 1200 L 850 1180 Q 910 1000 850 820 Z" fill={fill} stroke={stroke} strokeWidth="9" />
+        </g>
       </svg>
     </div>
   );
@@ -388,7 +399,13 @@ export const TotsukaBlade: React.FC<{len: number}> = ({len}) => {
       .join(' ') +
     ' Z';
   return (
-    <svg viewBox="-200 -100 400 2200" width="400" height="2200" style={{overflow: 'visible', filter: 'drop-shadow(0 0 30px #ff4020) drop-shadow(0 0 70px #ff2000)'}}>
+    <svg viewBox="-200 -100 400 2200" width="400" height="2200" style={{overflow: 'visible'}}>
+      <defs>
+        <filter id="bladeGlow" x="-100%" y="-10%" width="300%" height="120%">
+          <feGaussianBlur stdDeviation="26" />
+        </filter>
+      </defs>
+      <path d={d} fill="rgba(255,50,20,0.9)" filter="url(#bladeGlow)" />
       <path d={d} fill="rgba(255,90,50,0.55)" />
       <path d={d} fill="rgba(255,240,220,0.9)" transform="scale(0.35 1)" />
     </svg>
