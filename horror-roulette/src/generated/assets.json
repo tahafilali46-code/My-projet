@@ -1,0 +1,241 @@
+{
+  "machine": {
+    "file": "machine.png",
+    "kind": "image",
+    "width": 1080,
+    "height": 1920,
+    "window": {
+      "x": 0.1111111111111111,
+      "y": 0.3645833333333333,
+      "w": 0.7777777777777778,
+      "h": 0.3125
+    },
+    "windowDetected": true,
+    "eyes": [
+      {
+        "x": 0.4201,
+        "y": 0.1296,
+        "r": 0.0444
+      },
+      {
+        "x": 0.5776,
+        "y": 0.1296,
+        "r": 0.0444
+      }
+    ],
+    "candles": [
+      {
+        "x": 0.1376,
+        "y": 0.7348,
+        "r": 0.0264
+      },
+      {
+        "x": 0.8599,
+        "y": 0.7348,
+        "r": 0.0264
+      }
+    ],
+    "buttons": [
+      {
+        "x": 0.3509,
+        "y": 0.7493,
+        "r": 0.0458
+      },
+      {
+        "x": 0.4988,
+        "y": 0.7493,
+        "r": 0.0458
+      },
+      {
+        "x": 0.647,
+        "y": 0.7493,
+        "r": 0.0472
+      }
+    ]
+  },
+  "creatures": [
+    {
+      "name": "Aswang",
+      "image": "creatures/Aswang.png",
+      "video": null,
+      "cutout": "generated/cutouts/Aswang.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0,
+        "y": 0.124,
+        "w": 1.0,
+        "h": 0.876
+      }
+    },
+    {
+      "name": "Baba Yaga",
+      "image": "creatures/Baba Yaga.png",
+      "video": null,
+      "cutout": "generated/cutouts/Baba Yaga.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.0557,
+        "w": 0.8281,
+        "h": 0.9443
+      }
+    },
+    {
+      "name": "Banshee",
+      "image": "creatures/Banshee.png",
+      "video": null,
+      "cutout": "generated/cutouts/Banshee.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.124,
+        "w": 0.8281,
+        "h": 0.876
+      }
+    },
+    {
+      "name": "Chupacabra",
+      "image": "creatures/Chupacabra.png",
+      "video": null,
+      "cutout": "generated/cutouts/Chupacabra.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.1738,
+        "y": 0.1523,
+        "w": 0.6523,
+        "h": 0.8477
+      }
+    },
+    {
+      "name": "El Cuco",
+      "image": "creatures/El Cuco.png",
+      "video": null,
+      "cutout": "generated/cutouts/El Cuco.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.0557,
+        "w": 0.8281,
+        "h": 0.9443
+      }
+    },
+    {
+      "name": "Jorogumo",
+      "image": "creatures/Jorogumo.png",
+      "video": null,
+      "cutout": "generated/cutouts/Jorogumo.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0,
+        "y": 0.124,
+        "w": 1.0,
+        "h": 0.876
+      }
+    },
+    {
+      "name": "Krampus",
+      "image": "creatures/Krampus.png",
+      "video": null,
+      "cutout": "generated/cutouts/Krampus.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0586,
+        "y": 0.0,
+        "w": 0.8828,
+        "h": 1.0
+      }
+    },
+    {
+      "name": "Kuchisake-onna",
+      "image": "creatures/Kuchisake-onna.png",
+      "video": null,
+      "cutout": "generated/cutouts/Kuchisake-onna.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.124,
+        "w": 0.8281,
+        "h": 0.876
+      }
+    },
+    {
+      "name": "La Llorona",
+      "image": "creatures/La Llorona.png",
+      "video": null,
+      "cutout": "generated/cutouts/La Llorona.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.124,
+        "w": 0.8281,
+        "h": 0.876
+      }
+    },
+    {
+      "name": "Mothman",
+      "image": "creatures/Mothman.png",
+      "video": null,
+      "cutout": "generated/cutouts/Mothman.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0,
+        "y": 0.1445,
+        "w": 1.0,
+        "h": 0.8555
+      }
+    },
+    {
+      "name": "Strigoi",
+      "image": "creatures/Strigoi.png",
+      "video": null,
+      "cutout": "generated/cutouts/Strigoi.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.0859,
+        "y": 0.1523,
+        "w": 0.8281,
+        "h": 0.8477
+      }
+    },
+    {
+      "name": "Wendigo",
+      "image": "creatures/Wendigo.png",
+      "video": null,
+      "cutout": "generated/cutouts/Wendigo.png",
+      "width": 1024,
+      "height": 1024,
+      "bbox": {
+        "x": 0.1738,
+        "y": 0.0,
+        "w": 0.6523,
+        "h": 1.0
+      }
+    }
+  ],
+  "grainFrames": 8,
+  "sfx": {
+    "heartbeat": "heartbeat.wav",
+    "impact": "impact.wav",
+    "glass": "glass.wav",
+    "siren": "siren.wav",
+    "riser": "riser.wav",
+    "drone": "drone.wav",
+    "breath": "breath.wav",
+    "tick": "tick.wav",
+    "whoosh": "whoosh.wav",
+    "clunk": "clunk.wav",
+    "growl": "growl.wav",
+    "stamp": "stamp.wav"
+  }
+}

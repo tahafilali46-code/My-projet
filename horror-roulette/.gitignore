@@ -1,0 +1,5 @@
+node_modules/
+public/generated/
+out/raw.mp4
+out/preview-raw.mp4
+out/stills/
