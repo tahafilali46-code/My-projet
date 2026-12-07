@@ -12,6 +12,13 @@ import {Embers, Fade, Flash, Fog, Shake, Snow, Vignette, useT} from '../componen
 import {AlarmClock, CrowBurst, CrowOrbit, GrabHand, HumanSilhouette, Pine, SharinganEye, Susanoo, TotsukaBlade, ViewerArm} from '../components/shapes';
 import {BloodWorld, CharacterArt, DOOR, EyeGlow, Forest, Interior} from '../components/world';
 import {BigText} from '../components/text';
+import {WendigoScene} from '../three/Stage';
+import {ItachiRig} from '../three/ItachiRig';
+
+/** screen x (px) of a world x for the wide forest camera (dist 9, fov 40) */
+const WIDE = {pos: [0, 2.3, 9] as [number, number, number], target: [0, 2.3, 0] as [number, number, number], fov: 40};
+const wideX = (x: number) => 540 + (x / (2 * 9 * Math.tan((20 * Math.PI) / 180) * (1080 / 1920))) * 1080;
+const HEAD_CAM = (t: number, d: number) => ({pos: [0, 2.55, lerp(t, 0, d, 3.4, 3.0)] as [number, number, number], target: [0, 2.45, 1.0] as [number, number, number], fov: 34});
 
 type Shot = React.FC<ShotProps>;
 const fadeIn = (t: number, d = 0.35) => 1 - clamp(t / d);
@@ -144,8 +151,7 @@ const ItachiShadow: Shot = ({ep, dur}) => {
   return (
     <AbsoluteFill style={{background: '#010103'}}>
       <AbsoluteFill style={{transform: `translateX(${lerp(t, 0, 0.35, 160, 0, ease.out)}px)`}}>
-        <CharacterArt c={ep.savior} width={1250} left={-140} top={260} zoom={z} style={{filter: `brightness(${lerp(t, 0, 0.8, 0.15, 0.62)})`}} />
-        <EyeGlow c={ep.savior} width={1250} left={-140} top={260} zoom={z} color="rgba(255,20,20,0.9)" v={lerp(t, 0.3, 0.7, 0, 0.9)} />
+        <ItachiRig c={ep.savior} width={1250} left={-140} top={260} zoom={z} pose={{t, headTilt: lerp(t, 0, 1.2, 0.06, 0, ease.out), glow: lerp(t, 0.3, 0.7, 0, 0.9), arm: lerp(t, 0, dur, -0.1, 0.12)}} style={{filter: `brightness(${lerp(t, 0, 0.8, 0.15, 0.62)})`}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(40,110,255,0.25), rgba(0,0,0,0) 40%)', mixBlendMode: 'screen'}} />
       <CrowBurst x={760} y={600} at={0.05} count={3} spread={700} seed={4} />
@@ -177,8 +183,7 @@ const ItachiFace: Shot = ({ep, dur}) => {
   const z = lerp(t, 0, dur, 1, 1.07);
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <CharacterArt c={ep.savior} width={w} left={left} top={top} zoom={z} mask={false} style={{filter: 'brightness(0.72) contrast(1.1)'}} />
-      <EyeGlow c={ep.savior} width={w} left={left} top={top} zoom={z} color="rgba(255,20,20,0.8)" v={0.55 + 0.1 * Math.sin(t * 4)} />
+      <ItachiRig c={ep.savior} width={w} left={left} top={top} zoom={z} pose={{t, headTilt: lerp(t, 0, dur, -0.04, 0.02), headX: lerp(t, 0, dur, -6, 4), blinkAt: [0.9], glow: 0.55 + 0.1 * Math.sin(t * 4), wind: 0.6}} style={{filter: 'brightness(0.72) contrast(1.1)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(270deg, rgba(40,110,255,0.35), rgba(0,0,0,0) 45%)', mixBlendMode: 'screen'}} />
       <Vignette strength={0.95} />
     </AbsoluteFill>
@@ -206,7 +211,7 @@ const ItachiFront: Shot = ({ep, dur}) => {
         <Interior zoom={1.2} dark={0.45} />
       </AbsoluteFill>
       <AbsoluteFill style={{transform: `translateX(${lerp(t, 0, 0.5, -260, 0, ease.out)}px)`}}>
-        <CharacterArt c={ep.savior} width={1350} left={-135} top={300} zoom={lerp(t, 0, dur, 1, 1.05)} style={{filter: 'brightness(0.8)'}} />
+        <ItachiRig c={ep.savior} width={1350} left={-135} top={300} zoom={lerp(t, 0, dur, 1, 1.05)} pose={{t, arm: lerp(t, 0.4, 1.4, -0.15, 0.2, ease.inOut), reach: lerp(t, 0.4, 1.4, 0, 1, ease.inOut), blinkAt: [2.2], glow: 0.35}} style={{filter: 'brightness(0.8)'}} />
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 50% at 50% 40%, rgba(40,120,255,0.18), rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />
       <Vignette strength={0.9} />
@@ -255,8 +260,8 @@ const DoorShatter: Shot = ({ep, dur}) => {
         doorGone
         dark={0.1}
         behindDoor={
-          <div style={{position: 'absolute', left: -60, top: 120, width: 700, opacity: lerp(t, 0.4, dur, 0, 0.9)}}>
-            <CharacterArt c={ep.nightmare} cut width={700} left={0} top={0} style={{filter: 'brightness(0.35)'}} />
+          <div style={{position: 'absolute', left: -DOOR.x0, top: -DOOR.y0, width: W, height: H, opacity: lerp(t, 0.3, dur, 0, 1)}}>
+            <WendigoScene cam={{pos: [0, 1.9, 7.5], target: [0, 1.75, 0], fov: 40}} actor={{action: 'stalk', t, pos: [0, 0, lerp(t, 0, dur, -3, -1)], eyeGlow: 1.2}} light="red" style={{filter: 'brightness(0.55)'}} />
           </div>
         }
       >
@@ -278,10 +283,11 @@ const WendigoEnters: Shot = ({ep, dur}) => {
   return (
     <Shake amount={jolt * 12 + hit(t, 0, 3) * 10}>
       <Interior zoom={1.1 + jolt * 0.01} doorGone dark={0.25} />
-      <AbsoluteFill style={{transformOrigin: '50% 30%', transform: `scale(${z})`}}>
-        <CharacterArt c={ep.nightmare} cut width={1000} left={40} top={230} rim={WENDIGO_RIM} />
-        <EyeGlow c={ep.nightmare} width={1000} left={40} top={230} color="rgba(255,255,255,0.95)" v={0.9} />
-      </AbsoluteFill>
+      <WendigoScene
+        cam={{pos: [0, 1.75, 5.2], target: [0, 1.95, 0], fov: 44}}
+        actor={{action: 'walk', t, pos: [0, 0, lerp(t, 0, dur, -2.6, 1.3 * z - 1.2)], eyeGlow: 1}}
+        light="red"
+      />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 50% at 50% 40%, rgba(255,20,10,0.25), rgba(0,0,0,0) 70%)', mixBlendMode: 'screen'}} />
       <Vignette strength={0.85} />
     </Shake>
@@ -298,8 +304,7 @@ const EyeContact: Shot = ({ep, dur}) => {
   if (t < cut) {
     return (
       <AbsoluteFill style={{background: '#000'}}>
-        <CharacterArt c={c} width={w} left={left} top={top} zoom={lerp(t, 0, cut, 1, 1.1)} mask={false} style={{filter: 'brightness(0.8)'}} />
-        <EyeGlow c={c} width={w} left={left} top={top} zoom={lerp(t, 0, cut, 1, 1.1)} color="#fff" v={1} />
+        <WendigoScene cam={HEAD_CAM(t, cut)} actor={{action: 'idle', t: t + 3, eyeGlow: 1.4}} light="reveal" />
         <Vignette strength={0.9} />
       </AbsoluteFill>
     );
@@ -384,10 +389,11 @@ const WendigoTurns: Shot = ({ep, dur, lineStart}) => {
     <AbsoluteFill>
       <Interior zoom={1.15} doorGone dark={0.35} />
       <AbsoluteFill style={{background: 'rgba(120,0,0,0.12)', mixBlendMode: 'multiply'}} />
-      <AbsoluteFill style={{transformOrigin: '50% 60%', transform: `scaleX(${sx === 0 ? 0.01 : sx}) rotate(${tilt}deg) scale(${lerp(t, 0, dur, 1, 1.06)})`}}>
-        <CharacterArt c={ep.nightmare} cut width={900} left={90} top={420} rim={WENDIGO_RIM} />
-        <EyeGlow c={ep.nightmare} width={900} left={90} top={420} color="#fff" v={0.9} />
-      </AbsoluteFill>
+      <WendigoScene
+        cam={{pos: [0, 1.9, lerp(t, 0, dur, 5.4, 4.9)], target: [0, 1.75, 0], fov: 42, roll: tilt * 0.004}}
+        actor={{action: 'confused', t, rotY: (sx - 1) * -0.6 + 0.35, eyeGlow: 1}}
+        light="red"
+      />
       <CrowOrbit cx={540} cy={700} rx={600} ry={160} count={5} seed={3} size={90} />
       <Vignette strength={0.9} />
     </AbsoluteFill>
@@ -416,8 +422,7 @@ const IllusionRing: Shot = ({ep, dur}) => {
         );
       })}
       <div style={{position: 'absolute', inset: 0, zIndex: 2, transform: `translateX(${slash}px) rotate(${slash * 0.1}deg)`}}>
-        <CharacterArt c={ep.nightmare} cut width={820} left={130} top={520} rim={WENDIGO_RIM} />
-        <EyeGlow c={ep.nightmare} width={820} left={130} top={520} color="#fff" v={0.9} />
+        <WendigoScene cam={{pos: [0, 2.1, 7.2], target: [0, 1.75, 0], fov: 40}} actor={{action: 'lunge', t, p: (t * 0.85) % 1, rotY: Math.sin(t * 1.7) * 0.9, eyeGlow: 1.1}} light="genjutsu" />
       </div>
       <div style={{position: 'absolute', inset: 0, zIndex: 4}}>
         {pops.map((p, i) => {
@@ -477,7 +482,7 @@ const FlashbackEyes: Shot = ({ep, dur}) => {
     <AbsoluteFill style={{background: '#000'}}>
       {t < a ? (
         <AbsoluteFill style={fb}>
-          <CharacterArt c={c} width={w} left={left} top={top} zoom={lerp(t, 0, a, 1.1, 1)} mask={false} />
+          <WendigoScene cam={HEAD_CAM(a - t, a)} actor={{action: 'idle', t: t + 7, eyeGlow: 1.6}} light="reveal" />
         </AbsoluteFill>
       ) : (
         <AbsoluteFill style={{transformOrigin: '50% 47%', transform: `scale(${lerp(lt, 1.6, dur - a, 1, 5, ease.in)})`}}>
@@ -495,7 +500,6 @@ const FlashbackEyes: Shot = ({ep, dur}) => {
           })}
         </AbsoluteFill>
       )}
-      {t < a && <EyeGlow c={c} width={w} left={left} top={top} zoom={lerp(t, 0, a, 1.1, 1)} color="#ff2020" v={1} />}
       <Flash v={hit(t, a, 6) * 0.8} color="#ff1010" blend="screen" />
       <Flash v={lerp(t, dur - 0.5, dur, 0, 1)} color="#b00000" />
       <BigText text="GENJUTSU" color="#fff" glow={BLUE} y={300} at={a + 1.0} size={150} />
@@ -510,7 +514,7 @@ const Tsukuyomi: Shot = ({ep, dur}) => {
     <Shake amount={hit(t, 0, 3) * 18}>
       <BloodWorld push={lerp(t, 0, dur, 0, 1)}>
         <div style={{position: 'absolute', inset: 0, opacity: 0.22, mixBlendMode: 'screen'}}>
-          <CharacterArt c={ep.savior} width={1300} left={-110} top={-120} style={{filter: 'grayscale(0.4) brightness(0.9)'}} />
+          <ItachiRig c={ep.savior} width={1300} left={-110} top={-120} pose={{t, glow: 1, wind: 2}} style={{filter: 'grayscale(0.4) brightness(0.9)'}} />
         </div>
         {[180, 900].map((x, i) => (
           <div key={i} style={{position: 'absolute', left: x - 110, top: 930, opacity: 0.6}}>
@@ -518,7 +522,7 @@ const Tsukuyomi: Shot = ({ep, dur}) => {
           </div>
         ))}
         <AbsoluteFill style={{transformOrigin: '50% 75%', transform: `scale(${lerp(t, 0, dur, 1, 1.12)})`}}>
-          <CharacterArt c={ep.nightmare} cut width={640} left={220} top={820} style={{filter: 'brightness(0.45) saturate(0.5)'}} rim="rgba(255,0,0,0.8)" />
+          <WendigoScene cam={{pos: [0, 2.6, 9], target: [0, 2.6, 0], fov: 40}} actor={{action: 'frozen', t, eyeGlow: 0.6}} light="genjutsu" style={{filter: 'brightness(0.6) saturate(0.6)'}} />
         </AbsoluteFill>
         <CrowOrbit cx={540} cy={1000} rx={520} ry={180} count={9} seed={5} size={100} />
       </BloodWorld>
@@ -570,8 +574,8 @@ const TotsukaStrike: Shot = ({ep, dur, lineEnd}) => {
   const t = useT();
   const strike = lineEnd - 1.2;
   const run = Math.min(t, strike);
-  const wx = lerp(run, 0, strike, 620, 260);
-  const gallop = Math.abs(Math.sin(run * Math.PI * 2.6)) * 40;
+  const ax = lerp(run, 0, strike, 1.35, 0);
+  const wx = wideX(ax) - 280;
   const bladeY = t < strike - 0.25 ? -2200 + lerp(t, 0, strike - 0.25, 0, 500) : lerp(t, strike - 0.25, strike, -1700, -620, ease.in);
   const pierced = t >= strike;
   return (
@@ -580,9 +584,12 @@ const TotsukaStrike: Shot = ({ep, dur, lineEnd}) => {
         <div style={{position: 'absolute', inset: 0, opacity: 0.55, transform: 'translate(-260px,-420px) scale(1.4)'}}>
           <Susanoo rise={1} />
         </div>
-        <div style={{position: 'absolute', left: wx, top: 980 - (pierced ? 0 : gallop), transform: `rotate(${pierced ? 0 : -6}deg)`}}>
-          <CharacterArt c={ep.nightmare} cut width={560} left={0} top={0} rim={pierced ? 'rgba(255,240,220,1)' : WENDIGO_RIM} />
-        </div>
+        <WendigoScene
+          cam={WIDE}
+          actor={pierced ? {action: 'pierced', t, p: (t - strike) / 0.6, pos: [0, 0, 0], rotY: -0.25, emissive: hit(t, strike, 3) * 1.5, eyeGlow: 1.5} : {action: 'run', t, pos: [ax, 0, 0], rotY: -1.0, eyeGlow: 1}}
+          light="strike"
+          flash={hit(t, strike, 4)}
+        />
         <div style={{position: 'absolute', left: wx + 280 - 200, top: 980 + bladeY, transform: 'rotate(8deg)', transformOrigin: '50% 100%'}}>
           <TotsukaBlade len={lerp(t, 0, strike - 0.3, 0.3, 1)} />
         </div>
@@ -601,11 +608,14 @@ const Sealing: Shot = ({ep, dur}) => {
   return (
     <AbsoluteFill>
       <Forest cabin={false} push={0.25} redLight={lerp(t, 0, col + 0.6, 1, 0.15)} pan={-60}>
-        <AbsoluteFill style={{transformOrigin: '540px 1230px', transform: `rotate(${p * 540}deg) scale(${1 - p})`, opacity: 1 - lerp(t, col - 0.2, col, 0, 1)}}>
-          <div style={{position: 'absolute', left: 260, top: 980, filter: `brightness(${1 + p * 3}) blur(${p * 8}px)`}}>
-            <CharacterArt c={ep.nightmare} cut width={560} left={0} top={0} rim="rgba(255,240,220,1)" />
-          </div>
-        </AbsoluteFill>
+        {t < col && (
+          <WendigoScene
+            cam={WIDE}
+            actor={{action: 'pierced', t, p: 1, pos: [0, 1.5 * p, 0], rotY: -0.25, spin: p * p * 14, scale: 1 - p * 0.97, emissive: 0.5 + p * 4, eyeGlow: 1.5}}
+            light="strike"
+            style={{filter: `brightness(${1 + p * 2}) blur(${p * 6}px)`}}
+          />
+        )}
         {Array.from({length: 40}).map((_, i) => {
           const a = rand(i, 3) * Math.PI * 2 + t * 4;
           const r = (1 - p) * (200 + rand(i, 4) * 500);

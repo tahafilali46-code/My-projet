@@ -5,6 +5,8 @@ import {BLUE, H, RED, W, clamp, ease, hit, lerp} from '../lib';
 import {Embers, Fade, Flash, Fog, Shake, Vignette, useT} from '../components/fx';
 import {CrowOrbit, SharinganEye} from '../components/shapes';
 import {CharacterArt, EyeGlow, Interior} from '../components/world';
+import {WendigoScene} from '../three/Stage';
+import {ItachiRig} from '../three/ItachiRig';
 import {Roulette} from '../components/Roulette';
 import {BigText, FONT, FONT2, TitleBlock} from '../components/text';
 import {SHOTS} from './shots';
@@ -75,8 +77,15 @@ export const RevealScene: React.FC<SceneProps> = ({ep, spec, ts}) => {
       {/* back-light */}
       <AbsoluteFill style={{background: `radial-gradient(ellipse 55% 40% at 50% 48%, ${isN ? 'rgba(160,0,0,0.55)' : 'rgba(20,70,200,0.5)'}, rgba(0,0,0,0) 70%)`}} />
       <AbsoluteFill style={{filter: `brightness(${flick})`, opacity: lerp(t, 0, 0.5, 0, 1)}}>
-        <CharacterArt c={c} cut={isN} width={w} left={left} top={top} zoom={z} rim={isN ? 'rgba(255,40,25,0.6)' : undefined} />
-        <EyeGlow c={c} width={w} left={left} top={top} zoom={z} color={isN ? '#ffffff' : 'rgba(255,30,30,0.9)'} v={lerp(t, 0.8, 1.6, 0, isN ? 1 : 0.7)} />
+        {isN ? (
+          <WendigoScene
+            cam={{pos: [0, lerp(t, 0, eyeCut, 2.3, 2.6, ease.inOut), lerp(t, 0, eyeCut, 7.6, 3.4, ease.inOut)], target: [0, lerp(t, 0, eyeCut, 2.75, 2.55, ease.inOut), 0.3], fov: 40}}
+            actor={{action: 'roar', t, p: lerp(t, 1.4, 2.4, 0, 1) * (1 - lerp(t, 3.2, 4.2, 0, 1)) * 0.75, eyeGlow: lerp(t, 0.8, 1.6, 0.2, 1.4)}}
+            light="reveal"
+          />
+        ) : (
+          <ItachiRig c={c} width={w} left={left} top={top} zoom={z} pose={{t, glow: lerp(t, 0.8, 1.6, 0, 0.7), blinkAt: [0.6], headTilt: lerp(t, 0, 1.5, 0.05, 0, ease.out), arm: Math.sin(t * 0.8) * 0.05}} />
+        )}
       </AbsoluteFill>
       {!isN && <CrowOrbit cx={540} cy={880} rx={560} ry={260} count={9} seed={8} size={120} rim="rgba(80,150,255,0.7)" />}
       <Fog y={1350} height={600} opacity={0.75} color={isN ? 'rgb(160,20,20)' : 'rgb(40,90,200)'} speed={22} />

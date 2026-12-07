@@ -53,6 +53,13 @@ tools/          python build steps, torch-free Real-ESRGAN runner, preview rende
 output/         final mp4 + srt
 ```
 
+## Animated characters
+
+- **Wendigo — real-time 3D** (`src/three/Wendigo.tsx`, `src/three/Stage.tsx`). The creature is built entirely in code with three.js: procedural textures, a jointed skeleton, and pose functions for `idle`, `walk`, `run`, `stalk`, `lunge`, `confused`, `roar`, `frozen` and `pierced`. `WendigoScene` draws it on a transparent WebGL canvas over the 2D sets, with a camera and lighting preset for each shot.
+- **Itachi — 2.5D puppet rig** (`src/three/ItachiRig.tsx`). The anime artwork is mapped onto a dense mesh that is deformed every frame (Live2D-style): breathing, head tilt and turn, the arm reaching out, cloak and hair moving in the wind, blinking, and Sharingan glow. This keeps his original anime look.
+- QA compositions: `test-3d` (Wendigo from five camera angles) and `test-itachi` (rig poses). Example: `node tools/preview.mjs test-itachi 0.5 1 3 5 7`.
+- A new nightmare can reuse `WendigoScene` (swap in a new model component), and a new savior can reuse `ItachiRig` once its landmark constants (neck, head, shoulder, hand, eyes) point at the new artwork.
+
 ## Making a new episode
 
 1. Copy `src/episodes/wendigo_vs_itachi.json` to `src/episodes/<new_id>.json` and change `id`.
