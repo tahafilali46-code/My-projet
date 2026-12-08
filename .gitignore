@@ -1,0 +1,7 @@
+node_modules/
+output/*.mp4
+output/frames/
+public/assets/audio/_premaster.wav
+public/assets/audio/voice/_raw/
+*.log
+.DS_Store

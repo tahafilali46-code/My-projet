@@ -1,0 +1,31 @@
+{
+  "name": "nightmare-roulette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NIGHTMARE ROULETTE - reusable Remotion horror episode engine",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Episode output/render_raw.mp4",
+    "still": "remotion still src/index.ts Episode"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/motion-blur": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "5.2.6",
+    "@fontsource/oswald": "5.2.6",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ep01-wendigo",
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "voiceStart": 0.3,
+  "pauseScale": 0.85,
+  "endHold": 4.6,
+  "sceneLead": {"default": 0.35, "location": 0.25, "knocks": 0.5},
+  "roulette": {
+    "cageWidth": 718,
+    "order": ["skinwalker", "krampus", "chupacabra", "mothman", "blackshuck", "bigfoot", "springheeledjack", "wendigo"],
+    "target": "wendigo",
+    "loops": 2,
+    "easePower": 3.2
+  }
+}

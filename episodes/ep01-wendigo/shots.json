@@ -1,0 +1,178 @@
+{
+ "negative": "cartoon, anime, illustration, painting, text, watermark, logo, deformed, extra limbs, extra fingers, blurry, lowres, oversaturated, gore",
+ "styles": {
+  "story": {
+   "size": [
+    768,
+    1344
+   ],
+   "suffix": "cinematic horror film still, photorealistic, 35mm, cold blue moonlight, volumetric fog, film grain"
+  },
+  "monster": {
+   "size": [
+    832,
+    1216
+   ],
+   "suffix": "full body head to feet, centered, facing camera, hyper detailed realistic 3d render, crimson rim light, pure black background, red mist",
+   "negative": "cropped, cut off feet, cut off head, multiple creatures, background scenery"
+  },
+  "story_day": {
+   "size": [
+    768,
+    1344
+   ],
+   "suffix": "cinematic horror film still, photorealistic, 35mm, overcast dawn light, cold desaturated, film grain"
+  }
+ },
+ "shots": [
+  {
+   "id": "cabin_night",
+   "out": "scenes/cabin_night.png",
+   "seed": 11,
+   "prompt": "wide establishing shot of an isolated old wooden log cabin with a snow covered roof deep in a vast northern Ontario pine forest at night, heavy snowfall, one warm dim window, towering dark pine trees, cold blue moonlight, freezing mist, lonely"
+  },
+  {
+   "id": "wendigo_forest",
+   "out": "scenes/wendigo_forest.png",
+   "seed": 66,
+   "prompt": "Wendigo, emaciated giant supernatural creature standing between snowy pine trees at night, rotting deer skull head, enormous branching antlers, grey skin stretched over visible ribs, extremely long skeletal arms and sharp claws, glowing white eyes, terrifying unnatural posture, realistic bone and skin textures, full body, snow falling"
+  },
+  {
+   "id": "wendigo_window",
+   "out": "scenes/wendigo_window.png",
+   "seed": 67,
+   "prompt": "view from inside a dark wooden cabin looking at a frosted window at night, outside the glass the Wendigo stares in, rotting deer skull face with enormous branching antlers, two glowing white eyes, long skeletal grey fingers with sharp claws pressed against the glass, snow outside, terrifying"
+  },
+  {
+   "id": "hunter_meat",
+   "out": "scenes/hunter_meat_v2.png",
+   "seed": 27,
+   "prompt": "middle-aged bearded hunter in a heavy dark brown winter parka and thick gloves, crouching in deep snow at night beside a wooden log cabin, dropping a large bloody slab of raw red venison meat onto the snow, lantern light"
+  },
+  {
+   "id": "meat_night",
+   "out": "scenes/meat_night_v2.png",
+   "seed": 29,
+   "prompt": "a pile of raw bloody meat chunks and bones lying directly on fresh snow in the foreground, wooden log cabin with warm windows behind, dark pine forest, night, falling snow, eerie"
+  },
+  {
+   "id": "meat_morning",
+   "out": "scenes/meat_morning_v2.png",
+   "seed": 30,
+   "prompt": "empty trampled snow with a small faint blood stain in the foreground, nothing left, wooden log cabin behind, pine forest, grey overcast winter dawn, cold pale daylight, eerie silence",
+   "init": "scenes/meat_night_v2.png",
+   "strength": 0.8,
+   "style": "story_day"
+  },
+  {
+   "id": "footprints",
+   "out": "scenes/footprints_v2.png",
+   "seed": 33,
+   "prompt": "a single gigantic monstrous clawed footprint pressed deep into fresh snow, huge as a sled, long bony toe marks, a man's tiny brown winter boot standing beside it for scale, top down view, moonlight"
+  },
+  {
+   "id": "locals",
+   "out": "scenes/locals.png",
+   "seed": 41,
+   "prompt": "frightened old local men and a woman whispering to each other inside a small dim rural northern Ontario general store with wooden walls, oil lamp light, winter coats, worried faces, dark cinematic lighting"
+  },
+  {
+   "id": "father_laughs",
+   "out": "scenes/father_laughs.png",
+   "seed": 21,
+   "prompt": "middle-aged Canadian hunter with a short dark beard and heavy dark brown winter parka laughing dismissively inside a dim rural wooden general store, warm oil lamp light, realistic face, natural expression"
+  },
+  {
+   "id": "father_forest",
+   "out": "scenes/father_forest.png",
+   "seed": 51,
+   "prompt": "seen from behind, a lone hunter in a heavy dark winter parka carrying a rifle and a bright flashlight walks into a dark frozen pine forest at night, flashlight beam cutting through fog and falling snow, silhouette, deep snow"
+  },
+  {
+   "id": "clock",
+   "out": "scenes/clock.png",
+   "seed": 61,
+   "prompt": "an old wooden pendulum wall clock on a log cabin wall at night, dim flickering candle light, shadows, hands near 3 o'clock, dust, cinematic close up"
+  },
+  {
+   "id": "door_pov",
+   "out": "scenes/door_pov.png",
+   "seed": 71,
+   "prompt": "first person point of view inside a dark log cabin at night looking at the closed wooden front door, a human hand in a sleeve reaching toward the iron door handle, dim lamp light, cold blue light under the door, suspense"
+  },
+  {
+   "id": "radio",
+   "out": "scenes/radio.png",
+   "seed": 81,
+   "prompt": "cinematic close up of an old black handheld walkie talkie radio on a wooden cabin table at night, small glowing red LED, antenna, dim warm lamp light, shallow depth of field"
+  },
+  {
+   "id": "window_dark",
+   "out": "scenes/window_dark.png",
+   "seed": 91,
+   "prompt": "inside a dark log cabin at night looking at a small frosted window with wooden frame, pitch black snowy forest outside, faint blue moonlight, ice crystals on the glass, faint claw scratches on the glass, ominous"
+  },
+  {
+   "id": "cabin_far_red",
+   "out": "scenes/cabin_far_red.png",
+   "seed": 11,
+   "prompt": "an isolated wooden log cabin far away in a dark snowy pine forest at night, surrounded by darkness and thin crimson red fog, one dim window, in the distance between the trees a barely visible tall thin silhouette with branching antlers, ominous",
+   "init": "scenes/cabin_night.png",
+   "strength": 0.6
+  },
+  {
+   "id": "m_skinwalker",
+   "out": "monsters/skinwalker_art.png",
+   "style": "monster",
+   "seed": 101,
+   "prompt": "Skinwalker, gaunt pale humanoid shapeshifter wearing a coyote skull and a ragged animal pelt, elongated thin limbs, long clawed fingers, glowing eyes"
+  },
+  {
+   "id": "m_chupacabra",
+   "out": "monsters/chupacabra_art.png",
+   "style": "monster",
+   "seed": 102,
+   "prompt": "Chupacabra, hairless grey reptilian dog-like predator standing upright on its hind legs, sharp quills along its spine, huge fangs, glowing red eyes, clawed hands"
+  },
+  {
+   "id": "m_blackshuck",
+   "out": "monsters/blackshuck_art.png",
+   "style": "monster",
+   "seed": 103,
+   "prompt": "Black Shuck, enormous black phantom hound with shaggy fur and huge glowing red eyes, snarling fangs, front view, standing on four legs"
+  },
+  {
+   "id": "m_bigfoot",
+   "out": "monsters/bigfoot_art.png",
+   "style": "monster",
+   "seed": 104,
+   "prompt": "Bigfoot sasquatch, huge muscular hairy ape-like giant standing upright, dark matted fur, intense eyes, long arms"
+  },
+  {
+   "id": "m_springheeledjack",
+   "out": "monsters/springheeledjack_art.png",
+   "style": "monster",
+   "seed": 105,
+   "prompt": "Spring-heeled Jack, tall gaunt Victorian phantom in a long black cloak, devilish pale face, glowing red eyes, long metal claws on his hands"
+  },
+  {
+   "id": "father_portrait",
+   "out": "scenes/father_portrait.png",
+   "seed": 21,
+   "prompt": "portrait of a middle-aged hunter with a short dark beard, heavy dark brown winter parka with fur hood, thick gloves, standing outside a snowy log cabin at night holding a lantern, serious expression, realistic face"
+  },
+  {
+   "id": "wendigo_story",
+   "out": "scenes/wendigo_story.png",
+   "seed": 68,
+   "size": [
+    768,
+    1216
+   ],
+   "prompt": "Wendigo standing in a dark snowy pine forest at night, emaciated giant creature, rotting deer skull head, enormous branching antlers, grey skin stretched over ribs, extremely long skeletal arms with sharp claws, glowing white eyes, falling snow, moonlight",
+   "init": "monsters/wendigo_window.png",
+   "strength": 0.6,
+   "cfg": 2.0
+  }
+ ]
+}

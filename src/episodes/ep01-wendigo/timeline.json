@@ -1,0 +1,1356 @@
+{
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "duration": 77.328,
+ "durationInFrames": 4640,
+ "lines": [
+  {
+   "id": "n01",
+   "scene": "roulette",
+   "speaker": "narrator",
+   "text": "One of these nightmares has broken free.",
+   "file": "assets/audio/voice/n01.wav",
+   "duration": 2.724,
+   "fx": null,
+   "start": 0.3,
+   "speechEnd": 2.482,
+   "words": [
+    {
+     "word": "One",
+     "start": 0.3,
+     "end": 0.46
+    },
+    {
+     "word": "of",
+     "start": 0.46,
+     "end": 0.6
+    },
+    {
+     "word": "these",
+     "start": 0.6,
+     "end": 0.8
+    },
+    {
+     "word": "nightmares",
+     "start": 0.8,
+     "end": 1.32
+    },
+    {
+     "word": "has",
+     "start": 1.32,
+     "end": 1.64
+    },
+    {
+     "word": "broken",
+     "start": 1.64,
+     "end": 2.0
+    },
+    {
+     "word": "free.",
+     "start": 2.0,
+     "end": 2.4
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "scene": "roulette",
+   "speaker": "narrator",
+   "text": "Let's see which one is coming for you tonight.",
+   "file": "assets/audio/voice/n02.wav",
+   "duration": 2.536,
+   "fx": null,
+   "start": 2.78,
+   "speechEnd": 4.788,
+   "words": [
+    {
+     "word": "Let's",
+     "start": 2.78,
+     "end": 3.08
+    },
+    {
+     "word": "see",
+     "start": 3.08,
+     "end": 3.22
+    },
+    {
+     "word": "which",
+     "start": 3.22,
+     "end": 3.4
+    },
+    {
+     "word": "one",
+     "start": 3.4,
+     "end": 3.6
+    },
+    {
+     "word": "is",
+     "start": 3.6,
+     "end": 3.78
+    },
+    {
+     "word": "coming",
+     "start": 3.78,
+     "end": 4.0
+    },
+    {
+     "word": "for",
+     "start": 4.0,
+     "end": 4.26
+    },
+    {
+     "word": "you",
+     "start": 4.26,
+     "end": 4.4
+    },
+    {
+     "word": "tonight.",
+     "start": 4.4,
+     "end": 4.56
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "scene": "selection",
+   "speaker": "narrator",
+   "text": "Wendigo.",
+   "file": "assets/audio/voice/n03.wav",
+   "duration": 1.376,
+   "fx": null,
+   "start": 5.553,
+   "speechEnd": 6.36,
+   "words": [
+    {
+     "word": "Wendigo.",
+     "start": 5.553,
+     "end": 6.193
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "scene": "selection",
+   "speaker": "narrator",
+   "text": "Never follow the voice.",
+   "file": "assets/audio/voice/n04.wav",
+   "duration": 2.063,
+   "fx": null,
+   "start": 6.827,
+   "speechEnd": 8.339,
+   "words": [
+    {
+     "word": "Never",
+     "start": 6.827,
+     "end": 7.147
+    },
+    {
+     "word": "follow",
+     "start": 7.147,
+     "end": 7.567
+    },
+    {
+     "word": "the",
+     "start": 7.567,
+     "end": 7.827
+    },
+    {
+     "word": "voice.",
+     "start": 7.827,
+     "end": 8.127
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "scene": "location",
+   "speaker": "narrator",
+   "text": "Canada.",
+   "file": "assets/audio/voice/n05.wav",
+   "duration": 1.168,
+   "fx": null,
+   "start": 9.019,
+   "speechEnd": 9.617,
+   "words": [
+    {
+     "word": "Canada.",
+     "start": 9.019,
+     "end": 9.419
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "scene": "location",
+   "speaker": "narrator",
+   "text": "Northern Ontario.",
+   "file": "assets/audio/voice/n06.wav",
+   "duration": 1.884,
+   "fx": null,
+   "start": 9.957,
+   "speechEnd": 11.294,
+   "words": [
+    {
+     "word": "Northern",
+     "start": 9.957,
+     "end": 10.397
+    },
+    {
+     "word": "Ontario.",
+     "start": 10.397,
+     "end": 11.017
+    }
+   ]
+  },
+  {
+   "id": "n07",
+   "scene": "location",
+   "speaker": "narrator",
+   "text": "Winter.",
+   "file": "assets/audio/voice/n07.wav",
+   "duration": 1.212,
+   "fx": null,
+   "start": 11.634,
+   "speechEnd": 12.294,
+   "words": [
+    {
+     "word": "Winter.",
+     "start": 11.634,
+     "end": 11.934
+    }
+   ]
+  },
+  {
+   "id": "n08",
+   "scene": "hunter",
+   "speaker": "narrator",
+   "text": "Your father is a hunter.",
+   "file": "assets/audio/voice/n08.wav",
+   "duration": 1.993,
+   "fx": null,
+   "start": 12.889,
+   "speechEnd": 14.379,
+   "words": [
+    {
+     "word": "Your",
+     "start": 12.889,
+     "end": 13.049
+    },
+    {
+     "word": "father",
+     "start": 13.049,
+     "end": 13.389
+    },
+    {
+     "word": "is",
+     "start": 13.389,
+     "end": 13.709
+    },
+    {
+     "word": "a",
+     "start": 13.709,
+     "end": 13.849
+    },
+    {
+     "word": "hunter.",
+     "start": 13.849,
+     "end": 14.089
+    }
+   ]
+  },
+  {
+   "id": "n09",
+   "scene": "hunter",
+   "speaker": "narrator",
+   "text": "Every night, he leaves meat outside the cabin for the wolves.",
+   "file": "assets/audio/voice/n09.wav",
+   "duration": 3.732,
+   "fx": null,
+   "start": 14.719,
+   "speechEnd": 17.885,
+   "words": [
+    {
+     "word": "Every",
+     "start": 14.719,
+     "end": 14.979
+    },
+    {
+     "word": "night,",
+     "start": 14.979,
+     "end": 15.319
+    },
+    {
+     "word": "he",
+     "start": 15.459,
+     "end": 15.559
+    },
+    {
+     "word": "leaves",
+     "start": 15.559,
+     "end": 15.799
+    },
+    {
+     "word": "meat",
+     "start": 15.799,
+     "end": 16.079
+    },
+    {
+     "word": "outside",
+     "start": 16.079,
+     "end": 16.459
+    },
+    {
+     "word": "the",
+     "start": 16.459,
+     "end": 16.719
+    },
+    {
+     "word": "cabin",
+     "start": 16.719,
+     "end": 16.979
+    },
+    {
+     "word": "for",
+     "start": 16.979,
+     "end": 17.219
+    },
+    {
+     "word": "the",
+     "start": 17.219,
+     "end": 17.359
+    },
+    {
+     "word": "wolves.",
+     "start": 17.359,
+     "end": 17.619
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "scene": "hunter",
+   "speaker": "narrator",
+   "text": "Every morning, it's gone.",
+   "file": "assets/audio/voice/n10.wav",
+   "duration": 2.023,
+   "fx": null,
+   "start": 18.268,
+   "speechEnd": 19.728,
+   "words": [
+    {
+     "word": "Every",
+     "start": 18.268,
+     "end": 18.528
+    },
+    {
+     "word": "morning,",
+     "start": 18.528,
+     "end": 18.908
+    },
+    {
+     "word": "it's",
+     "start": 19.108,
+     "end": 19.248
+    },
+    {
+     "word": "gone.",
+     "start": 19.248,
+     "end": 19.508
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "scene": "footprints",
+   "speaker": "narrator",
+   "text": "But there are no wolf tracks.",
+   "file": "assets/audio/voice/n11.wav",
+   "duration": 2.092,
+   "fx": null,
+   "start": 20.238,
+   "speechEnd": 21.777,
+   "words": [
+    {
+     "word": "But",
+     "start": 20.238,
+     "end": 20.358
+    },
+    {
+     "word": "there",
+     "start": 20.358,
+     "end": 20.478
+    },
+    {
+     "word": "are",
+     "start": 20.478,
+     "end": 20.598
+    },
+    {
+     "word": "no",
+     "start": 20.598,
+     "end": 20.798
+    },
+    {
+     "word": "wolf",
+     "start": 20.798,
+     "end": 21.098
+    },
+    {
+     "word": "tracks.",
+     "start": 21.098,
+     "end": 21.518
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "scene": "footprints",
+   "speaker": "narrator",
+   "text": "Only enormous footprints in the snow.",
+   "file": "assets/audio/voice/n12.wav",
+   "duration": 2.725,
+   "fx": null,
+   "start": 22.074,
+   "speechEnd": 24.24,
+   "words": [
+    {
+     "word": "Only",
+     "start": 22.074,
+     "end": 22.414
+    },
+    {
+     "word": "enormous",
+     "start": 22.414,
+     "end": 22.814
+    },
+    {
+     "word": "footprints",
+     "start": 22.814,
+     "end": 23.334
+    },
+    {
+     "word": "in",
+     "start": 23.334,
+     "end": 23.654
+    },
+    {
+     "word": "the",
+     "start": 23.654,
+     "end": 23.774
+    },
+    {
+     "word": "snow.",
+     "start": 23.774,
+     "end": 24.054
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "scene": "footprints",
+   "speaker": "narrator",
+   "text": "The locals whisper one word.",
+   "file": "assets/audio/voice/n13.wav",
+   "duration": 2.248,
+   "fx": null,
+   "start": 24.665,
+   "speechEnd": 26.401,
+   "words": [
+    {
+     "word": "The",
+     "start": 24.665,
+     "end": 24.805
+    },
+    {
+     "word": "locals",
+     "start": 24.805,
+     "end": 25.185
+    },
+    {
+     "word": "whisper",
+     "start": 25.185,
+     "end": 25.665
+    },
+    {
+     "word": "one",
+     "start": 25.665,
+     "end": 26.005
+    },
+    {
+     "word": "word.",
+     "start": 26.005,
+     "end": 26.285
+    }
+   ]
+  },
+  {
+   "id": "n14",
+   "scene": "footprints",
+   "speaker": "narrator",
+   "text": "Wendigo.",
+   "file": "assets/audio/voice/n14.wav",
+   "duration": 2.576,
+   "fx": "whisper",
+   "start": 26.656,
+   "speechEnd": 27.964,
+   "words": [
+    {
+     "word": "Wendigo.",
+     "start": 26.656,
+     "end": 27.296
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "scene": "footprints",
+   "speaker": "narrator",
+   "text": "Your father laughs.",
+   "file": "assets/audio/voice/n15.wav",
+   "duration": 1.66,
+   "fx": null,
+   "start": 28.389,
+   "speechEnd": 29.491,
+   "words": [
+    {
+     "word": "Your",
+     "start": 28.389,
+     "end": 28.549
+    },
+    {
+     "word": "father",
+     "start": 28.549,
+     "end": 28.889
+    },
+    {
+     "word": "laughs.",
+     "start": 28.889,
+     "end": 29.269
+    }
+   ]
+  },
+  {
+   "id": "f01",
+   "scene": "footprints",
+   "speaker": "father",
+   "text": "Just a hungry bear.",
+   "file": "assets/audio/voice/f01.wav",
+   "duration": 1.908,
+   "fx": "room",
+   "start": 29.703,
+   "speechEnd": 30.782,
+   "words": [
+    {
+     "word": "Just",
+     "start": 29.703,
+     "end": 29.883
+    },
+    {
+     "word": "a",
+     "start": 29.883,
+     "end": 30.063
+    },
+    {
+     "word": "hungry",
+     "start": 30.063,
+     "end": 30.323
+    },
+    {
+     "word": "bear.",
+     "start": 30.323,
+     "end": 30.643
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "scene": "forest",
+   "speaker": "narrator",
+   "text": "That night, he takes his rifle and enters the forest.",
+   "file": "assets/audio/voice/n16.wav",
+   "duration": 3.531,
+   "fx": null,
+   "start": 31.292,
+   "speechEnd": 34.255,
+   "words": [
+    {
+     "word": "That",
+     "start": 31.292,
+     "end": 31.492
+    },
+    {
+     "word": "night,",
+     "start": 31.492,
+     "end": 31.792
+    },
+    {
+     "word": "he",
+     "start": 31.872,
+     "end": 32.012
+    },
+    {
+     "word": "takes",
+     "start": 32.012,
+     "end": 32.212
+    },
+    {
+     "word": "his",
+     "start": 32.212,
+     "end": 32.452
+    },
+    {
+     "word": "rifle",
+     "start": 32.452,
+     "end": 32.832
+    },
+    {
+     "word": "and",
+     "start": 32.832,
+     "end": 33.192
+    },
+    {
+     "word": "enters",
+     "start": 33.192,
+     "end": 33.492
+    },
+    {
+     "word": "the",
+     "start": 33.492,
+     "end": 33.732
+    },
+    {
+     "word": "forest.",
+     "start": 33.732,
+     "end": 34.052
+    }
+   ]
+  },
+  {
+   "id": "n17",
+   "scene": "forest",
+   "speaker": "narrator",
+   "text": "Hours pass.",
+   "file": "assets/audio/voice/n17.wav",
+   "duration": 1.434,
+   "fx": null,
+   "start": 34.765,
+   "speechEnd": 35.689,
+   "words": [
+    {
+     "word": "Hours",
+     "start": 34.765,
+     "end": 35.125
+    },
+    {
+     "word": "pass.",
+     "start": 35.125,
+     "end": 35.445
+    }
+   ]
+  },
+  {
+   "id": "n18",
+   "scene": "forest",
+   "speaker": "narrator",
+   "text": "He doesn't return.",
+   "file": "assets/audio/voice/n18.wav",
+   "duration": 1.66,
+   "fx": null,
+   "start": 36.284,
+   "speechEnd": 37.412,
+   "words": [
+    {
+     "word": "He",
+     "start": 36.284,
+     "end": 36.404
+    },
+    {
+     "word": "doesn't",
+     "start": 36.404,
+     "end": 36.744
+    },
+    {
+     "word": "return.",
+     "start": 36.744,
+     "end": 37.144
+    }
+   ]
+  },
+  {
+   "id": "n19",
+   "scene": "knocks",
+   "speaker": "narrator",
+   "text": "Then, three knocks at the door.",
+   "file": "assets/audio/voice/n19.wav",
+   "duration": 2.145,
+   "fx": null,
+   "start": 38.007,
+   "speechEnd": 39.622,
+   "words": [
+    {
+     "word": "Then,",
+     "start": 38.007,
+     "end": 38.227
+    },
+    {
+     "word": "three",
+     "start": 38.427,
+     "end": 38.587
+    },
+    {
+     "word": "knocks",
+     "start": 38.587,
+     "end": 38.907
+    },
+    {
+     "word": "at",
+     "start": 38.907,
+     "end": 39.127
+    },
+    {
+     "word": "the",
+     "start": 39.127,
+     "end": 39.227
+    },
+    {
+     "word": "door.",
+     "start": 39.227,
+     "end": 39.487
+    }
+   ]
+  },
+  {
+   "id": "w01",
+   "scene": "knocks",
+   "speaker": "father",
+   "text": "Open up. It's Dad.",
+   "file": "assets/audio/voice/w01.wav",
+   "duration": 1.82,
+   "fx": "through_door",
+   "start": 40.897,
+   "speechEnd": 42.055,
+   "words": [
+    {
+     "word": "Open",
+     "start": 40.897,
+     "end": 41.177
+    },
+    {
+     "word": "up.",
+     "start": 41.177,
+     "end": 41.377
+    },
+    {
+     "word": "It's",
+     "start": 41.537,
+     "end": 41.657
+    },
+    {
+     "word": "Dad.",
+     "start": 41.657,
+     "end": 41.917
+    }
+   ]
+  },
+  {
+   "id": "n20",
+   "scene": "knocks",
+   "speaker": "narrator",
+   "text": "You reach for the handle.",
+   "file": "assets/audio/voice/n20.wav",
+   "duration": 1.902,
+   "fx": null,
+   "start": 42.565,
+   "speechEnd": 43.918,
+   "words": [
+    {
+     "word": "You",
+     "start": 42.565,
+     "end": 42.745
+    },
+    {
+     "word": "reach",
+     "start": 42.745,
+     "end": 42.985
+    },
+    {
+     "word": "for",
+     "start": 42.985,
+     "end": 43.245
+    },
+    {
+     "word": "the",
+     "start": 43.245,
+     "end": 43.365
+    },
+    {
+     "word": "handle.",
+     "start": 43.365,
+     "end": 43.725
+    }
+   ]
+  },
+  {
+   "id": "n21",
+   "scene": "radio",
+   "speaker": "narrator",
+   "text": "Suddenly, your father's radio crackles.",
+   "file": "assets/audio/voice/n21.wav",
+   "duration": 2.967,
+   "fx": null,
+   "start": 44.343,
+   "speechEnd": 46.781,
+   "words": [
+    {
+     "word": "Suddenly,",
+     "start": 44.343,
+     "end": 44.743
+    },
+    {
+     "word": "your",
+     "start": 45.043,
+     "end": 45.143
+    },
+    {
+     "word": "father's",
+     "start": 45.143,
+     "end": 45.663
+    },
+    {
+     "word": "radio",
+     "start": 45.663,
+     "end": 46.063
+    },
+    {
+     "word": "crackles.",
+     "start": 46.063,
+     "end": 46.683
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "scene": "radio",
+   "speaker": "father",
+   "text": "Don't open the door. I'm still in the forest.",
+   "file": "assets/audio/voice/f02.wav",
+   "duration": 2.869,
+   "fx": "radio",
+   "start": 47.249,
+   "speechEnd": 49.669,
+   "words": [
+    {
+     "word": "Don't",
+     "start": 47.599,
+     "end": 47.859
+    },
+    {
+     "word": "open",
+     "start": 47.859,
+     "end": 48.039
+    },
+    {
+     "word": "the",
+     "start": 48.039,
+     "end": 48.179
+    },
+    {
+     "word": "door.",
+     "start": 48.179,
+     "end": 48.379
+    },
+    {
+     "word": "I'm",
+     "start": 48.599,
+     "end": 48.719
+    },
+    {
+     "word": "still",
+     "start": 48.719,
+     "end": 48.899
+    },
+    {
+     "word": "in",
+     "start": 48.899,
+     "end": 49.039
+    },
+    {
+     "word": "the",
+     "start": 49.039,
+     "end": 49.139
+    },
+    {
+     "word": "forest.",
+     "start": 49.139,
+     "end": 49.419
+    }
+   ]
+  },
+  {
+   "id": "n22",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "The knocking stops.",
+   "file": "assets/audio/voice/n22.wav",
+   "duration": 1.832,
+   "fx": null,
+   "start": 51.029,
+   "speechEnd": 52.307,
+   "words": [
+    {
+     "word": "The",
+     "start": 51.029,
+     "end": 51.209
+    },
+    {
+     "word": "knocking",
+     "start": 51.209,
+     "end": 51.569
+    },
+    {
+     "word": "stops.",
+     "start": 51.569,
+     "end": 52.049
+    }
+   ]
+  },
+  {
+   "id": "n23",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "Something scratches the window.",
+   "file": "assets/audio/voice/n23.wav",
+   "duration": 2.252,
+   "fx": null,
+   "start": 52.817,
+   "speechEnd": 54.499,
+   "words": [
+    {
+     "word": "Something",
+     "start": 52.817,
+     "end": 53.177
+    },
+    {
+     "word": "scratches",
+     "start": 53.177,
+     "end": 53.637
+    },
+    {
+     "word": "the",
+     "start": 53.637,
+     "end": 54.017
+    },
+    {
+     "word": "window.",
+     "start": 54.017,
+     "end": 54.257
+    }
+   ]
+  },
+  {
+   "id": "n24",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "Enormous antlers.",
+   "file": "assets/audio/voice/n24.wav",
+   "duration": 1.878,
+   "fx": null,
+   "start": 55.264,
+   "speechEnd": 56.613,
+   "words": [
+    {
+     "word": "Enormous",
+     "start": 55.264,
+     "end": 55.904
+    },
+    {
+     "word": "antlers.",
+     "start": 55.904,
+     "end": 56.404
+    }
+   ]
+  },
+  {
+   "id": "n25",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "A rotten skull.",
+   "file": "assets/audio/voice/n25.wav",
+   "duration": 1.669,
+   "fx": null,
+   "start": 57.038,
+   "speechEnd": 58.139,
+   "words": [
+    {
+     "word": "A",
+     "start": 57.038,
+     "end": 57.178
+    },
+    {
+     "word": "rotten",
+     "start": 57.178,
+     "end": 57.478
+    },
+    {
+     "word": "skull.",
+     "start": 57.478,
+     "end": 57.898
+    }
+   ]
+  },
+  {
+   "id": "n26",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "Two glowing eyes.",
+   "file": "assets/audio/voice/n26.wav",
+   "duration": 1.792,
+   "fx": null,
+   "start": 58.564,
+   "speechEnd": 59.818,
+   "words": [
+    {
+     "word": "Two",
+     "start": 58.564,
+     "end": 58.784
+    },
+    {
+     "word": "glowing",
+     "start": 58.784,
+     "end": 59.184
+    },
+    {
+     "word": "eyes.",
+     "start": 59.184,
+     "end": 59.584
+    }
+   ]
+  },
+  {
+   "id": "n27",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "The creature tilts its head.",
+   "file": "assets/audio/voice/n27.wav",
+   "duration": 2.169,
+   "fx": null,
+   "start": 60.413,
+   "speechEnd": 62.013,
+   "words": [
+    {
+     "word": "The",
+     "start": 60.413,
+     "end": 60.553
+    },
+    {
+     "word": "creature",
+     "start": 60.553,
+     "end": 60.893
+    },
+    {
+     "word": "tilts",
+     "start": 60.893,
+     "end": 61.413
+    },
+    {
+     "word": "its",
+     "start": 61.413,
+     "end": 61.533
+    },
+    {
+     "word": "head.",
+     "start": 61.533,
+     "end": 61.833
+    }
+   ]
+  },
+  {
+   "id": "n28",
+   "scene": "reveal",
+   "speaker": "narrator",
+   "text": "And speaks in your father's voice.",
+   "file": "assets/audio/voice/n28.wav",
+   "duration": 2.224,
+   "fx": null,
+   "start": 62.438,
+   "speechEnd": 64.153,
+   "words": [
+    {
+     "word": "And",
+     "start": 62.438,
+     "end": 62.578
+    },
+    {
+     "word": "speaks",
+     "start": 62.578,
+     "end": 62.878
+    },
+    {
+     "word": "in",
+     "start": 62.878,
+     "end": 63.118
+    },
+    {
+     "word": "your",
+     "start": 63.118,
+     "end": 63.258
+    },
+    {
+     "word": "father's",
+     "start": 63.258,
+     "end": 63.738
+    },
+    {
+     "word": "voice.",
+     "start": 63.738,
+     "end": 63.978
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "scene": "reveal",
+   "speaker": "father",
+   "text": "Let me in.",
+   "file": "assets/audio/voice/w02.wav",
+   "duration": 2.65,
+   "fx": "wendigo",
+   "start": 64.748,
+   "speechEnd": 65.852,
+   "words": [
+    {
+     "word": "Let",
+     "start": 64.748,
+     "end": 64.968
+    },
+    {
+     "word": "me",
+     "start": 64.968,
+     "end": 65.128
+    },
+    {
+     "word": "in.",
+     "start": 65.128,
+     "end": 65.388
+    }
+   ]
+  },
+  {
+   "id": "n29",
+   "scene": "ending",
+   "speaker": "narrator",
+   "text": "Now imagine you're trapped inside that cabin.",
+   "file": "assets/audio/voice/n29.wav",
+   "duration": 3.022,
+   "fx": null,
+   "start": 67.042,
+   "speechEnd": 69.55,
+   "words": [
+    {
+     "word": "Now",
+     "start": 67.042,
+     "end": 67.322
+    },
+    {
+     "word": "imagine",
+     "start": 67.322,
+     "end": 67.842
+    },
+    {
+     "word": "you're",
+     "start": 67.842,
+     "end": 68.202
+    },
+    {
+     "word": "trapped",
+     "start": 68.202,
+     "end": 68.402
+    },
+    {
+     "word": "inside",
+     "start": 68.402,
+     "end": 68.842
+    },
+    {
+     "word": "that",
+     "start": 68.842,
+     "end": 69.122
+    },
+    {
+     "word": "cabin.",
+     "start": 69.122,
+     "end": 69.422
+    }
+   ]
+  },
+  {
+   "id": "n30",
+   "scene": "ending",
+   "speaker": "narrator",
+   "text": "What would you do?",
+   "file": "assets/audio/voice/n30.wav",
+   "duration": 1.674,
+   "fx": null,
+   "start": 69.975,
+   "speechEnd": 71.087,
+   "words": [
+    {
+     "word": "What",
+     "start": 69.975,
+     "end": 70.175
+    },
+    {
+     "word": "would",
+     "start": 70.175,
+     "end": 70.375
+    },
+    {
+     "word": "you",
+     "start": 70.375,
+     "end": 70.595
+    },
+    {
+     "word": "do?",
+     "start": 70.595,
+     "end": 70.895
+    }
+   ]
+  },
+  {
+   "id": "n31",
+   "scene": "ending",
+   "speaker": "narrator",
+   "text": "Hide, run, or fight?",
+   "file": "assets/audio/voice/n31.wav",
+   "duration": 1.776,
+   "fx": null,
+   "start": 71.512,
+   "speechEnd": 72.728,
+   "words": [
+    {
+     "word": "Hide,",
+     "start": 71.512,
+     "end": 71.812
+    },
+    {
+     "word": "run,",
+     "start": 72.032,
+     "end": 72.132
+    },
+    {
+     "word": "or",
+     "start": 72.352,
+     "end": 72.372
+    },
+    {
+     "word": "fight?",
+     "start": 72.372,
+     "end": 72.672
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "roulette",
+   "start": 0.0,
+   "end": 5.203
+  },
+  {
+   "id": "selection",
+   "start": 5.203,
+   "end": 8.769
+  },
+  {
+   "id": "location",
+   "start": 8.769,
+   "end": 12.539
+  },
+  {
+   "id": "hunter",
+   "start": 12.539,
+   "end": 19.888
+  },
+  {
+   "id": "footprints",
+   "start": 19.888,
+   "end": 30.942
+  },
+  {
+   "id": "forest",
+   "start": 30.942,
+   "end": 37.507
+  },
+  {
+   "id": "knocks",
+   "start": 37.507,
+   "end": 43.993
+  },
+  {
+   "id": "radio",
+   "start": 43.993,
+   "end": 50.679
+  },
+  {
+   "id": "reveal",
+   "start": 50.679,
+   "end": 66.202
+  },
+  {
+   "id": "ending",
+   "start": 66.752,
+   "end": 77.328
+  }
+ ],
+ "events": {
+  "rouletteStop": 5.373,
+  "escaped": 5.453,
+  "knocks": [
+   39.922,
+   40.342,
+   40.762
+  ],
+  "radioOn": 47.249,
+  "musicCut": 49.969,
+  "silenceEnd": 52.817,
+  "scratch": [
+   53.367,
+   54.417
+  ],
+  "headTilt": 60.413,
+  "letMeIn": 64.748,
+  "finalImpact": 66.202,
+  "cutToBlack": 66.202,
+  "choices": [
+   71.512,
+   72.032,
+   72.372
+  ],
+  "question": 69.975,
+  "finalKnocks": [
+   75.778,
+   76.178,
+   76.578
+  ],
+  "finalCut": 77.078
+ },
+ "roulette": {
+  "stopTime": 5.373,
+  "startTime": 0.0,
+  "cageWidth": 718,
+  "order": [
+   "skinwalker",
+   "krampus",
+   "chupacabra",
+   "mothman",
+   "blackshuck",
+   "bigfoot",
+   "springheeledjack",
+   "wendigo"
+  ],
+  "loops": 2,
+  "easePower": 3.2,
+  "targetIndex": 7
+ }
+}
