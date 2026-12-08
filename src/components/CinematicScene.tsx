@@ -42,6 +42,11 @@ const ShotLayer: React.FC<{shot: Shot; offset: number; shakeHits?: number[]}> = 
       <AbsoluteFill style={{filter: `${g.filter} brightness(${br * flick})${blur ? ` blur(${blur}px)` : ''}`}}>
         <AbsoluteFill style={{transform: baseT, transformOrigin: shot.origin ?? '50% 50%'}}>
           <Img src={staticFile(shot.src)} style={imgStyle} />
+          {shot.silhouette && (
+            <Img src={staticFile(shot.silhouette.src)} style={{position: 'absolute', left: `${shot.silhouette.x}%`, top: `${shot.silhouette.bottom - shot.silhouette.h}%`,
+              height: `${shot.silhouette.h}%`, transform: `translateX(-50%) scaleX(${1 + 0.01 * Math.sin(t * 1.3)})`, filter: 'blur(1.5px)',
+              opacity: shot.silhouette.opacity * (0.75 + 0.25 * Math.sin(t * 0.9))}} />
+          )}
           {shot.scratches && <Scratches t={t} {...shot.scratches} />}
           {shot.led && <Led t={t} {...shot.led} />}
           {shot.eyes && <Eyes t={t} {...shot.eyes} />}
@@ -74,7 +79,7 @@ const Eyes: React.FC<{t: number; at: number; points: [number, number][]; size?: 
       {points.map(([x, y], i) => (
         <div key={i} style={{position: 'absolute', left: `${x}%`, top: `${y}%`, width: size * 6, height: size * 6, marginLeft: -size * 3, marginTop: -size * 3,
           borderRadius: '50%', mixBlendMode: 'screen', opacity: a,
-          background: `radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(${color},0.95) 9%, rgba(${color},0.35) 22%, rgba(${color},0) 60%)`}} />
+          background: `radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 6%, rgba(${color},0.9) 12%, rgba(${color},0.4) 26%, rgba(${color},0) 60%)`, filter: 'blur(1px)'}} />
       ))}
     </>
   );

@@ -20,17 +20,22 @@ export const InteractiveEnding: React.FC<{cfg: EpisodeConfig}> = ({cfg}) => {
     <AbsoluteFill style={{pointerEvents: 'none', transform: `translate(${sh.x}px, ${sh.y}px)`}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 50% at 50% 50%, rgba(120,0,0,${0.12 + 0.1 * beat}), rgba(0,0,0,0) 70%)`, mixBlendMode: 'screen'}} />
       {t >= ev.question - 0.05 && (
-        <div style={{position: 'absolute', left: 40, right: 40, top: 520, textAlign: 'center', transform: `scale(${0.7 + 0.3 * qS})`, opacity: clamp01(qS * 1.5)}}>
-          <div style={{fontFamily: TITLE_FONT, fontSize: 118, lineHeight: 1.02, color: '#fff', letterSpacing: 3,
+        <div style={{position: 'absolute', left: 40, right: 40, top: 470, textAlign: 'center', transform: `scale(${0.7 + 0.3 * qS})`, opacity: clamp01(qS * 1.5)}}>
+          <div style={{fontFamily: TITLE_FONT, fontSize: 132, lineHeight: 1.0, color: '#fff', letterSpacing: 3,
             textShadow: '0 0 30px rgba(255,0,0,0.8), 0 6px 0 #000'}}>
-            {cfg.ending.question.split(' ').map((w, i, a) => (
-              <span key={i} style={{color: i >= a.length - 2 ? '#ff1f2d' : '#fff'}}>{w}{i < a.length - 1 ? ' ' : ''}</span>
-            ))}
+            {(() => {
+              const w = cfg.ending.question.split(' ');
+              const h = Math.ceil(w.length / 2);
+              return (<>
+                <div>{w.slice(0, h).join(' ')}</div>
+                <div style={{color: '#ff1f2d'}}>{w.slice(h).join(' ')}</div>
+              </>);
+            })()}
           </div>
           <div style={{margin: '26px auto 0', width: 360 * clamp01(qS), height: 6, background: '#e3101a', boxShadow: '0 0 16px #f00'}} />
         </div>
       )}
-      <div style={{position: 'absolute', left: 150, right: 150, top: 860}}>
+      <div style={{position: 'absolute', left: 150, right: 150, top: 900}}>
         {cfg.ending.choices.map((c, i) => {
           const at = ev.choices[i] - 0.04;
           if (t < at) return null;
@@ -45,7 +50,7 @@ export const InteractiveEnding: React.FC<{cfg: EpisodeConfig}> = ({cfg}) => {
         })}
       </div>
       {t >= outroT && (
-        <div style={{position: 'absolute', left: 60, right: 60, top: 1385, textAlign: 'center', opacity: clamp01(oS * 1.3), transform: `translateY(${(1 - oS) * 30}px)`,
+        <div style={{position: 'absolute', left: 60, right: 60, top: 1500, textAlign: 'center', opacity: clamp01(oS * 1.3), transform: `translateY(${(1 - oS) * 30}px)`,
           fontFamily: CAPTION_FONT, fontWeight: 700, fontSize: 62, letterSpacing: 5, color: '#fff', textShadow: '0 4px 0 #000, 0 0 16px rgba(0,0,0,0.9)'}}>
           {cfg.ending.outro.split('. ').map((p, i) => <span key={i} style={{color: i === 1 ? '#ff1f2d' : '#fff'}}>{p}{i === 0 ? '. ' : ''}</span>)}
         </div>

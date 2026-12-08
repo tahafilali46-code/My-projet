@@ -35,7 +35,8 @@ export type Shot = {
   scratches?: {times: number[]; x: number; y: number; w: number; h: number};
   led?: {from: number; to: number; x: number; y: number};
   hits?: number[];          // impact shakes (knocks, slams)
-  darkenTo?: number;        // vignette closes in over the shot (0..1)
+  darkenTo?: number;
+  silhouette?: {src: string; x: number; bottom: number; h: number; opacity: number};        // vignette closes in over the shot (0..1)
 };
 
 export type EpisodeConfig = {

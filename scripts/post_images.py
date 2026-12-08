@@ -99,3 +99,12 @@ for art_path in sorted(glob.glob(os.path.join(A, "monsters", "*_art.png"))):
     Image.fromarray(canvas).filter(ImageFilter.UnsharpMask(1.2, 60, 2)).save(os.path.join(A, "monsters", f"{mid}_window.png"))
     print("window", mid)
 print("post done")
+
+# ---------------- distant silhouette of the episode monster (from the original roulette art) ----------------
+w = np.asarray(Image.open(os.path.join(A, "monsters", "wendigo_window.png")).convert("RGB"), np.float32)
+m = np.clip((w[..., 0] - 70) / 60, 0, 1)                     # creature is the bright red/bone part
+m[int(w.shape[0] * 0.86):] = 0                               # drop the fog at the feet
+m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2)))
+sil = np.zeros((*m.shape, 4), np.uint8); sil[..., 3] = m
+Image.fromarray(sil, "RGBA").save(os.path.join(A, "monsters", "wendigo_silhouette.png"))
+print("silhouette ok")

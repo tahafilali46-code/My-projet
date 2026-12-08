@@ -50,7 +50,7 @@ export const Episode: React.FC<{cfg: EpisodeConfig}> = ({cfg}) => {
         </Sequence>
       </Sequence>
       <AnimatedSubtitles lines={tl.lines} highlights={cfg.highlights} skip={cfg.noCaptions}
-        top={(t) => (t < rouletteEnd ? 1478 : 1250)} hidden={(t) => t >= E.cutToBlack && t < S.ending.start} />
+        top={(t) => (t < rouletteEnd ? 1478 : t >= L['n24'].start - 0.1 && t < E.cutToBlack ? 1520 : 1250)} hidden={(t) => t >= E.cutToBlack && t < S.ending.start} />
       <FlashGlitch times={[rouletteEnd - 0.05]} color="255,40,40" />
       <FlashGlitch times={[E.radioOn]} color="255,255,255" dur={0.2} />
       <FlashGlitch times={[E.cutToBlack - 0.12]} color="255,255,255" dur={0.12} />

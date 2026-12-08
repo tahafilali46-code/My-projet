@@ -66,9 +66,11 @@
   },
   {
    "id": "footprints",
-   "out": "scenes/footprints_v2.png",
-   "seed": 33,
-   "prompt": "a single gigantic monstrous clawed footprint pressed deep into fresh snow, huge as a sled, long bony toe marks, a man's tiny brown winter boot standing beside it for scale, top down view, moonlight"
+   "out": "scenes/footprints_v3.png",
+   "seed": 36,
+   "prompt": "top down view of fresh snow at night, a gigantic elongated clawed monster footprint pressed deep into the snow, a man's small brown winter boot standing beside it for scale, moonlight, ominous",
+   "init": "inits/_init_footprints.png",
+   "strength": 0.38
   },
   {
    "id": "locals",
@@ -164,15 +166,21 @@
   {
    "id": "wendigo_story",
    "out": "scenes/wendigo_story.png",
-   "seed": 68,
+   "seed": 69,
    "size": [
     768,
     1216
    ],
-   "prompt": "Wendigo standing in a dark snowy pine forest at night, emaciated giant creature, rotting deer skull head, enormous branching antlers, grey skin stretched over ribs, extremely long skeletal arms with sharp claws, glowing white eyes, falling snow, moonlight",
-   "init": "monsters/wendigo_window.png",
-   "strength": 0.6,
+   "prompt": "Wendigo standing among snowy pine trees in a dark winter forest at night, emaciated giant creature, rotting deer skull head, enormous branching antlers, grey skin stretched over ribs, extremely long skeletal arms with sharp claws, falling snow, cold blue moonlight, no cage",
+   "init": "inits/_init_wendigo_story.png",
+   "strength": 0.62,
    "cfg": 2.0
+  },
+  {
+   "id": "giant_print",
+   "out": "inits/_giant_print.png",
+   "seed": 35,
+   "prompt": "top down view of fresh snow at night with one gigantic elongated monster footprint pressed deep into it, long bony toes ending in claw gouges, the print fills most of the frame, moonlight, ominous, no people"
   }
  ]
 }

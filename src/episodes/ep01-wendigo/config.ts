@@ -25,7 +25,7 @@ const shots: Shot[] = [
   {src: 'assets/scenes/meat_morning_v2.png', fg: 'assets/scenes/meat_morning_v2_fg.png', from: st('n10') - 0.1, to: st('n12') + 0.1, fadeIn: 0.9,
     zoom: [1.18, 1.08], grade: 'morning', snow: 0.25, fog: 0.35, brightness: [0.6, 1]},
   // SCENE 05 — footprints, locals, the father laughs
-  {src: 'assets/scenes/footprints_v2.png', fg: 'assets/scenes/footprints_v2_fg.png', from: st('n12') - 0.15, to: st('n13') + 0.15,
+  {src: 'assets/scenes/footprints_v3.png', fg: 'assets/scenes/footprints_v3_fg.png', from: st('n12') - 0.15, to: st('n13') + 0.15,
     zoom: [1.0, 1.28], origin: '50% 60%', grade: 'night', snow: 0.4, blurIn: 0.5},
   {src: 'assets/scenes/locals.png', fg: 'assets/scenes/locals_fg.png', from: st('n13') - 0.05, to: st('n15') + 0.1,
     zoom: [1.06, 1.18], x: [-25, 25], grade: 'interior', flicker: 0.6},
@@ -54,16 +54,17 @@ const shots: Shot[] = [
     zoom: [1.55, 1.4], origin: '50% 28%', grade: 'night', brightness: [0.3, 0.7], shake: 2},
   {src: 'assets/scenes/wendigo_window.png', from: st('n25') - 0.05, to: st('n27') + 0.1,
     zoom: [1.7, 2.0], origin: '50% 60%', grade: 'night', brightness: [0.7, 0.9],
-    eyes: {at: st('n26') + 0.15, points: [[46.5, 61.5], [54.5, 61.5]], size: 18}},
+    eyes: {at: st('n26') + 0.15, points: [[45.2, 63.4], [59.8, 63.4]], size: 24}},
   {src: 'assets/scenes/wendigo_story.png', fg: 'assets/scenes/wendigo_story_fg.png', from: st('n27') - 0.05, to: st('w02') + 0.05,
-    zoom: [1.12, 1.3], origin: '50% 25%', rot: [0, -9], grade: 'night', snow: 0.7, fog: 0.4, shake: 2,
-    eyes: {at: st('n27') - 0.05, points: [[47, 27], [53, 27]], size: 14}},
+    zoom: [1.12, 1.3], origin: '43% 26%', rot: [0, -9], grade: 'night', snow: 0.7, fog: 0.4, shake: 2,
+    eyes: {at: st('n27') - 0.05, points: [[38.4, 24.5], [47.5, 24.5]], size: 16}},
   {src: 'assets/scenes/wendigo_story.png', from: st('w02') - 0.05, to: E.cutToBlack, fadeIn: 0.05, fadeOut: 0,
-    zoom: [2.3, 2.9], origin: '50% 25%', rot: [-9, -12], grade: 'night', shake: 6, hits: [st('w02') + 0.3],
-    eyes: {at: st('w02') - 0.1, points: [[47, 27], [53, 27]], size: 14}},
+    zoom: [2.3, 2.9], origin: '43% 26%', rot: [-9, -12], grade: 'night', shake: 6, hits: [st('w02') + 0.3],
+    eyes: {at: st('w02') - 0.1, points: [[38.4, 24.5], [47.5, 24.5]], size: 16}},
   // SCENE 10 — interactive ending
   {src: 'assets/scenes/cabin_far_red.png', fg: 'assets/scenes/cabin_far_red_fg.png', from: S.ending.start, to: timeline.duration + 0.1, fadeIn: 1.2, fadeOut: 0,
-    zoom: [1.12, 1.0], grade: 'red', fog: 0.65, snow: 0.5, brightness: [0.85, 0.55], shake: 1.5},
+    zoom: [1.12, 1.0], grade: 'red', fog: 0.65, snow: 0.5, brightness: [0.85, 0.55], shake: 1.5,
+    silhouette: {src: 'assets/monsters/wendigo_silhouette.png', x: 79, bottom: 61, h: 15, opacity: 0.85}},
 ];
 
 export const episode: EpisodeConfig = {
